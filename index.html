@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Kulüp Cep — Kulübün tamamı tek uygulamada</title>
+<meta name="description" content="Basketbol kulüpleri için tek uygulama: antrenör sahada antrenmanı yürütür, veli gelişimi ve aidatı cebinden görür, yönetici kasa, aidat ve siparişleri izler. İnternetsiz çalışır, 6 dil." />
+<meta name="theme-color" content="#0B0E14" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://kulupcep.com/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kulüp Cep" />
+<meta property="og:locale" content="tr_TR" />
+<meta property="og:url" content="https://kulupcep.com/" />
+<meta property="og:title" content="Kulüp Cep — Kulübün tamamı tek uygulamada" />
+<meta property="og:description" content="Antrenör, veli ve yönetici için tek uygulama: antrenman, gelişim, aidat, kasa ve forma siparişi. Size özel demo için bize yazın." />
+<meta property="og:image" content="https://kulupcep.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="KULÜPCEP — Kulübün tamamı tek uygulamada." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Kulüp Cep — Kulübün tamamı tek uygulamada" />
+<meta name="twitter:description" content="Antrenör, veli ve yönetici için tek uygulama. Size özel demo için bize yazın." />
+<meta name="twitter:image" content="https://kulupcep.com/og.png" />
+
+<!-- Favicon: uygulama ikonunun (public/icon.svg) aynısı, gömülü -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230B0E14'/%3E%3Cg fill='none' stroke='%23C8F24F' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M187.7 139.9V301.7H324.3V139.9' stroke-width='14' opacity='.45'/%3E%3Cpath d='M72.1 139.9V223.3A188.2 188.2 0 0 0 439.9 223.3V139.9' stroke-width='20'/%3E%3Cpath d='M230.9 173.4H281.1' stroke-width='16'/%3E%3Ccircle cx='256' cy='187' r='9.5' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kulüp Cep","url":"https://kulupcep.com/","applicationCategory":"SportsApplication","operatingSystem":"iOS, Android, Web","inLanguage":["tr","en","es","de","it","ru"],"description":"Basketbol kulüpleri için antrenör, veli ve yönetici uygulaması: antrenman, gelişim takibi, aidat, kasa ve sipariş.","publisher":{"@type":"Organization","name":"Kulüp Cep","email":"info@kulupcep.com","sameAs":["https://instagram.com/kulupcep"]}}
+</script>
+
+<style>
+  /* Yavaş ağda web fontu gelene kadar Arial, web fontunun ölçüsüne ayarlı durur:
+     font gelince satırlar yer değiştirmez (CLS). Oranlar tarayıcıda ölçüldü
+     (Archivo 900 / Arial genişlik 1,105; Instrument Sans 400 / Arial 1,031). */
+  @font-face { font-family: 'Archivo Yedek'; font-weight: 400 600; src: local('Arial'), local('ArialMT'), local('Roboto'); size-adjust: 110.5%; ascent-override: 79.5%; descent-override: 19%; line-gap-override: 0%; }
+  @font-face { font-family: 'Archivo Yedek'; font-weight: 700 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 110.5%; ascent-override: 79.5%; descent-override: 19%; line-gap-override: 0%; }
+  @font-face { font-family: 'Instrument Yedek'; src: local('Arial'), local('ArialMT'), local('Roboto'); size-adjust: 103.1%; ascent-override: 94.1%; descent-override: 24.2%; line-gap-override: 0%; }
+  @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 900; font-display: swap;
+    src: url(fonts/archivo-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 900; font-display: swap;
+    src: url(fonts/archivo-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url(fonts/instrument-sans-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url(fonts/instrument-sans-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+  /* ==================================================================
+     Kulüp Cep — tanıtım sitesi
+     Görsel dil reklam videolarıyla aynı: koyu lacivert-siyah zemin, ince
+     ızgara, limon vurgu, rol renkleri (antrenör limon, veli mavi,
+     yönetici turuncu), kalın grotesk başlık, mono küçük etiket.
+     ================================================================== */
+  :root {
+    color-scheme: dark;
+    --bg: #0B0E14;
+    --s1: #121722;
+    --s2: #19202C;
+    --s3: #222B38;
+    --line: #232C3A;
+    --line-2: #35414F;
+    --ink: #F2F5F8;
+    --ink-2: #B4BECB;
+    --ink-3: #8F9BAD;
+    --lime: #C8F24F;
+    --lime-ink: #0B0E14;
+    --blue: #4CC2FF;
+    --orange: #FF8A5B;
+    --violet: #B9A4FF;
+    --ok: #2FD07E;
+    --bad: #FF7B7B;
+    --warn: #F5B23C;
+    --f-display: 'Archivo', 'Archivo Yedek', 'Helvetica Neue', Arial, sans-serif;
+    --f-body: 'Instrument Sans', 'Instrument Yedek', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --f-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+    --wrap: 1180px;
+    --pad: clamp(1rem, 4vw, 2.5rem);
+    --r: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--f-body); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  /* İnce ızgara — reklamlardaki zemin dokusu */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / .035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / .035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 85%);
+  }
+  img, video, svg { display: block; max-width: 100%; }
+  a { color: var(--lime); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--lime); color: var(--lime-ink); padding: .6rem 1rem; border-radius: 10px; font-weight: 700; }
+  .skip:focus { left: 8px; }
+  .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -.025em; }
+  h1 { font-size: clamp(2.6rem, 7.2vw, 5.2rem); font-weight: 900; line-height: .96; }
+  h2 { font-size: clamp(1.9rem, 4.4vw, 3.3rem); font-weight: 900; line-height: 1.02; }
+  h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+  h1 em, h2 em { font-style: normal; color: var(--lime); }
+  p { margin: 0; }
+  .lede { color: var(--ink-2); font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 60ch; }
+  .muted { color: var(--ink-3); }
+  .small { font-size: .9rem; }
+  .eyebrow, .tag { font-family: var(--f-mono); font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .eyebrow { color: var(--lime); display: block; margin-bottom: 1rem; }
+  .c-lime { color: var(--lime); } .c-blue { color: var(--blue); } .c-orange { color: var(--orange); } .c-violet { color: var(--violet); }
+
+  .wm { font-family: var(--f-display); font-weight: 900; letter-spacing: .03em; color: var(--ink); white-space: nowrap; }
+  .wm b { color: var(--lime); font-weight: 900; }
+
+  section { padding-block: clamp(3rem, 6vw, 5rem); }
+  .sec-head { display: grid; gap: 1rem; max-width: 820px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+  /* Düğmeler */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 48px; padding: .75rem 1.35rem; border-radius: 12px; border: 1px solid transparent;
+    font: 700 1rem/1.2 var(--f-body); text-decoration: none; cursor: pointer; text-align: center;
+    transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn--fill { background: var(--lime); color: var(--lime-ink); box-shadow: 0 0 0 1px rgb(200 242 79 / .2), 0 10px 30px -10px rgb(200 242 79 / .55); }
+  .btn--fill:hover { background: #D6F76F; }
+  .btn--line { background: transparent; color: var(--ink); border-color: var(--line-2); }
+  .btn--line:hover { border-color: var(--ink-3); background: rgb(255 255 255 / .04); }
+  .btn--sm { min-height: 44px; padding: .55rem 1rem; font-size: .95rem; }
+
+  /* Üst bar */
+  .top { position: sticky; top: 0; z-index: 50; background: rgb(11 14 20 / .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 1rem; min-height: 68px; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-size: 1.15rem; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line-2); flex: none; }
+  .nav { display: flex; gap: .25rem; margin-left: auto; order: 1; }
+  .lang { order: 2; } .top-cta { order: 3; } .menubtn { order: 4; }
+  .nav a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .95rem; padding: .55rem .7rem; border-radius: 8px; white-space: nowrap; }
+  .nav a:hover { color: var(--ink); background: rgb(255 255 255 / .05); }
+  .lang { background: var(--s1); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; min-height: 44px; padding: 0 .6rem; font: 600 .9rem var(--f-body); }
+  .menubtn { display: none; background: transparent; color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; min-height: 44px; min-width: 44px; padding: 0 .9rem; font: 600 .95rem var(--f-body); cursor: pointer; margin-left: auto; }
+  .menubtn[aria-expanded="true"] { border-color: var(--lime); color: var(--lime); }
+  /* 1160: RU/ES/DE menü yazıları 981–1130 arasında sığmıyordu (iki satır, CTA ekran dışı) */
+  .nav a.nav-m { display: none; }
+  @media (max-width: 1160px) {
+    .top .wrap { flex-wrap: wrap; }
+    .menubtn { display: inline-flex; align-items: center; }
+    .nav, .lang { display: none; }
+    .top[data-open="true"] .wrap { padding-top: 12px; } /* açılınca üst satır 12 px yukarı zıplamasın */
+    .top[data-open="true"] .nav { display: flex; order: 5; flex-basis: 100%; flex-direction: column; margin: 0; }
+    .top[data-open="true"] .lang { display: block; order: 6; flex-basis: 100%; margin-bottom: .9rem; font-size: 1rem; }
+    .nav a { padding: .8rem .6rem; font-size: 1rem; }
+    .nav a.nav-m { display: block; } /* 420 px altında üst CTA gizli: iletişim menüde de olsun */
+    .top-cta { margin-left: auto; }
+    .top-cta + .menubtn { margin-left: 0; }
+  }
+  @media (max-width: 440px) { .top .wrap { gap: .75rem; } } /* ES «Contáctanos» 421–425 px'te çubuğu iki satıra bölüyordu */
+  @media (max-width: 420px) { .top-cta { display: none; } .top-cta + .menubtn { margin-left: auto; } .brand .wm { font-size: 1.05rem; } }
+
+  /* Hero */
+  .hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 5rem); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .hero-copy { display: grid; gap: 1.5rem; }
+  .pill { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; background: var(--lime); color: var(--lime-ink); padding: .4rem .8rem; border-radius: 999px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .trust { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 0; list-style: none; color: var(--ink-2); font-size: .95rem; }
+  .trust li::before { content: "✓"; color: var(--lime); font-weight: 800; margin-right: .4rem; }
+  .rolechips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+  .rolechips li { border: 1px solid var(--line-2); border-radius: 999px; padding: .35rem .75rem; background: var(--s1); }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+  /* Telefon çerçevesi */
+  .phone { position: relative; width: min(330px, 84vw); margin-inline: auto; border-radius: 46px; padding: 11px; background: #05070B; border: 1px solid #2A3341;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .6), 0 40px 80px -30px rgb(0 0 0 / .9), 0 0 120px -40px rgb(200 242 79 / .35); }
+  .phone::before { content: ""; position: absolute; top: 20px; left: 50%; translate: -50% 0; width: 84px; height: 22px; border-radius: 99px; background: #000; z-index: 3; pointer-events: none; }
+  .phone-screen { position: relative; border-radius: 36px; overflow: hidden; background: #000; }
+  .phone video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #0B0E14; }
+  .vctl { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; z-index: 4; }
+  .vbtn { min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .25); background: rgb(11 14 20 / .72); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 .7rem; gap: .35rem; font: 600 .85rem var(--f-body); backdrop-filter: blur(6px); }
+  .vbtn svg { width: 18px; height: 18px; }
+  .phone-cap { text-align: center; margin-top: 1rem; }
+
+  /* Sorun → çözüm */
+  .compare { display: grid; gap: .75rem; }
+  .compare-head, .crow { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .compare-head span { padding-inline: 1.25rem; }
+  .crow > div { padding: 1.1rem 1.25rem; border-radius: 14px; border: 1px solid var(--line); }
+  .crow .before { background: var(--s1); color: var(--ink-2); }
+  .crow .before b { color: var(--ink); }
+  .crow .after { background: linear-gradient(135deg, rgb(200 242 79 / .08), rgb(200 242 79 / .02)); border-color: rgb(200 242 79 / .28); }
+  .crow .after b { color: var(--lime); }
+  .crow b { display: block; font-family: var(--f-display); font-weight: 800; margin-bottom: .25rem; }
+  @media (max-width: 700px) { .compare-head { display: none; } .crow { grid-template-columns: 1fr; gap: 0; }
+    .crow .before { border-radius: 14px 14px 0 0; border-bottom: 0; } .crow .after { border-radius: 0 0 14px 14px; }
+    .crow > div::before { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .35rem; }
+    .crow .before::before { content: attr(data-label); color: var(--ink-3); } .crow .after::before { content: attr(data-label); color: var(--lime); } }
+
+  /* Roller */
+  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .role { --rc: var(--lime); position: relative; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(1.25rem, 3vw, 1.75rem); display: grid; gap: 1rem; align-content: start; overflow: hidden; }
+  .role::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--rc); }
+  .role[data-r="admin"] { --rc: var(--orange); } .role[data-r="parent"] { --rc: var(--blue); } .role[data-r="athlete"] { --rc: var(--violet); }
+  .role .tag { color: var(--rc); }
+  .role h3 { font-size: 1.6rem; }
+  .role ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+  .role li { position: relative; padding-left: 1.1rem; color: var(--ink-2); font-size: .98rem; }
+  .role li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 2px; background: var(--rc); }
+  .role li b { color: var(--ink); }
+  .role .only { border: 1px dashed color-mix(in srgb, var(--rc) 55%, transparent); background: color-mix(in srgb, var(--rc) 7%, transparent); border-radius: 12px; padding: .9rem 1rem; font-size: .95rem; color: var(--ink-2); }
+  .role .only strong, .role .gain strong { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rc); margin-bottom: .3rem; font-weight: 700; }
+  .role .gain { font-size: .98rem; }
+  .role .label { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+  @media (max-width: 860px) { .roles { grid-template-columns: 1fr; } }
+
+  /* Adımlar */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; counter-reset: s; }
+  .steps li { counter-increment: s; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: 1.4rem; display: grid; gap: .5rem; align-content: start; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--f-mono); color: var(--lime); font-weight: 700; font-size: .85rem; letter-spacing: .1em; }
+  .steps p { color: var(--ink-2); font-size: .98rem; }
+  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Simülatör */
+  .sim { display: grid; grid-template-columns: minmax(0, 1fr) min(370px, 100%); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .sim-side { display: grid; gap: 1.25rem; }
+  .try { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+  .try li { background: var(--s1); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .9rem; color: var(--ink-2); font-size: .95rem; }
+  .try li b { color: var(--ink); }
+  .simtabs { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .simtab { --rc: var(--orange); position: relative; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--s1); color: var(--ink-2); font: 700 .95rem var(--f-body); cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; }
+  .simtab[data-r="coach"] { --rc: var(--lime); } .simtab[data-r="parent"] { --rc: var(--blue); }
+  .simtab::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--rc); }
+  .simtab[aria-selected="true"] { background: var(--rc); color: var(--lime-ink); border-color: var(--rc); }
+  .simtab[aria-selected="true"]::before { background: var(--lime-ink); }
+  .simtab .fresh { display: none; position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 3px solid var(--bg); }
+  .simtab[data-fresh="true"] .fresh { display: block; }
+  .simlog { min-height: 3.2em; background: var(--s1); border: 1px solid var(--line); border-left: 4px solid var(--lime); border-radius: 10px; padding: .7rem .9rem; font-size: .95rem; color: var(--ink-2); }
+  .sim-phone { width: min(370px, 100%); }
+  .sim-phone .phone { width: 100%; }
+  .sim-screen { height: 660px; max-height: 78vh; min-height: 520px; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.45; padding: 44px 12px 16px; border-radius: 36px; scrollbar-width: thin; }
+  .sim-screen:focus-visible { outline-offset: -4px; }
+  /* Dokunmatikte ekran sayfanın çoğunu kaplayıp kaydırmayı yutmasın: kısa tut, uçta sayfaya devret */
+  @media (pointer: coarse) { .sim-screen { max-height: 62svh; min-height: 420px; overscroll-behavior: auto; } }
+  @media (max-width: 900px) { .sim { grid-template-columns: 1fr; } .sim-phone { justify-self: center; } }
+  @media (max-width: 400px) { .sim-phone .phone { padding: 7px; border-radius: 36px; } .sim-screen { border-radius: 30px; padding-inline: 9px; } .sim-phone .phone::before { top: 14px; } }
+  .simnote { font-size: .85rem; color: var(--ink-3); }
+  .simfail { background: var(--s1); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+
+  /* Uygulama içi bileşenler (simülatör) */
+  .app-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; flex-wrap: wrap; }
+  .app-club { display: flex; align-items: center; gap: .5rem; font-family: var(--f-display); font-weight: 800; font-size: 15px; }
+  .crest { width: 26px; height: 26px; border-radius: 8px; background: #1F6FEB; box-shadow: inset 0 -5px 0 #F2F5F8; display: grid; place-items: center; color: #fff; font-size: 10px; font-weight: 900; letter-spacing: .02em; padding-bottom: 4px; flex: none; }
+  .rchip { --rc: var(--orange); font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rc); border: 1px solid color-mix(in srgb, var(--rc) 50%, transparent); border-radius: 999px; padding: .15rem .5rem; }
+  .card { background: var(--s1); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .sim-screen .card h3 { line-height: 1.45; margin: 0 0 8px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .stat { background: var(--s2); border-radius: 10px; padding: 8px; min-width: 0; }
+  .stat small { display: block; color: var(--ink-3); font-size: 11px; }
+  .stat b { display: block; font-family: var(--f-display); font-size: 14px; font-weight: 800; overflow-wrap: anywhere; }
+  .stat .in { color: var(--ok); } .stat .out { color: var(--bad); }
+  @media (max-width: 400px) { .stat b { font-size: 12.5px; white-space: nowrap; } .stat { padding: 7px 6px; } }
+  .row { display: flex; align-items: center; gap: 6px 8px; padding: 7px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .row:first-of-type { border-top: 0; }
+  .row .grow { flex: 1 1 110px; min-width: 0; }
+  .row .grow small { display: block; color: var(--ink-3); font-size: 12px; }
+  .chip { font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: .12rem .5rem; white-space: nowrap; }
+  .chip.ok { background: rgb(47 208 126 / .15); color: var(--ok); }
+  .chip.bad { background: rgb(255 123 123 / .15); color: var(--bad); }
+  .chip.wait { background: rgb(245 178 60 / .15); color: var(--warn); }
+  .chip.info { background: rgb(76 194 255 / .15); color: var(--blue); }
+  .chip.mute { background: var(--s3); color: var(--ink-2); }
+  .abtn { min-height: 36px; padding: .35rem .7rem; border-radius: 9px; border: 1px solid var(--line-2); background: var(--s2); color: var(--ink); font: 700 12.5px var(--f-body); cursor: pointer; }
+  .abtn:hover { border-color: var(--ink-3); }
+  .abtn[disabled] { opacity: .55; cursor: not-allowed; }
+  .abtn.go { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+  .abtn.or { background: var(--orange); border-color: var(--orange); color: var(--lime-ink); }
+  .abtn.bl { background: var(--blue); border-color: var(--blue); color: var(--lime-ink); }
+  .abtn.wide { width: 100%; min-height: 42px; font-size: 13.5px; margin-top: 8px; }
+  .abtn[aria-pressed="true"] { background: rgb(47 208 126 / .18); border-color: var(--ok); color: var(--ok); }
+  .abtn[aria-pressed="false"].tog { background: rgb(255 123 123 / .12); border-color: rgb(255 123 123 / .6); color: var(--bad); }
+  .fld { display: grid; gap: 4px; margin-top: 8px; }
+  .fld label, .fld .lbl { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+  .fld input, .fld select, .fld textarea { width: 100%; min-height: 40px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--s2); color: var(--ink); font: 14px var(--f-body); padding: .45rem .6rem; }
+  .fld textarea { min-height: 64px; resize: vertical; }
+  .fld2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
+  .check input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--lime); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tagbtn { min-height: 34px; padding: .3rem .6rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--s2); color: var(--ink-2); font: 600 12.5px var(--f-body); cursor: pointer; }
+  .tagbtn[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
+  .radios { display: flex; gap: 6px; flex-wrap: wrap; }
+  .radios label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); border-radius: 9px; padding: .35rem .6rem; background: var(--s2); font-size: 12.5px; min-height: 36px; cursor: pointer; }
+  .radios input, .fld .radios input { accent-color: var(--blue); margin: 0; width: 18px; height: 18px; min-height: 0; padding: 0; flex: none; }
+  .err { color: var(--bad); font-size: 12.5px; margin-top: 6px; }
+  .hint { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+  .notif { border: 1px solid rgb(76 194 255 / .45); background: rgb(76 194 255 / .1); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; }
+  .notif b { color: var(--blue); display: block; font-size: 11px; font-family: var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .big { font-family: var(--f-display); font-weight: 900; font-size: 26px; line-height: 1; }
+  .kid { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--blue); color: var(--lime-ink); display: grid; place-items: center; font-weight: 900; font-family: var(--f-display); flex: none; }
+  .quote { border-left: 3px solid var(--blue); padding-left: 10px; color: var(--ink); }
+  .empty { color: var(--ink-3); font-size: 13px; }
+  .bar { height: 6px; border-radius: 99px; background: var(--s3); overflow: hidden; margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: var(--blue); }
+  .lockline { font-size: 12px; color: var(--ink-3); border: 1px dashed var(--line-2); border-radius: 10px; padding: 8px 10px; margin-top: 4px; }
+  /* Dokunmatikte simülatör hedefleri ≥44 px (abtn 36, tagbtn 34, alanlar 40 idi) */
+  @media (pointer: coarse) { .abtn, .abtn.wide, .tagbtn, .radios label, .fld input, .fld select { min-height: 44px; } .check { min-height: 44px; align-items: center; } }
+
+  /* Kazanç */
+  .gains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .gain-col { --rc: var(--orange); background: var(--s1); border: 1px solid var(--line); border-top: 4px solid var(--rc); border-radius: var(--r); padding: 1.4rem; display: grid; gap: .9rem; align-content: start; }
+  .gain-col[data-r="coach"] { --rc: var(--lime); } .gain-col[data-r="parent"] { --rc: var(--blue); }
+  .gain-col .tag { color: var(--rc); }
+  .gain-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .8rem; }
+  .gain-col li { color: var(--ink-2); font-size: .98rem; }
+  .gain-col li b { color: var(--ink); display: block; }
+  @media (max-width: 900px) { .gains { grid-template-columns: 1fr; } }
+
+  /* Özellik ızgarası */
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .feat { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: 1.3rem; display: grid; gap: .5rem; align-content: start; }
+  .feat svg { width: 28px; height: 28px; color: var(--lime); }
+  .feat h3 { font-size: 1.1rem; }
+  .feat p { color: var(--ink-2); font-size: .95rem; }
+
+  /* Video */
+  .video-sec .wrap { display: grid; grid-template-columns: auto 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .video-sec .phone { width: min(300px, 80vw); }
+  .vlist { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .vlist li { border: 1px solid var(--line-2); border-radius: 999px; padding: .3rem .75rem; font-size: .9rem; color: var(--ink-2); background: var(--s1); }
+  @media (max-width: 860px) { .video-sec .wrap { grid-template-columns: 1fr; } .video-sec .phone { order: 2; } }
+
+  /* Fiyat + iletişim */
+  .panel { background: linear-gradient(160deg, var(--s2), var(--s1)); border: 1px solid var(--line-2); border-radius: 24px; padding: clamp(1.5rem, 4vw, 3rem); }
+  .price { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; }
+  .price ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; color: var(--ink-2); }
+  .price li::before { content: "→ "; color: var(--lime); font-weight: 800; }
+  .channels { display: grid; gap: .75rem; }
+  .channel { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); background: var(--bg); border: 1px solid var(--line-2); border-radius: 14px; padding: .9rem 1.1rem; min-height: 64px; }
+  .channel:hover { border-color: var(--lime); }
+  .channel svg { width: 26px; height: 26px; color: var(--lime); flex: none; }
+  .channel small { display: block; color: var(--ink-3); font-size: .8rem; font-family: var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .channel span { font-weight: 700; overflow-wrap: anywhere; }
+  @media (max-width: 360px) { .panel .channel { padding-inline: .8rem; gap: .65rem; } } /* 320'de info@kulupcep.co|m bölünüyordu */
+  @media (max-width: 800px) { .price { grid-template-columns: 1fr; } }
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .contact-copy { display: grid; gap: 1.25rem; }
+  .contact h2 { font-size: clamp(2.2rem, 5.4vw, 4rem); }
+  form.demo { display: grid; gap: .9rem; }
+  form.demo fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .9rem; }
+  form.demo legend { font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; margin-bottom: .25rem; padding: 0; }
+  .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .ff { display: grid; gap: .35rem; }
+  .ff label { font-weight: 600; font-size: .92rem; color: var(--ink-2); }
+  .ff input { min-height: 48px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font: 16px var(--f-body); padding: .6rem .8rem; width: 100%; }
+  .ff input:focus-visible { outline-offset: 1px; }
+  .formmsg { font-size: .92rem; color: var(--ink-2); min-height: 1.4em; }
+  @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .f2 { grid-template-columns: 1fr; } }
+
+  /* SSS */
+  .faq { display: grid; gap: .6rem; max-width: 880px; }
+  .faq details { background: var(--s1); border: 1px solid var(--line); border-radius: 14px; }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.05rem 3rem 1.05rem 1.2rem; font-weight: 700; font-size: 1.05rem; position: relative; min-height: 48px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; color: var(--lime); font-size: 1.5rem; font-weight: 400; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { padding: 0 1.2rem 1.15rem; color: var(--ink-2); }
+
+  /* Alt bilgi */
+  footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; justify-content: space-between; align-items: flex-start; }
+  .foot-brand { display: grid; gap: .4rem; }
+  .foot-brand .wm { font-size: 1.5rem; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .foot-links a { color: var(--ink-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .foot-links a:hover { color: var(--ink); text-decoration: underline; }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-i18n="nav.skip">İçeriğe geç</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 512 512">
+      <rect width="512" height="512" fill="#0B0E14"/>
+      <g fill="none" stroke="#C8F24F" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 187.7 139.9 L 187.7 301.7 L 324.3 301.7 L 324.3 139.9" stroke-width="14" opacity="0.45"/>
+        <path d="M 72.1 139.9 L 72.1 223.3 A 188.2 188.2 0 0 0 439.9 223.3 L 439.9 139.9" stroke-width="20"/>
+        <path d="M 230.9 173.4 L 281.1 173.4" stroke-width="16"/>
+        <circle cx="256" cy="187" r="9.5" stroke-width="12"/>
+      </g>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="f-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="f-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M12 3v18"/></symbol>
+    <symbol id="f-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol>
+    <symbol id="f-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></symbol>
+    <symbol id="f-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="f-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="f-roles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.3 4 1.9 4.5 4.5"/></symbol>
+    <symbol id="f-backup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="f-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="f-teamgrid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="f-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></symbol>
+    <symbol id="f-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Kulüp Cep" data-i18n-attr="aria-label:nav.home">
+      <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="wm" translate="no">KULÜP<b>CEP</b></span>
+    </a>
+    <a class="btn btn--fill btn--sm top-cta" href="#iletisim" data-i18n="cta.contact">Bize ulaşın</a>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mnav" data-i18n="nav.menu">Menü</button>
+    <nav class="nav" id="mnav" aria-label="Ana menü" data-i18n-attr="aria-label:nav.aria">
+      <a href="#roller" data-i18n="nav.roles">Roller</a>
+      <a href="#nasil" data-i18n="nav.how">Nasıl çalışır</a>
+      <a href="#dene" data-i18n="nav.try">Deneyin</a>
+      <a href="#ozellikler" data-i18n="nav.features">Özellikler</a>
+      <a href="#fiyat" data-i18n="nav.pricing">Fiyat</a>
+      <a href="#sss" data-i18n="nav.faq">SSS</a>
+      <a class="nav-m" href="#iletisim" data-i18n="cta.contact">Bize ulaşın</a>
+    </nav>
+    <select class="lang" id="lang" aria-label="Dil" data-i18n-attr="aria-label:nav.lang">
+      <option value="tr" lang="tr">Türkçe</option>
+      <option value="en" lang="en">English</option>
+      <option value="es" lang="es">Español</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="it" lang="it">Italiano</option>
+      <option value="ru" lang="ru">Русский</option>
+    </select>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="pill tag" data-i18n="hero.tag">● Basketbol kulüpleri için</span>
+      <h1 id="hero-h" data-i18n-html="hero.h1">Kulübün tamamı <em>tek uygulamada.</em></h1>
+      <p class="lede" data-i18n="hero.lede">Antrenör antrenmanı sahada yürütür. Veli çocuğunun takvimini, gelişimini ve aidatını cebinden görür. Yönetici kasayı, aidatı ve siparişleri tek ekrandan izler. WhatsApp grubu, defter ve Excel yerine tek uygulama.</p>
+      <div class="ctas">
+        <a class="btn btn--fill" href="#iletisim" data-i18n="cta.demo">Ücretsiz demo isteyin</a>
+        <a class="btn btn--line" href="#dene" data-i18n="cta.try">Örnek kulübü deneyin</a>
+      </div>
+      <ul class="trust">
+        <li data-i18n="hero.t1">iPhone · Android · Web</li>
+        <li data-i18n="hero.t2">6 dil</li>
+        <li data-i18n="hero.t3">İnternetsiz çalışır</li>
+        <li data-i18n="hero.t4">KVKK'ya göre tasarlandı</li>
+      </ul>
+      <ul class="rolechips" aria-label="Roller" data-i18n-attr="aria-label:nav.roles">
+        <li class="tag c-lime" data-i18n="role.coach.tag">● Antrenör · sahada</li>
+        <li class="tag c-blue" data-i18n="role.parent.tag">● Veli · cepte</li>
+        <li class="tag c-orange" data-i18n="role.admin.tag">● Yönetici · kulüpte</li>
+      </ul>
+    </div>
+    <figure style="margin:0">
+      <div class="phone">
+        <div class="phone-screen">
+          <video id="herovid" width="720" height="1280" muted playsinline loop preload="metadata"
+                 poster="media/kulupcep-tanitim-poster.jpg"
+                 aria-label="Kulüp Cep tanıtım videosu, 33 saniye" data-i18n-attr="aria-label:vid.short.aria">
+            <source src="media/kulupcep-tanitim.mp4" type="video/mp4" />
+          </video>
+          <div class="vctl">
+            <button class="vbtn" id="heroplay" type="button" aria-pressed="false" aria-label="Videoyu oynat" data-i18n-attr="aria-label:vid.play">
+              <svg aria-hidden="true"><use href="#i-play"/></svg>
+            </button>
+            <button class="vbtn" id="herosound" type="button" aria-pressed="false" aria-label="Sesi aç" data-i18n-attr="aria-label:vid.soundOn">
+              <svg aria-hidden="true"><use href="#i-mute"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <figcaption class="phone-cap small muted" data-i18n="vid.short.cap">33 saniyelik tanıtım · uzun hâli aşağıda</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. SORUN → ÇÖZÜM -->
+<section id="sorun" aria-labelledby="sorun-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="prob.eyebrow">Sorun</span>
+      <h2 id="sorun-h" data-i18n="prob.h2">Kulübünüz hâlâ WhatsApp grubu, defter ve Excel ile mi yönetiliyor?</h2>
+      <p class="lede" data-i18n="prob.lede">Bilgi üç ayrı yere dağılınca aynı soru on kez sorulur. Kulüp Cep her bilgiyi bir kez kaydeder ve doğru kişinin ekranına koyar.</p>
+    </div>
+    <div class="compare">
+      <div class="compare-head tag" aria-hidden="true"><span class="muted" data-i18n="prob.before">Bugün</span><span class="c-lime" data-i18n="prob.after">Kulüp Cep ile</span></div>
+      <div class="crow">
+        <div class="before" data-label="Bugün" data-i18n-attr="data-label:prob.before"><b data-i18n="prob.b1h">WhatsApp grubu</b><span data-i18n="prob.b1">"Yarın antrenman var mı?" sorusu her hafta yeniden sorulur, duyuru mesajların arasında kaybolur.</span></div>
+        <div class="after" data-label="Kulüp Cep ile" data-i18n-attr="data-label:prob.after"><b data-i18n="prob.a1h">Takvim velinin cebinde</b><span data-i18n="prob.a1">Antrenman ve maç (ev/deplasman) velinin ekranında; sıradaki etkinlik ilk bakışta görünür.</span></div>
+      </div>
+      <div class="crow">
+        <div class="before" data-label="Bugün" data-i18n-attr="data-label:prob.before"><b data-i18n="prob.b2h">Defter</b><span data-i18n="prob.b2">Sahada alınan not defterde kalır; üç hafta sonra kimin neyi tekrar ettiği hatırlanmaz.</span></div>
+        <div class="after" data-label="Kulüp Cep ile" data-i18n-attr="data-label:prob.after"><b data-i18n="prob.a2h">Not oyuncunun kaydında</b><span data-i18n="prob.a2">Not 3 dokunuşla oyuncuya düşer; tekrar eden gözlem gelişim hedefi önerisine dönüşür.</span></div>
+      </div>
+      <div class="crow">
+        <div class="before" data-label="Bugün" data-i18n-attr="data-label:prob.before"><b data-i18n="prob.b3h">Excel</b><span data-i18n="prob.b3">Kim aidatını ödedi, kim gecikti? Liste bir bilgisayarda, hatırlatma tek tek mesajla.</span></div>
+        <div class="after" data-label="Kulüp Cep ile" data-i18n-attr="data-label:prob.after"><b data-i18n="prob.a3h">Aidat ve kasa tek listede</b><span data-i18n="prob.a3">Tahsilat işlenince kasaya yazılır; gecikenlerin velisine tek tıkla hatırlatma gider.</span></div>
+      </div>
+      <div class="crow">
+        <div class="before" data-label="Bugün" data-i18n-attr="data-label:prob.before"><b data-i18n="prob.b4h">Forma bedenleri</b><span data-i18n="prob.b4">Beden, isim ve numara mesajlarla toplanır; kimin forması geldi, kimse bilmez.</span></div>
+        <div class="after" data-label="Kulüp Cep ile" data-i18n-attr="data-label:prob.after"><b data-i18n="prob.a4h">Sipariş uygulamada</b><span data-i18n="prob.a4">Veli beden, isim ve numarayı kendisi girer; yönetici Yeni → Hazır → Teslim diye ilerletir, veli durumu görür.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ROLLER -->
+<section id="roller" aria-labelledby="roller-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="roles.eyebrow">Roller</span>
+      <h2 id="roller-h" data-i18n-html="roles.h2">Üç kişi. <em>Tek uygulama.</em></h2>
+      <p class="lede" data-i18n="roles.lede">Yönetici, antrenör ve veli aynı kulübü görür; ama her biri yalnız kendi işini. Sporcu isterse kendi başına da çalışır.</p>
+    </div>
+    <div class="roles">
+      <article class="role" data-r="admin" aria-labelledby="r-admin">
+        <span class="tag" data-i18n="role.admin.tag">● Yönetici · kulüpte</span>
+        <h3 id="r-admin" data-i18n="role.admin.h">Kulüp yöneticisi</h3>
+        <p class="muted" data-i18n="role.admin.p">Kulübün parası ve düzeni: kasa, aidat, mağaza, sipariş ve ekip.</p>
+        <span class="label" data-i18n="role.does">Ne yapar</span>
+        <ul>
+          <li data-i18n-html="role.admin.l1"><b>Kasa:</b> nakit ve banka hesapları; 12 kategoride gelir ve gider (salon kirası, malzeme, ulaşım, lisans…). Ayın geliri, gideri, neti ve geçen aya göre fark.</li>
+          <li data-i18n-html="role.admin.l2"><b>Aidat:</b> aylık, dönemlik ya da yıllık plan; burslu ve kardeş gibi muafiyetler. Dönemin borçları tek onayla açılır, aynı borç iki kez yazılmaz.</li>
+          <li data-i18n-html="role.admin.l3"><b>Tahsilat:</b> tam ya da kısmi ödeme işlenince kasaya gelir satırı kendiliğinden yazılır.</li>
+          <li data-i18n-html="role.admin.l4"><b>Hatırlatma:</b> gecikenlerin velisine tek tıkla bildirim; aynı borç için günde en fazla bir kez.</li>
+          <li data-i18n-html="role.admin.l5"><b>Mağaza ve sipariş:</b> forma, eşofman, top; beden, formaya isim ve numara. Sipariş Yeni → Hazırlanıyor → Hazır → Teslim; eve ya da kulüpten teslim.</li>
+          <li data-i18n-html="role.admin.l6"><b>Ekip:</b> antrenörleri ve velileri e-postayla davet eder, görev atar, bütün takımları birlikte görür.</li>
+        </ul>
+        <p class="only"><strong data-i18n="role.only">Yalnız ona özgü</strong><span data-i18n="role.admin.only">Kasa, aidat, mağaza ve sipariş ekranları yalnız yönetim yetkisine açıktır: kulüp yöneticisi ve başantrenör. Teknik ekibin diğer 5 rolü bu ekranları görmez; bir ailenin borcu onlara görünmez.</span></p>
+        <p class="gain"><strong data-i18n="role.gain">Kazancı</strong><span data-i18n="role.admin.gain">Kim ne borçlu, kasada ne var, hangi forma bekliyor: tek ekranda. Hatırlatma için tek tek mesaj yazmak yok.</span></p>
+      </article>
+
+      <article class="role" data-r="coach" aria-labelledby="r-coach">
+        <span class="tag" data-i18n="role.coach.tag">● Antrenör · sahada</span>
+        <h3 id="r-coach" data-i18n="role.coach.h">Antrenör ve teknik ekip</h3>
+        <p class="muted" data-i18n="role.coach.p">Antrenmanı planlar, sahada yürütür, gelişimi kaydeder.</p>
+        <span class="label" data-i18n="role.does">Ne yapar</span>
+        <ul>
+          <li data-i18n-html="role.coach.l1"><b>Plan 15 saniyede hazır:</b> 12 hazır şablon ve 252 drill; 227'si sahada animasyonlu şemalı.</li>
+          <li data-i18n-html="role.coach.l2"><b>Taktik tahtası:</b> 82 set ve savunma sistemi canlı animasyonla, gerçek FIBA ölçülerinde; kendi setinizi de çizersiniz.</li>
+          <li data-i18n-html="role.coach.l3"><b>Canlı antrenman:</b> uzaktan okunan sayaç, blok bitince titreşim, ekran kapanmaz, süre ±5 dakika ayarlanır.</li>
+          <li data-i18n-html="role.coach.l4"><b>Not almak 3 dokunuş:</b> oyuncu → etiket → kaydet; 24 hazır etiket.</li>
+          <li data-i18n-html="role.coach.l5"><b>Yoklama ve gelişim:</b> katılım, antrenman yükü, 40 beceri ölçütü, 14 fiziksel test, gelişim hedefleri.</li>
+          <li data-i18n-html="role.coach.l6"><b>Maçta istatistik, tek elle:</b> skor kendiliğinden hesaplanır, yanlış dokunuş geri alınır; maç föyü ve şut haritası.</li>
+          <li data-i18n-html="role.coach.l7"><b>Raporlar:</b> haftalık takım raporu ve oyuncu gelişim raporu, kulüp antetli PDF.</li>
+        </ul>
+        <p class="only"><strong data-i18n="role.only">Yalnız ona özgü</strong><span data-i18n="role.coach.only">Not → Aksiyon önerileri: aynı oyuncuya 14 günde 3 kez aynı not düşerse gelişim hedefi önerilir. Kural tabanlıdır, yapay zekâ kullanmaz, siz onaylamadan kayıt açmaz. Teknik ekipte 6 rol vardır (başantrenör, yardımcı, bireysel gelişim, atletik performans, takım menajeri, sportif direktör); her biri yalnız işine yetecek kadar yetki alır.</span></p>
+        <p class="gain"><strong data-i18n="role.gain">Kazancı</strong><span data-i18n="role.coach.gain">Plan saniyeler içinde hazır; sahada alınan not kaybolmaz, bir sonraki antrenmana dönüşür.</span></p>
+      </article>
+
+      <article class="role" data-r="parent" aria-labelledby="r-parent">
+        <span class="tag" data-i18n="role.parent.tag">● Veli · cepte</span>
+        <h3 id="r-parent" data-i18n="role.parent.h">Veli</h3>
+        <p class="muted" data-i18n="role.parent.p">Çocuğunun kulüpteki hayatını cebinden izler.</p>
+        <span class="label" data-i18n="role.does">Ne yapar</span>
+        <ul>
+          <li data-i18n-html="role.parent.l1"><b>Özet ilk ekranda:</b> sıradaki antrenman ya da maç, son yoklama, son koç notu.</li>
+          <li data-i18n-html="role.parent.l2"><b>Takvim ve katılım:</b> antrenmanlar, maçlar (ev/deplasman), son 30 günün katılımı.</li>
+          <li data-i18n-html="role.parent.l3"><b>Gelişim:</b> koç değerlendirmeleri, gelişim hedefleri, fiziksel test sonuçları, sakatlık durumu.</li>
+          <li data-i18n-html="role.parent.l4"><b>Aidatım:</b> kalan borç, son ödeme tarihi ve kulübün hatırlatmaları.</li>
+          <li data-i18n-html="role.parent.l5"><b>Mağaza:</b> beden seçer, formaya isim ve numara yazar, eve ya da kulüpten teslimi seçer; siparişin durumunu izler.</li>
+          <li data-i18n-html="role.parent.l6"><b>Birden çok çocuk:</b> kardeşler aynı hesapta görünür.</li>
+        </ul>
+        <p class="only"><strong data-i18n="role.only">Yalnız ona özgü</strong><span data-i18n="role.parent.only">Yalnız kendi çocuğunu görür; başka sporcunun verisi ona hiç gelmez (sunucuda satır düzeyi güvenlik). Veli ekranı salt okunurdur: tek yazma yolu sipariştir. Uygulama ödeme almaz.</span></p>
+        <p class="gain"><strong data-i18n="role.gain">Kazancı</strong><span data-i18n="role.parent.gain">Gruba soru sormadan bilgi: çocuğunun gelişimini, koç notunu ve aidatını açıkça görür.</span></p>
+      </article>
+
+      <article class="role" data-r="athlete" aria-labelledby="r-athlete">
+        <span class="tag" data-i18n="role.athlete.tag">● Sporcu · bireysel mod</span>
+        <h3 id="r-athlete" data-i18n="role.athlete.h">Sporcu</h3>
+        <p class="muted" data-i18n="role.athlete.p">Kulüpten bağımsız da kullanılabilen kişisel antrenman modu.</p>
+        <span class="label" data-i18n="role.does">Ne yapar</span>
+        <ul>
+          <li data-i18n-html="role.athlete.l1"><b>Hedefe göre program:</b> seviye, 8 odak alanı (şut, top sürme, bitiriş, savunma…), ortam (ev, park, salon), haftalık gün ve seans süresi.</li>
+          <li data-i18n-html="role.athlete.l2"><b>Kayıt:</b> isabet ve deneme, süre, zorluk; seri sayacı.</li>
+          <li data-i18n-html="role.athlete.l3"><b>İlerleme:</b> beceri testleri, zaman içinde şut yüzdesi ve haftalık dakika grafikleri.</li>
+          <li data-i18n-html="role.athlete.l4"><b>Koç kodu:</b> koçunun verdiği kodu girerse kendisine atanan bireysel programları görür.</li>
+        </ul>
+        <p class="only"><strong data-i18n="role.only">Yalnız ona özgü</strong><span data-i18n="role.athlete.only">Hesap açmadan, internetsiz çalışır. Koç kodu girilmedikçe verisi hiçbir kulüple paylaşılmaz.</span></p>
+        <p class="gain"><strong data-i18n="role.gain">Kazancı</strong><span data-i18n="role.athlete.gain">Salon dışındaki çalışması da ölçülür; ilerlemesini sayılarla görür.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. NASIL ÇALIŞIR -->
+<section id="nasil" aria-labelledby="nasil-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="how.eyebrow">Nasıl çalışır</span>
+      <h2 id="nasil-h" data-i18n="how.h2">İlk günden sahaya: altı adım</h2>
+      <p class="lede" data-i18n="how.lede">Kurulumu sizinle birlikte yapıyoruz. Sonrası her rolün kendi ekranında.</p>
+    </div>
+    <ol class="steps">
+      <li><h3 data-i18n="how.s1h">Kulübünüzü kuralım</h3><p data-i18n="how.s1">Kulüp adı, iki kulüp rengi ve arma. Renkler ve arma bütün ekranlara, saha görünümüne ve raporlara işlenir.</p></li>
+      <li><h3 data-i18n="how.s2h">Takımlar ve oyuncular</h3><p data-i18n="how.s2">Birden çok takım (ör. U‑14, U‑16, U‑18). Oyuncu kaydı velinin açık rızasıyla açılır (KVKK).</p></li>
+      <li><h3 data-i18n="how.s3h">Ekip ve veliler davet edilir</h3><p data-i18n="how.s3">Antrenörlere rol ve 4 haneli PIN verilir. Veliye davet e-postası gider; parolasını belirler ve çocuğunun ekranını görür.</p></li>
+      <li><h3 data-i18n="how.s4h">Sahada: antrenman ve maç</h3><p data-i18n="how.s4">Şablondan plan, canlı antrenman, yoklama, 3 dokunuşla not, tek elle maç istatistiği.</p></li>
+      <li><h3 data-i18n="how.s5h">Kulübün işleri</h3><p data-i18n="how.s5">Aidat planı → dönem borçları → tahsilat kasaya. Giderler kategoriyle. Mağaza ürünleri ve velilerin siparişleri.</p></li>
+      <li><h3 data-i18n="how.s6h">Raporlar ve yedek</h3><p data-i18n="how.s6">Haftalık takım ve oyuncu gelişim raporu (kulüp antetli PDF), aylık kasa özeti, isteğe bağlı parolayla şifrelenen yedek dosyası.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. SİMÜLATÖR -->
+<section id="dene" aria-labelledby="dene-h">
+  <div class="wrap sim">
+    <div class="sim-side">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow" data-i18n="sim.eyebrow">Kendiniz deneyin · örnek verilerle</span>
+        <h2 id="dene-h" data-i18n-html="sim.h2">Bir rolde yapın, <em>öbüründe görün.</em></h2>
+        <p class="lede" data-i18n="sim.lede">Örnek kulüp: Kuzey Basket, U‑14 takımı. Yönetici, antrenör ve veli aynı kulübü paylaşır; bir sekmede yaptığınız değişiklik diğerlerine anında yansır.</p>
+      </div>
+      <ul class="try">
+        <li data-i18n-html="sim.try1"><b>Yönetici:</b> Deniz'in aidatını «Ödendi» yapın; kasa geliri artar, velinin aidat ekranı güncellenir.</li>
+        <li data-i18n-html="sim.try2"><b>Yönetici:</b> gecikenlere hatırlatın; veli ekranında bildirim çıkar.</li>
+        <li data-i18n-html="sim.try3"><b>Antrenör:</b> yoklamayı kaydedin ya da değerlendirme paylaşın; veli katılımı ve koç notunu görür.</li>
+        <li data-i18n-html="sim.try4"><b>Veli:</b> forma sipariş edin; yöneticinin siparişler listesine düşer.</li>
+      </ul>
+      <div>
+        <p class="tag muted" style="margin-bottom:.5rem" data-i18n="sim.logLabel">Son değişiklik</p>
+        <p class="simlog" id="simlog" role="status" aria-live="polite" data-i18n="sim.logEmpty">Bir sekme seçin ve bir şey değiştirin.</p>
+      </div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
+        <button class="btn btn--line btn--sm" type="button" id="simreset" data-i18n="sim.reset">Sıfırla</button>
+        <p class="simnote" data-i18n="sim.note">Örnek veriler; gerçek uygulamanın sadeleştirilmiş gösterimidir. Hiçbir şey kaydedilmez ya da gönderilmez.</p>
+      </div>
+    </div>
+    <div class="sim-phone">
+      <div class="simtabs" role="tablist" aria-label="Rol seçin" data-i18n-attr="aria-label:sim.tabsAria" style="margin-bottom:1rem;justify-content:center">
+        <button class="simtab" role="tab" type="button" id="tab-admin" data-r="admin" aria-selected="true" tabindex="0"><span data-i18n="sim.tab.admin">Yönetici</span><span class="fresh" aria-hidden="true"></span><span class="sr freshsr"></span></button>
+        <button class="simtab" role="tab" type="button" id="tab-coach" data-r="coach" aria-selected="false" tabindex="-1"><span data-i18n="sim.tab.coach">Antrenör</span><span class="fresh" aria-hidden="true"></span><span class="sr freshsr"></span></button>
+        <button class="simtab" role="tab" type="button" id="tab-parent" data-r="parent" aria-selected="false" tabindex="-1"><span data-i18n="sim.tab.parent">Veli</span><span class="fresh" aria-hidden="true"></span><span class="sr freshsr"></span></button>
+      </div>
+      <div class="phone">
+        <div class="sim-screen" id="simscreen" role="tabpanel" aria-labelledby="tab-admin" tabindex="-1">
+          <div class="simfail" id="simfail"><p data-i18n="sim.loading">Örnek kulüp yükleniyor…</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. KAZANÇ -->
+<section id="kazanc" aria-labelledby="kazanc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="gain.eyebrow">Kazanç</span>
+      <h2 id="kazanc-h" data-i18n="gain.h2">Size ne kazandırır?</h2>
+    </div>
+    <div class="gains">
+      <div class="gain-col" data-r="admin">
+        <span class="tag" data-i18n="gain.club">● Kulüp</span>
+        <ul>
+          <li><b data-i18n="gain.c1h">Tahsilat düzeni</b><span data-i18n="gain.c1">Kim ödedi, kim gecikti tek listede; hatırlatma tek tıkla, aynı borç için günde bir kez.</span></li>
+          <li><b data-i18n="gain.c2h">Görünür kasa</b><span data-i18n="gain.c2">Ayın geliri, gideri ve neti; geçen aya göre fark. Aidat tahsilatı kasaya kendiliğinden yazılır.</span></li>
+          <li><b data-i18n="gain.c3h">Profesyonel görünüm</b><span data-i18n="gain.c3">Veli kulübün renklerini ve armasını görür; raporlar kulüp antetiyle çıkar.</span></li>
+          <li><b data-i18n="gain.c4h">Sipariş trafiği biter</b><span data-i18n="gain.c4">Forma bedeni, isim ve numara veliden doğru biçimde gelir.</span></li>
+        </ul>
+      </div>
+      <div class="gain-col" data-r="coach">
+        <span class="tag" data-i18n="gain.coach">● Antrenör</span>
+        <ul>
+          <li><b data-i18n="gain.k1h">Zaman</b><span data-i18n="gain.k1">Kütüphane dolu gelir; plan şablondan saniyeler içinde hazır.</span></li>
+          <li><b data-i18n="gain.k2h">Sahada tek el</b><span data-i18n="gain.k2">Büyük düğmeler, titreşimli sayaç, internet gerekmez.</span></li>
+          <li><b data-i18n="gain.k3h">Notlar kaybolmaz</b><span data-i18n="gain.k3">Tekrar eden gözlem gelişim hedefi önerisine dönüşür.</span></li>
+          <li><b data-i18n="gain.k4h">Sadece spor</b><span data-i18n="gain.k4">Aidat, kasa ve aile borcu antrenörün önüne gelmez.</span></li>
+        </ul>
+      </div>
+      <div class="gain-col" data-r="parent">
+        <span class="tag" data-i18n="gain.parent">● Veli</span>
+        <ul>
+          <li><b data-i18n="gain.v1h">Şeffaflık</b><span data-i18n="gain.v1">Antrenman, maç, katılım ve koç notu tek ekranda.</span></li>
+          <li><b data-i18n="gain.v2h">Aidat açık</b><span data-i18n="gain.v2">Kalan borç ve son ödeme tarihi görünür; hatırlatma doğrudan gelir.</span></li>
+          <li><b data-i18n="gain.v3h">Kolay sipariş</b><span data-i18n="gain.v3">Beden, isim, numara ve teslim şekli; durumunu izler.</span></li>
+          <li><b data-i18n="gain.v4h">Gizlilik</b><span data-i18n="gain.v4">Yalnız kendi çocuğunu görür; başkası da onun çocuğunu görmez.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ÖZELLİKLER -->
+<section id="ozellikler" aria-labelledby="oz-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="feat.eyebrow">Özellikler</span>
+      <h2 id="oz-h" data-i18n-html="feat.h2">Salon için yapıldı. <em>Ofis için değil.</em></h2>
+    </div>
+    <ul class="feats">
+      <li class="feat"><svg aria-hidden="true"><use href="#f-off"/></svg><h3 data-i18n="feat.f1h">İnternetsiz çalışır</h3><p data-i18n="feat.f1">Veriler önce cihazda tutulur. Salonda bağlantı olmasa da antrenman, yoklama ve not kesintisiz sürer; bağlantı gelince bulutla eşitlenir.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-brand"/></svg><h3 data-i18n="feat.f2h">Sizin renginiz, sizin armanız</h3><p data-i18n="feat.f2">Kulüp iki rengini ve armasını seçer. Antrenör, veli ve yönetici aynı kulüp kimliğini görür; raporlar kulüp antetiyle çıkar.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-lang"/></svg><h3 data-i18n="feat.f3h">6 dil</h3><p data-i18n="feat.f3">Türkçe, İngilizce, İspanyolca, Almanca, İtalyanca, Rusça. Her kullanıcı kendi dilini seçer.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-device"/></svg><h3 data-i18n="feat.f4h">Her cihazda</h3><p data-i18n="feat.f4">iPhone, Android ve web. Kulüp yönetimi için bilgisayardan web paneli.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-sun"/></svg><h3 data-i18n="feat.f5h">Saha modu</h3><p data-i18n="feat.f5">Güneş altında okunur: kontrast yükselir, yazılar kalınlaşır, düğmeler büyür.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-lock"/></svg><h3 data-i18n="feat.f6h">KVKK'ya göre tasarlandı</h3><p data-i18n="feat.f6">Velinin açık rızası olmadan oyuncu kaydı açılmaz; aydınlatma metni uygulamada; kimin neyi değiştirdiği kayıt altında.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-roles"/></svg><h3 data-i18n="feat.f7h">Rol bazlı erişim</h3><p data-i18n="feat.f7">Her rol yalnız işine yetecek kadar yetki alır. Veli yalnız kendi çocuğunu, salt okunur görür.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-backup"/></svg><h3 data-i18n="feat.f8h">Yedek ve arşiv</h3><p data-i18n="feat.f8">Bütün veri tek dosyada yedeklenir, istenirse parolayla şifrelenir. Silinen kayıt arşive gider, geri getirilir.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-pin"/></svg><h3 data-i18n="feat.f9h">PIN ile hızlı giriş</h3><p data-i18n="feat.f9">Salonda e-posta ve şifre yok: antrenör kartı ve 4 haneli PIN. PIN düz metin saklanmaz.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-teamgrid"/></svg><h3 data-i18n="feat.f10h">Çok takımlı kulüp</h3><p data-i18n="feat.f10">Bir kulüpte birden çok takım. Yönetici aidatı, siparişleri ve kasayı kulübün tamamı için görür.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-spark"/></svg><h3 data-i18n="feat.f11h">Not → Aksiyon</h3><p data-i18n="feat.f11">Tekrar eden notlar öneriye dönüşür. Kural tabanlı, internetsiz; neden önerdiğini her zaman söyler.</p></li>
+      <li class="feat"><svg aria-hidden="true"><use href="#f-book"/></svg><h3 data-i18n="feat.f12h">Ödeme almaz, defter tutar</h3><p data-i18n="feat.f12">Para kulübün kendi yolundan (banka, elden) döner. Kulüp Cep kim ne borçlu, ne tahsil edildi, kasada ne var kaydını tutar.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. VİDEO -->
+<section id="video" class="video-sec" aria-labelledby="video-h">
+  <div class="wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <video id="longvid" width="720" height="1280" controls playsinline preload="metadata" loading="lazy"
+               poster="media/kulupcep-tanitim-poster.jpg"
+               aria-label="Kulüp Cep detaylı tanıtım videosu, 66 saniye" data-i18n-attr="aria-label:vid.long.aria">
+          <source src="media/kulupcep-tanitim-uzun.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+    <div class="sec-head" style="margin:0">
+      <span class="eyebrow" data-i18n="vid.eyebrow">Video</span>
+      <h2 id="video-h" data-i18n="vid.h2">66 saniyede Kulüp Cep</h2>
+      <p class="lede" data-i18n="vid.lede">Reklamımızın uzun hâli. Oynatmak için dokunun; ses açıktır.</p>
+      <ul class="vlist" aria-label="Videoda" data-i18n-attr="aria-label:vid.listAria">
+        <li data-i18n="vid.c1">Üç kişi, tek uygulama</li>
+        <li data-i18n="vid.c2">Not almak 3 dokunuş</li>
+        <li data-i18n="vid.c3">82 set, canlı animasyon</li>
+        <li data-i18n="vid.c4">Maçta istatistik</li>
+        <li data-i18n="vid.c5">Velinin ekranı</li>
+        <li data-i18n="vid.c6">Forma siparişi</li>
+        <li data-i18n="vid.c7">Aidat ve hatırlatma</li>
+        <li data-i18n="vid.c8">Kulüp renkleri ve arma</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FİYAT -->
+<section id="fiyat" aria-labelledby="fiyat-h">
+  <div class="wrap">
+    <div class="panel price">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow" data-i18n="price.eyebrow">Fiyat</span>
+        <h2 id="fiyat-h" data-i18n="price.h2">Fiyat için bizimle iletişime geçin.</h2>
+        <p class="lede" data-i18n="price.lede">Kulübünüzün büyüklüğüne göre teklif hazırlıyoruz. Önce size özel bir demo ayarlayalım, kulübünüzün renkleriyle gösterelim.</p>
+        <p class="tag muted" data-i18n="price.send">Teklif için bize yazın:</p>
+        <ul>
+          <li data-i18n="price.i1">Kulübün adı ve şehri</li>
+          <li data-i18n="price.i2">Takım ve sporcu sayısı</li>
+          <li data-i18n="price.i3">En çok neye ihtiyacınız var (aidat, antrenman, veli iletişimi…)</li>
+        </ul>
+      </div>
+      <div class="channels">
+        <a class="channel" id="mail-price" href="mailto:info@kulupcep.com?subject=Kul%C3%BCp%20Cep%20fiyat%20teklifi">
+          <svg aria-hidden="true"><use href="#i-mail"/></svg>
+          <div><small data-i18n="contact.mailLabel">E-posta</small><span translate="no">info@kulupcep.com</span></div>
+        </a>
+        <a class="channel" href="https://instagram.com/kulupcep" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-ig"/></svg>
+          <div><small data-i18n="contact.igLabel">Instagram'dan yazın</small><span translate="no">@kulupcep</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. İLETİŞİM -->
+<section id="iletisim" aria-labelledby="ilet-h">
+  <div class="wrap contact">
+    <div class="contact-copy">
+      <span class="eyebrow" data-i18n="contact.eyebrow">İletişim · ücretsiz demo</span>
+      <h2 id="ilet-h" data-i18n-html="contact.h2">Kulübünüzü <em>birlikte kuralım.</em></h2>
+      <p class="lede" data-i18n="contact.lede">Size özel demo ayarlayalım, kulübünüzün renkleriyle gösterelim.</p>
+      <div class="channels">
+        <a class="channel" id="mail-direct" href="mailto:info@kulupcep.com?subject=Kul%C3%BCp%20Cep%20demo%20iste%C4%9Fi">
+          <svg aria-hidden="true"><use href="#i-mail"/></svg>
+          <div><small data-i18n="contact.mailLabel">E-posta</small><span translate="no">info@kulupcep.com</span></div>
+        </a>
+        <a class="channel" href="https://instagram.com/kulupcep" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-ig"/></svg>
+          <div><small data-i18n="contact.igLabel">Instagram'dan yazın</small><span translate="no">@kulupcep</span></div>
+        </a>
+      </div>
+    </div>
+    <form class="demo panel" id="demoform" novalidate>
+      <fieldset>
+        <legend data-i18n="form.legend">Demo isteği</legend>
+        <div class="ff"><label for="f-club" data-i18n="form.club">Kulüp adı *</label><input id="f-club" name="club" required maxlength="120" autocomplete="organization" aria-describedby="formmsg" /></div>
+        <div class="f2">
+          <div class="ff"><label for="f-city" data-i18n="form.city">Şehir</label><input id="f-city" name="city" maxlength="60" autocomplete="address-level2" /></div>
+          <div class="ff"><label for="f-name" data-i18n="form.name">Adınız</label><input id="f-name" name="name" maxlength="80" autocomplete="name" /></div>
+        </div>
+        <div class="f2">
+          <div class="ff"><label for="f-teams" data-i18n="form.teams">Takım sayısı</label><input id="f-teams" name="teams" type="number" inputmode="numeric" min="1" max="99" /></div>
+          <div class="ff"><label for="f-players" data-i18n="form.players">Sporcu sayısı</label><input id="f-players" name="players" type="number" inputmode="numeric" min="1" max="9999" /></div>
+        </div>
+        <div class="ff"><label for="f-phone" data-i18n="form.phone">Telefon</label><input id="f-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" /></div>
+        <button class="btn btn--fill" type="submit" data-i18n="form.submit">E-postayı hazırla</button>
+        <p class="small muted" data-i18n="form.hint">Düğmeye bastığınızda e-posta uygulamanız doldurulmuş bir mesajla açılır. Bilgiler bu sayfadan hiçbir sunucuya gönderilmez.</p>
+        <p class="formmsg" id="formmsg" role="status" aria-live="polite"></p>
+      </fieldset>
+    </form>
+  </div>
+</section>
+
+<!-- 11. SSS -->
+<section id="sss" aria-labelledby="sss-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="faq.eyebrow">SSS</span>
+      <h2 id="sss-h" data-i18n="faq.h2">Sık sorulan sorular</h2>
+    </div>
+    <div class="faq">
+      <details><summary data-i18n="faq.q1">Kulüp Cep'in fiyatı ne kadar?</summary><p data-i18n="faq.a1">Sabit bir liste fiyatı yayımlamıyoruz. Takım ve sporcu sayınıza göre teklif hazırlıyoruz; e-posta ya da Instagram'dan yazmanız yeterli.</p></details>
+      <details><summary data-i18n="faq.q2">Demo nasıl işliyor?</summary><p data-i18n="faq.a2">Bize yazın, uygun bir zamanda görüşelim. Uygulamayı kulübünüzün renkleri ve armasıyla, örnek verilerle gösteriyor, sorularınızı orada cevaplıyoruz.</p></details>
+      <details><summary data-i18n="faq.q3">Kurulum ne kadar sürer?</summary><p data-i18n="faq.a3">Kurulumu sizinle birlikte yapıyoruz; süre takım ve kadro büyüklüğünüze bağlı. 252 drill, 82 set ve 12 antrenman şablonu hazır geldiği için boş bir uygulamayla başlamazsınız.</p></details>
+      <details><summary data-i18n="faq.q4">Veliler nasıl katılır?</summary><p data-i18n="faq.a4">Kulüp, veliyi e-posta adresiyle çocuğunun kaydına bağlar. Veliye davet e-postası gelir, parolasını belirler ve uygulamada yalnız kendi çocuğunu görür. Kardeşler aynı hesapta görünür; aynı çocuğa ikinci veli ayrı e-postayla davet edilebilir.</p></details>
+      <details><summary data-i18n="faq.q5">İnternet olmadan çalışır mı?</summary><p data-i18n="faq.a5">Evet. Antrenör tarafı internetsiz tam çalışır: veriler önce cihazda tutulur, bağlantı gelince kulübün bulut alanıyla eşitlenir. Veli ekranı kulübün bulut alanından beslendiği için bağlantı ister.</p></details>
+      <details><summary data-i18n="faq.q6">Veriler nerede tutuluyor, KVKK'ya uygun mu?</summary><p data-i18n-html="faq.a6">Veriler cihazda ve kulübün bulut alanında tutulur; buluttaki erişim satır düzeyi güvenlikle sınırlanır. Oyuncu kaydı velinin açık rızasıyla açılır, aydınlatma metni uygulamadadır, rıza geri çekilebilir. Ayrıntılar <a href="gizlilik.html">Gizlilik ve KVKK</a> metninde.</p></details>
+      <details><summary data-i18n="faq.q7">Hangi cihazlarda çalışır?</summary><p data-i18n="faq.a7">iPhone ve Android telefon ve tabletlerde, ayrıca web tarayıcısında. Kulüp yönetimi için bilgisayardan web paneli de var.</p></details>
+      <details><summary data-i18n="faq.q8">Kulübümüzün renklerini ve armasını kullanabilir miyiz?</summary><p data-i18n="faq.a8">Evet. Kulüp iki rengini ve armasını seçer; renkler bütün ekranlara, saha görünümüne ve raporlara uygulanır. Antrenör, veli ve yönetici aynı kulüp kimliğini görür.</p></details>
+      <details><summary data-i18n="faq.q9">Birden çok takımı yönetebilir miyiz?</summary><p data-i18n="faq.a9">Evet. Kulüpte birden çok takım açılır; antrenör takımlar arasında geçiş yapar, yönetici aidatı, siparişleri ve kasayı kulübün tamamı için görür.</p></details>
+      <details><summary data-i18n="faq.q10">Verilerimizi taşıyabilir miyiz, yedek alınır mı?</summary><p data-i18n="faq.a10">Uygulama bütün veriyi tek bir yedek dosyasına çıkarır ve geri yükler; yedek istenirse parolayla şifrelenir. Mevcut listelerinizi (oyuncular, aidatlar) nasıl aktaracağımızı demo görüşmesinde birlikte planlarız.</p></details>
+      <details><summary data-i18n="faq.q11">Uygulama aidat ya da sipariş ödemesi alıyor mu?</summary><p data-i18n="faq.a11">Hayır. Kulüp Cep bir defter tutar: kim ne borçlu, ne tahsil edildi, kasada ne var. Ödeme kulübün bildiği yoldan (banka, elden) yapılır; tahsilat işlendiğinde kasaya kaydı düşer.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <span class="wm" translate="no">KULÜP<b>CEP</b></span>
+      <span class="muted" data-i18n="foot.slogan">Kulübün tamamı tek uygulamada.</span>
+    </div>
+    <nav class="foot-links" aria-label="Alt bilgi" data-i18n-attr="aria-label:foot.aria">
+      <a href="mailto:info@kulupcep.com" translate="no">info@kulupcep.com</a>
+      <a href="https://instagram.com/kulupcep" target="_blank" rel="noopener" translate="no">Instagram @kulupcep</a>
+      <a href="gizlilik.html" data-i18n="foot.privacy">Gizlilik ve KVKK</a>
+      <a href="kosullar.html" data-i18n="foot.terms">Kullanım Koşulları</a>
+    </nav>
+    <p class="small muted" style="flex-basis:100%">© <span id="yil">2026</span> Kulüp Cep</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  /* ================================================================
+     Dil (i18n): site-i18n.json → { tr:{anahtar:metin}, en:{…}, … }
+     HTML'deki Türkçe metin sayfanın kendisidir (JS yoksa da okunur);
+     başka dile geçince [data-i18n] öğeleri sözlükten yazılır.
+     ================================================================ */
+  const LANGS = ['tr', 'en', 'es', 'de', 'it', 'ru'];
+  const LOC = { tr: 'tr-TR', en: 'en-GB', es: 'es-ES', de: 'de-DE', it: 'it-IT', ru: 'ru-RU' };
+  const OG_LOC = { tr: 'tr_TR', en: 'en_GB', es: 'es_ES', de: 'de_DE', it: 'it_IT', ru: 'ru_RU' };
+  const STORE = 'kulupcep.site.lang';
+  let DICT = null;
+  let LANG = 'tr';
+
+  function t(key, vars) {
+    let s = (DICT && DICT[LANG] && DICT[LANG][key]) ?? (DICT && DICT.tr && DICT.tr[key]);
+    if (s == null) return null;
+    const v = Object.assign(tarihVars(), vars);
+    return s.replace(/\{(\w+)\}/g, (m, n) => (v[n] ?? m));
+  }
+  /* Simülatörün "bu ay"ı sabit bir ay adı değil: ziyaret anının ayı, seçili dilde.
+     {M} ay adı, {MC} baş harfi büyük ay adı, {D} bu ayın 5'i (son ödeme). */
+  function tarihVars() {
+    const loc = LOC[LANG] || 'tr-TR', now = new Date();
+    const M = new Intl.DateTimeFormat(loc, { month: 'long' }).format(now);
+    return {
+      M, MC: M.charAt(0).toLocaleUpperCase(loc) + M.slice(1),
+      D: new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long' }).format(new Date(now.getFullYear(), now.getMonth(), 5)),
+    };
+  }
+  /* Sözlük yüklenemezse (ağ hatası) e-posta formu anahtar adı ("mail.hello") yazmasın: Türkçe yedek */
+  const YEDEK = {"form.errClub": "Lütfen kulübünüzün adını yazın.", "mail.subjectDemo": "Kulüp Cep demo isteği", "mail.subjectPrice": "Kulüp Cep fiyat teklifi", "mail.hello": "Merhaba,", "mail.intro": "Kulübümüz için Kulüp Cep demosu ve fiyat teklifi almak istiyoruz.", "mail.club": "Kulüp", "mail.city": "Şehir", "mail.teams": "Takım sayısı", "mail.players": "Sporcu sayısı", "mail.name": "Ad soyad", "mail.phone": "Telefon", "mail.thanks": "Teşekkürler."};
+  const T = (key, vars) => t(key, vars) ?? YEDEK[key] ?? key;
+
+  function applyStatic() {
+    document.documentElement.lang = LANG;
+    for (const el of document.querySelectorAll('[data-i18n]')) {
+      const s = t(el.dataset.i18n); if (s != null) el.textContent = s;
+    }
+    for (const el of document.querySelectorAll('[data-i18n-html]')) {
+      const s = t(el.dataset.i18nHtml); if (s != null) el.innerHTML = s;
+    }
+    for (const el of document.querySelectorAll('[data-i18n-attr]')) {
+      for (const pair of el.dataset.i18nAttr.split(';')) {
+        const [attr, key] = pair.split(':'); const s = t(key);
+        if (s != null) el.setAttribute(attr, s);
+      }
+    }
+    const title = t('meta.title'); if (title) document.title = title;
+    const desc = t('meta.desc');
+    if (desc) document.querySelector('meta[name="description"]').setAttribute('content', desc);
+    document.querySelector('meta[property="og:locale"]').setAttribute('content', OG_LOC[LANG]);
+    const subj = t('mail.subjectPrice');
+    if (subj) document.getElementById('mail-price').href = 'mailto:info@kulupcep.com?subject=' + encodeURIComponent(subj);
+    const subj2 = t('mail.subjectDemo');
+    if (subj2) document.getElementById('mail-direct').href = 'mailto:info@kulupcep.com?subject=' + encodeURIComponent(subj2);
+    syncVideoLabels();
+  }
+
+  async function loadDict() {
+    if (DICT) return true;
+    try {
+      const r = await fetch('site-i18n.json', { cache: 'no-cache' });
+      if (!r.ok) throw new Error(String(r.status));
+      DICT = await r.json();
+      return true;
+    } catch { DICT = null; return false; }
+  }
+
+  const langSel = document.getElementById('lang');
+  function pickInitial() {
+    const q = new URLSearchParams(location.search).get('lang');
+    let saved = null; try { saved = localStorage.getItem(STORE); } catch {}
+    // ?lang= ile gelen dil gizlilik/koşullar sayfalarına da taşınsın (aynı anahtarı okurlar)
+    if (q && LANGS.includes(q)) { try { localStorage.setItem(STORE, q); } catch {} }
+    const nav = (navigator.language || 'tr').slice(0, 2).toLowerCase();
+    for (const c of [q, saved, nav]) if (c && LANGS.includes(c)) return c;
+    return 'tr';
+  }
+  async function setLang(lang, persist) {
+    LANG = LANGS.includes(lang) ? lang : 'tr';
+    langSel.value = LANG;
+    if (persist) { try { localStorage.setItem(STORE, LANG); } catch {} }
+    const ok = await loadDict();
+    if (ok) { applyStatic(); Sim.render(); }
+  }
+  langSel.addEventListener('change', () => setLang(langSel.value, true));
+
+  /* Mobil menü */
+  const menubtn = document.getElementById('menubtn');
+  const mnav = document.getElementById('mnav');
+  const topbar = document.querySelector('.top');
+  const closeMenu = () => { topbar.dataset.open = 'false'; menubtn.setAttribute('aria-expanded', 'false'); };
+  menubtn.addEventListener('click', () => {
+    const open = menubtn.getAttribute('aria-expanded') !== 'true';
+    menubtn.setAttribute('aria-expanded', String(open)); topbar.dataset.open = String(open);
+  });
+  mnav.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menubtn.getAttribute('aria-expanded') === 'true') { closeMenu(); menubtn.focus(); } });
+
+  document.getElementById('yil').textContent = String(new Date().getFullYear());
+
+  /* ================================================================
+     Videolar: üstteki kısa video yalnız görünürken, sessiz oynar;
+     "hareketi azalt" tercihinde kendiliğinden oynamaz. Ses düğmesi var.
+     ================================================================ */
+  const hv = document.getElementById('herovid');
+  const lv = document.getElementById('longvid');
+  const playBtn = document.getElementById('heroplay');
+  const soundBtn = document.getElementById('herosound');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let userPaused = rm.matches;
+  let heroVisible = false;
+  function syncVideoLabels() {
+    const playing = !hv.paused;
+    playBtn.setAttribute('aria-pressed', String(playing));
+    playBtn.setAttribute('aria-label', T(playing ? 'vid.pause' : 'vid.play'));
+    playBtn.querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play');
+    soundBtn.setAttribute('aria-pressed', String(!hv.muted));
+    soundBtn.setAttribute('aria-label', T(hv.muted ? 'vid.soundOn' : 'vid.soundOff'));
+    soundBtn.querySelector('use').setAttribute('href', hv.muted ? '#i-mute' : '#i-sound');
+  }
+  // Sözlük gelmeden etiket anahtar adı olmasın: TR metin HTML'de zaten yazılı.
+  const syncSafe = () => { if (DICT) syncVideoLabels(); else {
+    playBtn.setAttribute('aria-pressed', String(!hv.paused));
+    playBtn.querySelector('use').setAttribute('href', hv.paused ? '#i-play' : '#i-pause');
+    soundBtn.setAttribute('aria-pressed', String(!hv.muted));
+    soundBtn.querySelector('use').setAttribute('href', hv.muted ? '#i-mute' : '#i-sound'); } };
+  hv.addEventListener('play', syncSafe); hv.addEventListener('pause', syncSafe); hv.addEventListener('volumechange', syncSafe);
+  playBtn.addEventListener('click', () => {
+    if (hv.paused) { userPaused = false; hv.play().catch(() => {}); } else { userPaused = true; hv.pause(); }
+  });
+  soundBtn.addEventListener('click', () => {
+    hv.muted = !hv.muted;
+    if (!hv.muted && hv.paused) { userPaused = false; hv.play().catch(() => {}); }
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        heroVisible = e.isIntersecting;
+        // Kullanıcının başlattığı uzun video oynarken kısa video kendiliğinden başlayıp onu durdurmasın
+        if (heroVisible && !userPaused && !rm.matches && lv.paused) hv.play().catch(() => {});
+        if (!heroVisible && !hv.paused) hv.pause();
+      }
+    }, { threshold: 0.35 }).observe(hv);
+  }
+  rm.addEventListener('change', (e) => { if (e.matches) { userPaused = true; hv.pause(); } });
+  lv.addEventListener('play', () => { if (!hv.paused) { userPaused = true; hv.pause(); } });
+  hv.addEventListener('play', () => { if (!lv.paused) lv.pause(); });
+
+  /* ================================================================
+     Demo formu → doldurulmuş e-posta (mailto). Sunucu yok.
+     ================================================================ */
+  const form = document.getElementById('demoform');
+  const msg = document.getElementById('formmsg');
+  let lastSubmitAt = 0; // çift dokunuş iki e-posta penceresi açmasın
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (Date.now() - lastSubmitAt < 1500) return;
+    const f = Object.fromEntries(new FormData(form).entries());
+    const club = (f.club || '').trim();
+    const clubInput = document.getElementById('f-club');
+    if (!club) {
+      clubInput.setAttribute('aria-invalid', 'true');
+      msg.textContent = T('form.errClub');
+      clubInput.focus();
+      return;
+    }
+    clubInput.removeAttribute('aria-invalid');
+    const lines = [
+      T('mail.hello'), '',
+      T('mail.intro'), '',
+      T('mail.club') + ': ' + club,
+      T('mail.city') + ': ' + ((f.city || '').trim() || '-'),
+      T('mail.teams') + ': ' + (/^[1-9]\d?$/.test((f.teams || '').trim()) ? f.teams.trim() : '-'),
+      T('mail.players') + ': ' + ((f.players || '').trim() || '-'),
+      T('mail.name') + ': ' + ((f.name || '').trim() || '-'),
+      T('mail.phone') + ': ' + ((f.phone || '').trim() || '-'),
+      '', T('mail.thanks'),
+    ];
+    const subject = T('mail.subjectDemo') + ' · ' + club;
+    lastSubmitAt = Date.now();
+    location.href = 'mailto:info@kulupcep.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    msg.textContent = T('form.sent');
+  });
+
+  /* ================================================================
+     ETKİLEŞİMLİ MİNİ SİMÜLATÖR
+     Üç rol (yönetici, antrenör, veli) tek bir örnek kulüp durumunu
+     paylaşır. Kurallar gerçek uygulamadan alındı ve sadeleştirildi:
+       - Tahsilat işlenince kasaya gelir satırı yazılır (Aidat.tsx).
+       - Hatırlatma yalnız gecikenlere, aynı borç için günde bir kez (Aidat.tsx).
+       - Veli yalnız kendi çocuğunu görür; tek yazma yolu sipariştir (ParentApp.tsx).
+       - Hızlı not teknik ekibe aittir; veli koç DEĞERLENDİRMESİNİ görür (parentSync.ts).
+       - Oyuncu kaydı veli açık rızası olmadan açılmaz (KVKK).
+       - Sipariş durumları: Yeni → Hazırlanıyor → Hazır → Teslim (Siparisler.tsx).
+     ================================================================ */
+  const Sim = (() => {
+    const CHILD = 'p1';
+    const DUE = 1500;
+    const PRODUCTS = [
+      { id: 'forma', price: 850, sizes: ['XS', 'S', 'M', 'L', 'XL'], print: true },
+      { id: 'esofman', price: 1200, sizes: ['S', 'M', 'L', 'XL'] },
+      { id: 'top', price: 900, sizes: [] },
+    ];
+    const OUT_CATS = ['malzeme', 'tesis', 'ulasim', 'lisans', 'saglik', 'diger'];
+    const TAGS = [1, 2, 3, 4, 5, 6];
+    const ORDER_FLOW = ['new', 'prep', 'ready', 'done'];
+
+    let S; let role = 'admin'; let ready = false; let idSeq = 100; let lastOrderAt = 0;
+    const nid = (p) => p + (++idSeq);
+
+    function seed() {
+      return {
+        players: [
+          { id: 'p1', name: 'Deniz Kaya', no: 7 },
+          { id: 'p2', name: 'Arda Yılmaz', no: 4 },
+          { id: 'p3', name: 'Efe Demir', no: 12 },
+          { id: 'p4', name: 'Can Öztürk', no: 9 },
+          { id: 'p5', name: 'Kerem Aydın', no: 10 },
+          { id: 'p6', name: 'Mert Aksoy', no: 15 },
+        ],
+        dues: { p1: 'late', p2: 'paid', p3: 'late', p4: 'paid', p5: 'paid', p6: 'late' },
+        reminded: {},
+        tx: [
+          { id: 't1', dir: 'in', cat: 'sponsor', amt: 10000 },
+          { id: 't2', dir: 'in', cat: 'aidat', amt: DUE },
+          { id: 't3', dir: 'in', cat: 'aidat', amt: DUE },
+          { id: 't4', dir: 'in', cat: 'aidat', amt: DUE },
+          { id: 't5', dir: 'out', cat: 'tesis', amt: 6000 },
+          { id: 't6', dir: 'out', cat: 'malzeme', amt: 1200 },
+        ],
+        att: { base: 7, total: 8, saved: false, savedPresent: null, present: { p1: true, p2: true, p3: true, p4: true, p5: true, p6: true } },
+        notes: [],
+        evals: [{ pid: 'p1', key: 'sim.seedEval' }],
+        orders: [{ id: 'o1', pid: 'p3', prod: 'esofman', size: 'L', del: 'home', status: 'prep', paid: false }],
+        notifs: [],
+        fresh: { admin: false, coach: false, parent: false },
+        d: { expCat: 'malzeme', expAmt: '', notePid: 'p2', noteTag: 0, evalPid: 'p1', evalText: '', newName: '', newNo: '', newConsent: false,
+             prod: 'forma', size: '', pname: '', pno: '', del: 'club', addr: '' },
+        err: {},
+      };
+    }
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const money = (n) => new Intl.NumberFormat(LOC[LANG]).format(n) + ' ' + T('sim.cur');
+    const player = (id) => S.players.find((p) => p.id === id);
+    const prod = (id) => PRODUCTS.find((p) => p.id === id);
+
+    function totals() {
+      let inn = 0, out = 0;
+      for (const x of S.tx) { if (x.dir === 'in') inn += x.amt; else out += x.amt; }
+      return { inn, out, net: inn - out };
+    }
+    function log(key, vars, toRole) {
+      const el = document.getElementById('simlog');
+      let text = T(key, vars);
+      if (toRole) text += ' ' + T('sim.log.seen', { role: T('sim.tab.' + toRole) });
+      el.textContent = text;
+    }
+    function mark(r) { if (r !== role) S.fresh[r] = true; }
+
+    /* ---------- Yönetici ---------- */
+    function viewAdmin() {
+      const tt = totals();
+      const late = S.players.filter((p) => S.dues[p.id] === 'late');
+      const toRemind = late.filter((p) => !S.reminded[p.id]);
+      const pendingOrders = S.orders.filter((o) => o.status !== 'done').length;
+      const rows = S.players.map((p) => {
+        const st = S.dues[p.id];
+        const chip = st === 'paid' ? `<span class="chip ok">${T('sim.st.paid')}</span>` : st === 'late' ? `<span class="chip bad">${T('sim.st.late')}</span>` : `<span class="chip wait">${T('sim.st.pending')}</span>`;
+        const rem = st === 'late' && S.reminded[p.id] ? `<small>${T('sim.a.remindedToday')}</small>` : `<small>${T('sim.a.duePeriod')} · ${money(DUE)}</small>`;
+        const btn = st !== 'paid' ? `<button class="abtn" type="button" id="pay-${p.id}" data-act="pay" data-id="${p.id}" aria-label="${esc(T('sim.a.payAria', { name: p.name }))}">${T('sim.a.markPaid')}</button>` : '';
+        return `<div class="row"><div class="grow">${esc(p.name)} <span class="muted">#${p.no}</span>${rem}</div>${chip}${btn}</div>`;
+      }).join('');
+      const recent = S.tx.slice(-5).reverse().map((x) => `<div class="row"><div class="grow">${T('sim.cat.' + x.cat)}</div><b class="${x.dir === 'in' ? 'c-in' : 'c-out'}" style="color:${x.dir === 'in' ? 'var(--ok)' : 'var(--bad)'}">${x.dir === 'in' ? '+' : '−'}${money(x.amt)}</b></div>`).join('');
+      const orders = S.orders.length ? S.orders.map((o) => {
+        const p = player(o.pid); const pr = prod(o.prod);
+        const nextIdx = ORDER_FLOW.indexOf(o.status) + 1;
+        const nextBtn = nextIdx < ORDER_FLOW.length ? `<button class="abtn or" type="button" id="adv-${o.id}" data-act="adv" data-id="${o.id}">${T('sim.oa.' + ORDER_FLOW[nextIdx])}</button>` : '';
+        const payBtn = !o.paid ? `<button class="abtn" type="button" id="opay-${o.id}" data-act="opay" data-id="${o.id}">${T('sim.a.orderPaid')}</button>` : `<span class="chip ok">${T('sim.pay.done')}</span>`;
+        const detail = [o.size, o.pname ? esc(o.pname) + ' ' + esc(o.pno) : ''].filter(Boolean).join(' · ');
+        return `<div class="row"><div class="grow">${esc(p ? p.name : '—')} · ${T('sim.prod.' + o.prod)}${detail ? ' · ' + detail : ''}<small>${T(o.del === 'home' ? 'sim.del.home' : 'sim.del.club')} · ${money(pr.price)}</small></div>${statusChip(o.status)}${nextBtn}${payBtn}</div>`;
+      }).join('') : `<p class="empty">${T('sim.a.noOrders')}</p>`;
+      const err = S.err.exp ? `<p class="err" role="alert">${T(S.err.exp)}</p>` : '';
+      return `
+        ${bar('admin')}
+        <div class="card"><h3><span>${T('sim.a.cash')}</span><span>${T('sim.month')}</span></h3>
+          <div class="stats">
+            <div class="stat"><small>${T('sim.a.in')}</small><b class="in">${money(tt.inn)}</b></div>
+            <div class="stat"><small>${T('sim.a.out')}</small><b class="out">${money(tt.out)}</b></div>
+            <div class="stat"><small>${T('sim.a.net')}</small><b>${money(tt.net)}</b></div>
+          </div>
+        </div>
+        <div class="card"><h3><span>${T('sim.a.pending')}</span></h3>
+          <div class="stats" style="grid-template-columns:1fr 1fr">
+            <div class="stat"><small>${T('sim.a.lateDues')}</small><b class="out">${late.length}</b></div>
+            <div class="stat"><small>${T('sim.a.openOrders')}</small><b>${pendingOrders}</b></div>
+          </div>
+        </div>
+        <div class="card"><h3><span>${T('sim.a.dues')}</span><span>${T('sim.month')}</span></h3>
+          ${rows || `<p class="empty">${T('sim.a.noPlayers')}</p>`}
+          <button class="abtn wide or" type="button" id="remind" data-act="remind" ${toRemind.length ? '' : 'disabled'}>${T('sim.a.remind', { n: toRemind.length })}</button>
+          <p class="hint">${T('sim.a.remindHint')}</p>
+        </div>
+        <div class="card"><h3><span>${T('sim.a.expense')}</span></h3>
+          <div class="fld2">
+            <div class="fld"><label for="exp-cat">${T('sim.a.category')}</label><select id="exp-cat" data-d="expCat">${OUT_CATS.map((c) => `<option value="${c}" ${S.d.expCat === c ? 'selected' : ''}>${T('sim.cat.' + c)}</option>`).join('')}</select></div>
+            <div class="fld"><label for="exp-amt">${T('sim.a.amount')}</label><input id="exp-amt" data-d="expAmt" inputmode="numeric" value="${esc(S.d.expAmt)}" ${S.err.exp ? 'aria-invalid="true"' : ''} autocomplete="off" /></div>
+          </div>
+          ${err}
+          <button class="abtn wide" type="button" id="addexp" data-act="addexp">${T('sim.a.addExpense')}</button>
+          <h3 style="margin-top:12px"><span>${T('sim.a.recent')}</span></h3>
+          ${recent}
+        </div>
+        <div class="card"><h3><span>${T('sim.a.orders')}</span></h3>${orders}</div>
+        <p class="lockline">${T('sim.a.lock')}</p>`;
+    }
+    function statusChip(st) {
+      const cls = { new: 'info', prep: 'wait', ready: 'ok', done: 'mute' }[st];
+      return `<span class="chip ${cls}">${T('sim.os.' + st)}</span>`;
+    }
+    function bar(r) {
+      const color = { admin: 'var(--orange)', coach: 'var(--lime)', parent: 'var(--blue)' }[r];
+      return `<div class="app-bar"><div class="app-club"><span class="crest" aria-hidden="true">KB</span><span translate="no">Kuzey Basket</span></div><span class="rchip" style="--rc:${color}">${T('sim.tab.' + r)} · U‑14</span></div>`;
+    }
+
+    /* ---------- Antrenör ---------- */
+    function viewCoach() {
+      const a = S.att;
+      const att = S.players.map((p) => {
+        const on = a.present[p.id] !== false;
+        return `<div class="row"><div class="grow">${esc(p.name)} <span class="muted">#${p.no}</span></div><button class="abtn tog" type="button" id="att-${p.id}" data-act="att" data-id="${p.id}" aria-pressed="${on}" aria-label="${esc(T('sim.c.attAria', { name: p.name }))}">${T(on ? 'sim.c.here' : 'sim.c.absent')}</button></div>`;
+      }).join('');
+      const opts = (sel) => S.players.map((p) => `<option value="${p.id}" ${sel === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+      const tags = TAGS.map((i) => `<button class="tagbtn" type="button" id="tag-${i}" data-act="tag" data-id="${i}" aria-pressed="${S.d.noteTag === i}">${T('sim.tag.' + i)}</button>`).join('');
+      const notes = S.notes.slice(0, 3).map((n) => `<div class="row"><div class="grow">${esc(player(n.pid)?.name ?? '—')}<small>${T('sim.tag.' + n.tag)}</small></div><span class="chip mute">${T('sim.c.staffOnly')}</span></div>`).join('');
+      const roster = S.players.map((p) => `<div class="row"><div class="grow">${esc(p.name)} <span class="muted">#${p.no}</span>${p.id === CHILD ? `<small>${T('sim.c.childHint')}</small>` : ''}</div><button class="abtn" type="button" id="rm-${p.id}" data-act="rm" data-id="${p.id}" aria-label="${esc(T('sim.c.removeAria', { name: p.name }))}">${T('sim.c.remove')}</button></div>`).join('');
+      const e = S.err;
+      return `
+        ${bar('coach')}
+        <div class="card"><h3><span>${T('sim.c.today')}</span><span>${T('sim.c.session')}</span></h3>
+          ${att || `<p class="empty">${T('sim.a.noPlayers')}</p>`}
+          <button class="abtn wide go" type="button" id="saveatt" data-act="saveatt" ${S.players.length ? '' : 'disabled'}>${T(a.saved ? 'sim.c.updateAtt' : 'sim.c.saveAtt')}</button>
+        </div>
+        <div class="card"><h3><span>${T('sim.c.quick')}</span><span>${T('sim.c.taps')}</span></h3>
+          <div class="fld"><label for="note-p">${T('sim.c.player')}</label><select id="note-p" data-d="notePid">${opts(S.d.notePid)}</select></div>
+          <p class="lbl" style="margin:8px 0 0;font-size:12px;color:var(--ink-2);font-weight:600" id="tags-l">${T('sim.c.tag')}</p>
+          <div class="tags" role="group" aria-labelledby="tags-l">${tags}</div>
+          ${e.note ? `<p class="err" role="alert">${T(e.note)}</p>` : ''}
+          <button class="abtn wide" type="button" id="savenote" data-act="savenote" ${S.players.length ? '' : 'disabled'}>${T('sim.c.saveNote')}</button>
+          <p class="hint">${T('sim.c.noteHint')}</p>
+          ${notes}
+        </div>
+        <div class="card"><h3><span>${T('sim.c.eval')}</span><span>${T('sim.c.shared')}</span></h3>
+          <div class="fld"><label for="eval-p">${T('sim.c.player')}</label><select id="eval-p" data-d="evalPid">${opts(S.d.evalPid)}</select></div>
+          <div class="fld"><label for="eval-t">${T('sim.c.evalText')}</label><textarea id="eval-t" data-d="evalText" maxlength="200" ${e.eval ? 'aria-invalid="true"' : ''}>${esc(S.d.evalText)}</textarea></div>
+          ${e.eval ? `<p class="err" role="alert">${T(e.eval)}</p>` : ''}
+          <button class="abtn wide go" type="button" id="saveeval" data-act="saveeval" ${S.players.length ? '' : 'disabled'}>${T('sim.c.share')}</button>
+        </div>
+        <div class="card"><h3><span>${T('sim.c.roster', { n: S.players.length })}</span></h3>
+          ${roster || `<p class="empty">${T('sim.a.noPlayers')}</p>`}
+          <div class="fld2">
+            <div class="fld"><label for="new-n">${T('sim.c.name')}</label><input id="new-n" data-d="newName" value="${esc(S.d.newName)}" maxlength="40" autocomplete="off" ${e.add && !S.d.newName.trim() ? 'aria-invalid="true"' : ''} /></div>
+            <div class="fld"><label for="new-no">${T('sim.c.no')}</label><input id="new-no" data-d="newNo" inputmode="numeric" value="${esc(S.d.newNo)}" maxlength="2" autocomplete="off" /></div>
+          </div>
+          <label class="check"><input type="checkbox" id="new-c" data-d="newConsent" ${S.d.newConsent ? 'checked' : ''} /><span>${T('sim.c.consent')}</span></label>
+          ${e.add ? `<p class="err" role="alert">${T(e.add)}</p>` : ''}
+          <button class="abtn wide" type="button" id="addp" data-act="addp">${T('sim.c.add')}</button>
+        </div>
+        <p class="lockline">${T('sim.c.lock')}</p>`;
+    }
+
+    /* ---------- Veli ---------- */
+    function viewParent() {
+      const kid = player(CHILD);
+      if (!kid) {
+        return `${bar('parent')}<div class="card"><h3><span>${T('sim.p.noChildH')}</span></h3><p class="empty">${T('sim.p.noChild')}</p></div>`;
+      }
+      const a = S.att;
+      const attended = a.base + (a.saved && a.savedPresent ? 1 : 0);
+      const total = a.total + (a.saved ? 1 : 0);
+      const pct = Math.round((attended / total) * 100);
+      const ev = S.evals.find((x) => x.pid === CHILD);
+      const evText = ev ? (ev.key ? T(ev.key) : esc(ev.text)) : null;
+      const st = S.dues[CHILD];
+      const dueChip = st === 'paid' ? `<span class="chip ok">${T('sim.st.paid')}</span>` : st === 'late' ? `<span class="chip bad">${T('sim.st.late')}</span>` : `<span class="chip wait">${T('sim.st.pending')}</span>`;
+      const remaining = st === 'paid' ? 0 : DUE;
+      const notifs = S.notifs.map((n) => `<div class="notif" role="note"><b>${T('sim.p.notifH')}</b>${T('sim.p.notif', { amt: money(n.amt) })}</div>`).join('');
+      const myOrders = S.orders.filter((o) => o.pid === CHILD);
+      const ordersHtml = myOrders.length ? myOrders.map((o) => `<div class="row"><div class="grow">${T('sim.prod.' + o.prod)}${o.size ? ' · ' + o.size : ''}${o.pname ? ' · ' + esc(o.pname) + ' ' + esc(o.pno) : ''}<small>${T(o.del === 'home' ? 'sim.del.home' : 'sim.del.club')}${o.paid ? ' · ' + T('sim.pay.done') : ''}</small></div>${statusChip(o.status)}</div>`).join('') : `<p class="empty">${T('sim.p.noOrders')}</p>`;
+      const pr = prod(S.d.prod);
+      const e = S.err;
+      const sizeField = pr.sizes.length ? `<div class="fld"><label for="o-size">${T('sim.p.size')}</label><select id="o-size" data-d="size" ${e.size ? 'aria-invalid="true"' : ''}><option value="">${T('sim.p.chooseSize')}</option>${pr.sizes.map((s) => `<option ${S.d.size === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>` : '';
+      const printFields = pr.print ? `<div class="fld2"><div class="fld"><label for="o-pn">${T('sim.p.printName')}</label><input id="o-pn" data-d="pname" maxlength="12" value="${esc(S.d.pname)}" autocomplete="off" ${e.pname ? 'aria-invalid="true"' : ''} /></div><div class="fld"><label for="o-no">${T('sim.p.printNo')}</label><input id="o-no" data-d="pno" inputmode="numeric" maxlength="2" value="${esc(S.d.pno)}" autocomplete="off" ${e.pno ? 'aria-invalid="true"' : ''} /></div></div>` : '';
+      const addr = S.d.del === 'home' ? `<div class="fld"><label for="o-addr">${T('sim.p.addr')}</label><input id="o-addr" data-d="addr" value="${esc(S.d.addr)}" maxlength="80" autocomplete="off" ${e.addr ? 'aria-invalid="true"' : ''} /></div>` : '';
+      const errs = ['size', 'pname', 'pno', 'addr'].filter((k) => e[k]).map((k) => `<p class="err" role="alert">${T(e[k])}</p>`).join('');
+      return `
+        ${bar('parent')}
+        ${notifs}
+        <div class="card"><div class="kid"><span class="avatar" aria-hidden="true">DK</span><div><b>${esc(kid.name)}</b> <span class="muted">#${kid.no} · U‑14</span><br><small class="muted">${T('sim.p.onlyChild')}</small></div></div></div>
+        <div class="card"><h3><span>${T('sim.p.next')}</span></h3><b>${T('sim.p.nextEvent')}</b></div>
+        <div class="card"><h3><span>${T('sim.p.att')}</span><span>${T('sim.p.last30')}</span></h3>
+          <div class="big">${T('sim.p.pct', { n: pct })}</div><small class="muted">${T('sim.p.attOf', { a: attended, b: total })}</small>
+          <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+          ${a.saved ? `<p class="hint">${T(a.savedPresent ? 'sim.p.todayHere' : 'sim.p.todayAbsent')}</p>` : ''}
+        </div>
+        <div class="card"><h3><span>${T('sim.p.coachNote')}</span></h3>${evText ? `<p class="quote">${evText}</p>` : `<p class="empty">${T('sim.p.noNote')}</p>`}</div>
+        <div class="card"><h3><span>${T('sim.p.dues')}</span><span>${T('sim.month')}</span></h3>
+          <div class="row"><div class="grow">${T('sim.p.remaining')}<small>${T('sim.p.dueDate')}</small></div><b>${money(remaining)}</b>${dueChip}</div>
+          <p class="hint">${T('sim.p.noPay')}</p>
+        </div>
+        <div class="card"><h3><span>${T('sim.p.shop')}</span></h3>
+          <div class="fld"><label for="o-prod">${T('sim.p.product')}</label><select id="o-prod" data-d="prod">${PRODUCTS.map((p) => `<option value="${p.id}" ${S.d.prod === p.id ? 'selected' : ''}>${T('sim.prod.' + p.id)} · ${money(p.price)}</option>`).join('')}</select></div>
+          ${sizeField}${printFields}
+          <div class="fld"><span class="lbl" id="del-l">${T('sim.p.delivery')}</span>
+            <div class="radios" role="radiogroup" aria-labelledby="del-l">
+              <label><input type="radio" name="del" id="del-club" value="club" data-d="del" ${S.d.del === 'club' ? 'checked' : ''} />${T('sim.del.club')}</label>
+              <label><input type="radio" name="del" id="del-home" value="home" data-d="del" ${S.d.del === 'home' ? 'checked' : ''} />${T('sim.del.home')}</label>
+            </div>
+          </div>
+          ${addr}${errs}
+          <button class="abtn wide bl" type="button" id="order" data-act="order">${T('sim.p.order')}</button>
+        </div>
+        <div class="card"><h3><span>${T('sim.p.myOrders')}</span></h3>${ordersHtml}</div>
+        <p class="lockline">${T('sim.p.lock')}</p>`;
+    }
+
+    /* ---------- Eylemler ---------- */
+    const actions = {
+      pay(id) {
+        if (S.dues[id] === 'paid') return;
+        S.dues[id] = 'paid'; delete S.reminded[id];
+        S.tx.push({ id: nid('t'), dir: 'in', cat: 'aidat', amt: DUE });
+        const p = player(id);
+        if (id === CHILD) { S.notifs = []; mark('parent'); log('sim.log.paid', { name: p.name }, 'parent'); }
+        else log('sim.log.paidOther', { name: p.name });
+      },
+      remind() {
+        const targets = S.players.filter((p) => S.dues[p.id] === 'late' && !S.reminded[p.id]);
+        if (!targets.length) { log('sim.log.remindNone'); return; }
+        for (const p of targets) {
+          S.reminded[p.id] = true;
+          if (p.id === CHILD) S.notifs.unshift({ amt: DUE });
+        }
+        if (targets.some((p) => p.id === CHILD)) { mark('parent'); log('sim.log.remind', { n: targets.length }, 'parent'); }
+        else log('sim.log.remind', { n: targets.length });
+      },
+      addexp() {
+        const raw = String(S.d.expAmt).replace(/[.\s]/g, '').replace(',', '.');
+        const n = Number(raw);
+        if (!/^\d+(\.0+)?$/.test(raw) || !Number.isFinite(n) || n <= 0 || n > 1000000 || !Number.isInteger(n)) { S.err.exp = 'sim.err.amount'; return; }
+        S.tx.push({ id: nid('t'), dir: 'out', cat: S.d.expCat, amt: n });
+        S.d.expAmt = '';
+        log('sim.log.expense', { cat: T('sim.cat.' + S.d.expCat), amt: money(n) });
+      },
+      adv(id) {
+        const o = S.orders.find((x) => x.id === id); if (!o) return;
+        const i = ORDER_FLOW.indexOf(o.status); if (i >= ORDER_FLOW.length - 1) return;
+        o.status = ORDER_FLOW[i + 1];
+        if (o.pid === CHILD) { mark('parent'); log('sim.log.orderStatus', { st: T('sim.os.' + o.status) }, 'parent'); }
+        else log('sim.log.orderStatusOther', { st: T('sim.os.' + o.status) });
+      },
+      opay(id) {
+        const o = S.orders.find((x) => x.id === id); if (!o || o.paid) return;
+        o.paid = true;
+        S.tx.push({ id: nid('t'), dir: 'in', cat: 'magaza', amt: prod(o.prod).price });
+        if (o.pid === CHILD) mark('parent');
+        log('sim.log.orderPaid', { amt: money(prod(o.prod).price) });
+      },
+      att(id) { S.att.present[id] = S.att.present[id] === false; },
+      saveatt() {
+        S.att.saved = true; S.att.savedPresent = S.att.present[CHILD] !== false;
+        if (player(CHILD)) { mark('parent'); log('sim.log.att', {}, 'parent'); } else log('sim.log.att');
+      },
+      tag(id) { S.d.noteTag = Number(id); delete S.err.note; },
+      savenote() {
+        if (!S.d.noteTag) { S.err.note = 'sim.err.tag'; return; }
+        if (!player(S.d.notePid)) return;
+        S.notes.unshift({ pid: S.d.notePid, tag: S.d.noteTag });
+        S.d.noteTag = 0;
+        log('sim.log.note');
+      },
+      saveeval() {
+        const text = S.d.evalText.trim();
+        if (text.length < 3) { S.err.eval = 'sim.err.eval'; return; }
+        if (!player(S.d.evalPid)) return;
+        S.evals = S.evals.filter((x) => x.pid !== S.d.evalPid);
+        S.evals.unshift({ pid: S.d.evalPid, text });
+        S.d.evalText = '';
+        if (S.d.evalPid === CHILD) { mark('parent'); log('sim.log.eval', {}, 'parent'); }
+        else log('sim.log.evalOther', { name: player(S.d.evalPid).name });
+      },
+      rm(id) {
+        const p = player(id); if (!p) return;
+        S.players = S.players.filter((x) => x.id !== id);
+        delete S.dues[id]; delete S.reminded[id];
+        S.orders = S.orders.filter((o) => o.pid !== id);
+        S.notes = S.notes.filter((n) => n.pid !== id);
+        S.evals = S.evals.filter((n) => n.pid !== id);
+        if (S.d.notePid === id) S.d.notePid = S.players[0]?.id ?? '';
+        if (S.d.evalPid === id) S.d.evalPid = S.players[0]?.id ?? '';
+        mark('admin');
+        if (id === CHILD) { S.notifs = []; mark('parent'); log('sim.log.removedChild', { name: p.name }, 'parent'); }
+        else log('sim.log.removed', { name: p.name }, 'admin');
+      },
+      addp() {
+        const name = S.d.newName.trim().replace(/\s+/g, ' ');
+        const noRaw = S.d.newNo.trim();
+        const no = noRaw === '' ? null : Number(noRaw);
+        if (name.length < 2) { S.err.add = 'sim.err.name'; return; }
+        if (no === null || !Number.isInteger(no) || no < 0 || no > 99) { S.err.add = 'sim.err.no'; return; }
+        if (!S.d.newConsent) { S.err.add = 'sim.err.consent'; return; }
+        const id = nid('p');
+        S.players.push({ id, name, no });
+        S.dues[id] = 'pending'; S.att.present[id] = true;
+        S.d.newName = ''; S.d.newNo = ''; S.d.newConsent = false;
+        mark('admin');
+        log('sim.log.added', { name }, 'admin');
+      },
+      order() {
+        if (Date.now() - lastOrderAt < 500) return;
+        const pr = prod(S.d.prod);
+        if (pr.sizes.length && !S.d.size) S.err.size = 'sim.err.size';
+        if (pr.print && !S.d.pname.trim()) S.err.pname = 'sim.err.pname';
+        if (pr.print) { const n = Number(S.d.pno); if (S.d.pno.trim() === '' || !Number.isInteger(n) || n < 0 || n > 99) S.err.pno = 'sim.err.pno'; }
+        if (S.d.del === 'home' && S.d.addr.trim().length < 5) S.err.addr = 'sim.err.addr';
+        if (Object.keys(S.err).length) return;
+        S.orders.unshift({ id: nid('o'), pid: CHILD, prod: pr.id, size: pr.sizes.length ? S.d.size : '', pname: pr.print ? S.d.pname.trim().toLocaleUpperCase(LOC[LANG]) : '', pno: pr.print ? String(Number(S.d.pno)) : '', del: S.d.del, status: 'new', paid: false });
+        S.d.size = ''; S.d.pname = ''; S.d.pno = ''; S.d.addr = ''; lastOrderAt = Date.now();
+        mark('admin');
+        log('sim.log.order', { prod: T('sim.prod.' + pr.id) }, 'admin');
+      },
+    };
+
+    /* ---------- Çizim + odak koruma ---------- */
+    const screen = document.getElementById('simscreen');
+    const tabs = [...document.querySelectorAll('.simtab')];
+    function render() {
+      if (!ready || !DICT) return;
+      const active = document.activeElement;
+      const focusId = active && screen.contains(active) ? active.id : null;
+      const scroll = screen.scrollTop;
+      screen.innerHTML = role === 'admin' ? viewAdmin() : role === 'coach' ? viewCoach() : viewParent();
+      screen.scrollTop = scroll;
+      for (const tb of tabs) {
+        const r = tb.dataset.r; const sel = r === role;
+        tb.setAttribute('aria-selected', String(sel)); tb.tabIndex = sel ? 0 : -1;
+        tb.dataset.fresh = String(!!S.fresh[r] && !sel);
+        tb.querySelector('.freshsr').textContent = S.fresh[r] && !sel ? ' (' + T('sim.updated') + ')' : '';
+      }
+      screen.setAttribute('aria-labelledby', 'tab-' + role);
+      if (focusId) {
+        const el = document.getElementById(focusId);
+        if (el && !el.disabled) el.focus({ preventScroll: true }); else screen.focus({ preventScroll: true });
+      }
+    }
+    function setRole(r, focusTab) {
+      role = r; S.fresh[r] = false; S.err = {};
+      screen.scrollTop = 0;
+      render();
+      if (focusTab) document.getElementById('tab-' + r).focus();
+    }
+    tabs.forEach((tb, i) => {
+      tb.addEventListener('click', () => setRole(tb.dataset.r));
+      tb.addEventListener('keydown', (e) => {
+        let j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); setRole(tabs[j].dataset.r, true); }
+      });
+    });
+    screen.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+      const act = b.dataset.act;
+      if (!['tag', 'att'].includes(act)) S.err = {};
+      actions[act](b.dataset.id);
+      render();
+    });
+    screen.addEventListener('input', (e) => {
+      const k = e.target.dataset.d; if (!k) return;
+      if (e.target.type === 'checkbox') S.d[k] = e.target.checked;
+      else S.d[k] = e.target.value;
+    });
+    screen.addEventListener('change', (e) => {
+      const k = e.target.dataset.d; if (!k) return;
+      if (e.target.type === 'checkbox') { S.d[k] = e.target.checked; return; }
+      S.d[k] = e.target.value;
+      // Ürün ya da teslim şekli formu değiştirir → yeniden çiz
+      if (k === 'prod' || k === 'del') { if (k === 'prod') S.d.size = ''; S.err = {}; render(); }
+    });
+    document.getElementById('simreset').addEventListener('click', () => {
+      S = seed(); idSeq = 100; role = 'admin'; render();
+      document.getElementById('simlog').textContent = T('sim.log.reset');
+    });
+
+    function init() {
+      S = seed(); ready = true;
+      if (!DICT) { document.getElementById('simfail').innerHTML = '<p>Örnek kulüp yüklenemedi. Sayfayı yenileyin.</p>'; return; }
+      render();
+    }
+    return { render, init };
+  })();
+
+  (async () => {
+    const initial = pickInitial();
+    LANG = initial; langSel.value = initial;
+    await loadDict();
+    if (DICT && LANG !== 'tr') applyStatic();
+    else if (DICT) syncVideoLabels();
+    Sim.init();
+  })();
+})();
+</script>
+</body>
+</html>
