@@ -1,0 +1,5 @@
+{
+  "minNative": "1.0",
+  "minWeb": "1.0.0",
+  "_not": "Uygulamanın en az sürümü. Eşiği yükseltmek bütün eski istemcileri 'güncelle' ekranına alır; yalnız sürüm kapısı kararıyla değiştirin (docs/coklu-spor/MIMARI.md §6)."
+}

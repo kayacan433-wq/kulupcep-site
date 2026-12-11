@@ -4,25 +4,25 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Kulüp Cep — Kulübün tamamı tek uygulamada</title>
-<meta name="description" content="Basketbol kulüpleri için tek uygulama: antrenör sahada antrenmanı yürütür, veli gelişimi ve aidatı cebinden görür, yönetici kasa, aidat ve siparişleri izler. İnternetsiz çalışır, 6 dil." />
+<meta name="description" content="Spor kulüpleri için tek uygulama, 25 branş: antrenman, maç ve müsabaka kaydı, aidat, mağaza ve veli iletişimi. Antrenör, veli, yönetici ve sporcu için. İnternetsiz, 6 dil." />
 <meta name="theme-color" content="#0B0E14" />
 <meta name="color-scheme" content="dark" />
-<link rel="canonical" href="https://kulupcep.com/" />
+<link rel="canonical" href="https://www.kulupcep.com/" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Kulüp Cep" />
 <meta property="og:locale" content="tr_TR" />
-<meta property="og:url" content="https://kulupcep.com/" />
+<meta property="og:url" content="https://www.kulupcep.com/" />
 <meta property="og:title" content="Kulüp Cep — Kulübün tamamı tek uygulamada" />
-<meta property="og:description" content="Antrenör, veli ve yönetici için tek uygulama: antrenman, gelişim, aidat, kasa ve forma siparişi. Size özel demo için bize yazın." />
-<meta property="og:image" content="https://kulupcep.com/og.png" />
+<meta property="og:description" content="Spor kulüpleri için tek uygulama, 25 branş: antrenman, maç ve müsabaka kaydı, aidat, mağaza ve veli iletişimi. Antrenör, veli, yönetici ve sporcu için. İnternetsiz, 6 dil." />
+<meta property="og:image" content="https://www.kulupcep.com/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="KULÜPCEP — Kulübün tamamı tek uygulamada." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Kulüp Cep — Kulübün tamamı tek uygulamada" />
-<meta name="twitter:description" content="Antrenör, veli ve yönetici için tek uygulama. Size özel demo için bize yazın." />
-<meta name="twitter:image" content="https://kulupcep.com/og.png" />
+<meta name="twitter:description" content="Spor kulüpleri için tek uygulama, 25 branş: antrenman, maç ve müsabaka kaydı, aidat, mağaza ve veli iletişimi. Antrenör, veli, yönetici ve sporcu için. İnternetsiz, 6 dil." />
+<meta name="twitter:image" content="https://www.kulupcep.com/og.png" />
 
 <!-- Favicon: uygulama ikonunun (public/icon.svg) aynısı, gömülü -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230B0E14'/%3E%3Cg fill='none' stroke='%23C8F24F' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M187.7 139.9V301.7H324.3V139.9' stroke-width='14' opacity='.45'/%3E%3Cpath d='M72.1 139.9V223.3A188.2 188.2 0 0 0 439.9 223.3V139.9' stroke-width='20'/%3E%3Cpath d='M230.9 173.4H281.1' stroke-width='16'/%3E%3Ccircle cx='256' cy='187' r='9.5' stroke-width='12'/%3E%3C/g%3E%3C/svg%3E" />
@@ -30,7 +30,7 @@
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kulüp Cep","url":"https://kulupcep.com/","applicationCategory":"SportsApplication","operatingSystem":"iOS, Android, Web","inLanguage":["tr","en","es","de","it","ru"],"description":"Basketbol kulüpleri için antrenör, veli ve yönetici uygulaması: antrenman, gelişim takibi, aidat, kasa ve sipariş.","publisher":{"@type":"Organization","name":"Kulüp Cep","email":"info@kulupcep.com","sameAs":["https://instagram.com/kulupcep"]}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kulüp Cep","url":"https://www.kulupcep.com/","applicationCategory":"SportsApplication","operatingSystem":"iOS, Android, Web","inLanguage":["tr","en","es","de","it","ru"],"description":"Spor kulüpleri için tek uygulama, 25 branş: antrenman, maç ve müsabaka kaydı, aidat, mağaza ve veli iletişimi. Antrenör, veli, yönetici ve sporcu için. İnternetsiz, 6 dil.","publisher":{"@type":"Organization","name":"Kulüp Cep","email":"info@kulupcep.com","sameAs":["https://instagram.com/kulupcep"]}}
 </script>
 
 <style>
@@ -152,12 +152,16 @@
   .lang { order: 2; } .top-cta { order: 3; } .menubtn { order: 4; }
   .nav a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .95rem; padding: .55rem .7rem; border-radius: 8px; white-space: nowrap; }
   .nav a:hover { color: var(--ink); background: rgb(255 255 255 / .05); }
+  .nav a.nav-login { color: var(--lime); }
+  /* «Giriş» eklenince ES/DE/RU menüsü 1185–1365 px arasında 11–66 px taşıyordu (ölçüldü): bu aralıkta sıkı aralık */
+  @media (min-width: 1185px) and (max-width: 1440px) { .nav { gap: 0; } .nav a { padding-inline: .5rem; } .top .wrap { gap: .75rem; } }
   .lang { background: var(--s1); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; min-height: 44px; padding: 0 .6rem; font: 600 .9rem var(--f-body); }
   .menubtn { display: none; background: transparent; color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; min-height: 44px; min-width: 44px; padding: 0 .9rem; font: 600 .95rem var(--f-body); cursor: pointer; margin-left: auto; }
   .menubtn[aria-expanded="true"] { border-color: var(--lime); color: var(--lime); }
-  /* 1160: RU/ES/DE menü yazıları 981–1130 arasında sığmıyordu (iki satır, CTA ekran dışı) */
+  /* 1160: RU/ES/DE menü yazıları 981–1130 arasında sığmıyordu (iki satır, CTA ekran dışı).
+     1184: «Branşlar» menüye girince RU 1161–1176 arasında 14 px taşıyordu (WP6, ölçüldü). */
   .nav a.nav-m { display: none; }
-  @media (max-width: 1160px) {
+  @media (max-width: 1184px) {
     .top .wrap { flex-wrap: wrap; }
     .menubtn { display: inline-flex; align-items: center; }
     .nav, .lang { display: none; }
@@ -210,6 +214,26 @@
     .crow > div::before { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .35rem; }
     .crow .before::before { content: attr(data-label); color: var(--ink-3); } .crow .after::before { content: attr(data-label); color: var(--lime); } }
 
+  /* Branşlar: kategori değer önerileri + 25 spor ızgarası (scripts/site-sporlar.mjs üretir) */
+  .brvs { list-style: none; margin: 0 0 clamp(2rem, 4vw, 3rem); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .brv { --rc: var(--lime); background: var(--s1); border: 1px solid var(--line); border-top: 4px solid var(--rc); border-radius: var(--r); padding: 1.3rem; display: grid; gap: .5rem; align-content: start; }
+  .brv[data-k="olcum"] { --rc: var(--blue); } .brv[data-k="raket"] { --rc: var(--violet); } .brv[data-k="takim"] { --rc: var(--orange); }
+  .brv h3 { font-size: 1.1rem; }
+  .brv p { color: var(--ink-2); font-size: .95rem; }
+  @media (max-width: 1000px) { .brvs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .brvs { grid-template-columns: 1fr; } }
+  .spcats { display: grid; gap: 1.75rem; }
+  .spcat h3 { font-family: var(--f-mono); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .75rem; }
+  .spgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: .75rem; }
+  @media (max-width: 600px) { .spgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; } .sp { padding: .8rem .75rem; font-size: .82rem; } .sp b { font-size: 1rem; } }
+  @media (max-width: 330px) { .spgrid { grid-template-columns: 1fr; } }
+  .sp { display: grid; gap: .2rem; align-content: start; height: 100%; min-height: 44px; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: var(--s1); color: var(--ink-2); text-decoration: none; font-size: .88rem; line-height: 1.4; transition: border-color .15s ease, background-color .15s ease; }
+  .sp b { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; color: var(--ink); margin-bottom: .2rem; }
+  .sp { grid-template-columns: minmax(0, 1fr); } /* DE «Beachvolleyball», «Rhythmische Sportgymnastik» 360 px'te kartı 4 px taşırıyordu (ölçüldü) */
+  .sp b, .sp span { overflow-wrap: anywhere; hyphens: auto; }
+  .sp b::after { content: "\00a0→"; color: var(--lime); }
+  .sp:hover { border-color: var(--lime); background: rgb(200 242 79 / .04); }
+
   /* Roller */
   .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .role { --rc: var(--lime); position: relative; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(1.25rem, 3vw, 1.75rem); display: grid; gap: 1rem; align-content: start; overflow: hidden; }
@@ -259,6 +283,8 @@
   @media (max-width: 900px) { .sim { grid-template-columns: 1fr; } .sim-phone { justify-self: center; } }
   @media (max-width: 400px) { .sim-phone .phone { padding: 7px; border-radius: 36px; } .sim-screen { border-radius: 30px; padding-inline: 9px; } .sim-phone .phone::before { top: 14px; } }
   .simnote { font-size: .85rem; color: var(--ink-3); }
+  .simsport { margin: 1rem 0 0; padding-left: .8rem; border-left: 3px solid var(--lime); color: var(--ink-2); font-size: .95rem; max-width: 60ch; }
+  .simsport a { display: inline-block; padding-block: .7rem; margin-block: -.7rem; font-weight: 600; } /* satır yerleşimi değişmeden ≥ 44 px dokunma alanı */
   .simfail { background: var(--s1); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
 
   /* Uygulama içi bileşenler (simülatör) */
@@ -370,6 +396,21 @@
   .ff input { min-height: 48px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font: 16px var(--f-body); padding: .6rem .8rem; width: 100%; }
   .ff input:focus-visible { outline-offset: 1px; }
   .formmsg { font-size: .92rem; color: var(--ink-2); min-height: 1.4em; }
+  /* Branşlar: çoklu seçim, açılır onay kutusu ızgarası (25 branş, kategoriye göre) */
+  form.demo fieldset.brs { gap: 0; min-width: 0; }
+  form.demo .brs legend { font-family: var(--f-body); font-weight: 600; font-size: .92rem; color: var(--ink-2); margin-bottom: .35rem; }
+  .brs summary { list-style: none; display: flex; align-items: center; gap: .75rem; min-height: 48px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); padding: .6rem .8rem; cursor: pointer; font: 600 16px var(--f-body); }
+  .brs summary::-webkit-details-marker { display: none; }
+  .brs summary::after { content: ''; flex: none; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+  .brs details[open] summary { border-color: var(--lime); }
+  .brs details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .brs summary:focus-visible { outline-offset: 1px; }
+  .brn { margin-left: auto; font-weight: 400; font-size: .85rem; color: var(--ink-3); text-align: right; }
+  .brn.on { color: var(--lime); font-weight: 600; }
+  .brgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr)); gap: 0 .75rem; padding: .25rem .25rem 0; } /* 360 px'te iki sütun */
+  .brcat { grid-column: 1 / -1; margin: .75rem 0 0; font-family: var(--f-mono); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .ff .brgrid label { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 400; font-size: .95rem; color: var(--ink); cursor: pointer; overflow-wrap: break-word; hyphens: auto; line-height: 1.25; }
+  .ff .brgrid input { width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; flex: none; accent-color: var(--lime); }
   @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
   @media (max-width: 420px) { .f2 { grid-template-columns: 1fr; } }
 
@@ -436,12 +477,14 @@
     <a class="btn btn--fill btn--sm top-cta" href="#iletisim" data-i18n="cta.contact">Bize ulaşın</a>
     <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mnav" data-i18n="nav.menu">Menü</button>
     <nav class="nav" id="mnav" aria-label="Ana menü" data-i18n-attr="aria-label:nav.aria">
+      <a href="#branslar" data-i18n="nav.sports">Branşlar</a>
       <a href="#roller" data-i18n="nav.roles">Roller</a>
       <a href="#nasil" data-i18n="nav.how">Nasıl çalışır</a>
       <a href="#dene" data-i18n="nav.try">Deneyin</a>
       <a href="#ozellikler" data-i18n="nav.features">Özellikler</a>
       <a href="#fiyat" data-i18n="nav.pricing">Fiyat</a>
       <a href="#sss" data-i18n="nav.faq">SSS</a>
+      <a class="nav-login" href="https://app.kulupcep.com" data-i18n="nav.login">Giriş</a>
       <a class="nav-m" href="#iletisim" data-i18n="cta.contact">Bize ulaşın</a>
     </nav>
     <select class="lang" id="lang" aria-label="Dil" data-i18n-attr="aria-label:nav.lang">
@@ -461,9 +504,9 @@
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="pill tag" data-i18n="hero.tag">● Basketbol kulüpleri için</span>
+      <span class="pill tag" data-i18n="hero.tag">● Spor kulüpleri için · 25 branş</span>
       <h1 id="hero-h" data-i18n-html="hero.h1">Kulübün tamamı <em>tek uygulamada.</em></h1>
-      <p class="lede" data-i18n="hero.lede">Antrenör antrenmanı sahada yürütür. Veli çocuğunun takvimini, gelişimini ve aidatını cebinden görür. Yönetici kasayı, aidatı ve siparişleri tek ekrandan izler. WhatsApp grubu, defter ve Excel yerine tek uygulama.</p>
+      <p class="lede" data-i18n="hero.lede">Basketboldan judoya, yüzmeden satranca: sporunuzu seçin, ekranlar o sporun diliyle gelsin. Antrenör antrenmanı sahada yürütür. Veli çocuğunun takvimini, gelişimini ve aidatını cebinden görür. Yönetici kasayı, aidatı ve siparişleri tek ekrandan izler.</p>
       <div class="ctas">
         <a class="btn btn--fill" href="#iletisim" data-i18n="cta.demo">Ücretsiz demo isteyin</a>
         <a class="btn btn--line" href="#dene" data-i18n="cta.try">Örnek kulübü deneyin</a>
@@ -498,7 +541,7 @@
           </div>
         </div>
       </div>
-      <figcaption class="phone-cap small muted" data-i18n="vid.short.cap">33 saniyelik tanıtım · uzun hâli aşağıda</figcaption>
+      <figcaption class="phone-cap small muted" data-i18n="vid.short.cap">33 saniyelik tanıtım · örnek branş: basketbol · uzun hâli aşağıda</figcaption>
     </figure>
   </div>
 </section>
@@ -533,6 +576,82 @@
   </div>
 </section>
 
+<!-- 2b. BRANŞLAR -->
+<!-- SPORLAR:BAŞ — scripts/site-sporlar.mjs üretir; elle düzenlemeyin -->
+<section id="branslar" aria-labelledby="br-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="br.eyebrow">Branşlar</span>
+      <h2 id="br-h" data-i18n-html="br.h2">25 branş. <em>Kendi sporunuzu seçin.</em></h2>
+      <p class="lede" data-i18n="br.lede">Takımı açarken sporunuzu seçersiniz. Terimler, maç kaydı, yaş kategorileri, testler ve antrenman kütüphanesi o spora göre gelir. Kulübünüzde birden çok branş varsa her takım kendi sporuyla açılır.</p>
+    </div>
+    <ul class="brvs">
+      <li class="brv" data-k="dovus"><h3 data-i18n="br.v.dovus.h">Dövüş sporları</h3><p data-i18n="br.v.dovus.p">Kuşak geçmişi ve sınav ücreti, sıklet ve resmi tartı, KO ya da RSC sonrası yasağın bitiş tarihi. Uygulama kilo düşürme önermez.</p></li>
+      <li class="brv" data-k="olcum"><h3 data-i18n="br.v.olcum.h">Yüzme ve atletizm</h3><p data-i18n="br.v.olcum.p">Derece kaydı ve kendiliğinden çıkan kişisel rekor. Yüzmede 484 baraj satırıyla karşılaştırma; atletizmde rüzgâr destekli derece ve salon/açık hava ayrımı.</p></li>
+      <li class="brv" data-k="raket"><h3 data-i18n="br.v.raket.h">Tenis ve raket sporları</h3><p data-i18n="br.v.raket.p">Ders paketi aidatı (kalan hak yoklamadan düşer), top seviyesi geçmişi, tekler ve çiftler maç kaydı.</p></li>
+      <li class="brv" data-k="takim"><h3 data-i18n="br.v.takim.h">Takım sporları</h3><p data-i18n="br.v.takim.p">Maç istatistiği olay sayacıyla: futbolda 21, voleybolda 18 olay; isabet ve verim oranları maç sonunda kendiliğinden hesaplanır.</p></li>
+    </ul>
+    <div class="spcats" role="group" aria-label="Branşlar ve öne çıkan özellikleri" data-i18n-attr="aria-label:br.gridAria">
+      <div class="spcat">
+        <h3 data-i18n="br.c.takim_saha">Takım sporları</h3>
+        <ul class="spgrid">
+          <li><a class="sp" href="sporlar/futbol.html" data-i18n-attr="href:br.s.futbol.href"><b data-i18n="br.s.futbol.ad">Futbol</b><span data-i18n="br.s.futbol.f0">88 drill · 10 şablon</span><span data-i18n="br.s.futbol.f1">Maç istatistiği · 21 olay</span><span data-i18n="br.s.futbol.f2">Yaşa göre ekipman</span></a></li>
+          <li><a class="sp" href="sporlar/voleybol.html" data-i18n-attr="href:br.s.voleybol.href"><b data-i18n="br.s.voleybol.ad">Voleybol</b><span data-i18n="br.s.voleybol.f0">87 drill · 11 şablon</span><span data-i18n="br.s.voleybol.f1">Maç istatistiği · 18 olay</span><span data-i18n="br.s.voleybol.f2">Yaşa göre ekipman</span></a></li>
+          <li><a class="sp" href="sporlar/basketbol.html" data-i18n-attr="href:br.s.basketbol.href"><b data-i18n="br.s.basketbol.ad">Basketbol</b><span data-i18n="br.s.basketbol.f0">252 drill · 12 şablon</span><span data-i18n="br.s.basketbol.f1">Taktik tahtası · 82 set</span><span data-i18n="br.s.basketbol.f2">Maç föyü ve şut haritası</span></a></li>
+          <li><a class="sp" href="sporlar/futsal.html" data-i18n-attr="href:br.s.futsal.href"><b data-i18n="br.s.futsal.ad">Futsal</b><span data-i18n="br.s.futsal.f0">83 drill · 9 şablon</span><span data-i18n="br.s.futsal.f1">Maç istatistiği · 21 olay</span><span data-i18n="br.s.futsal.f2">Yaşa göre ekipman</span></a></li>
+          <li><a class="sp" href="sporlar/hentbol.html" data-i18n-attr="href:br.s.hentbol.href"><b data-i18n="br.s.hentbol.ad">Hentbol</b><span data-i18n="br.s.hentbol.f0">86 drill · 10 şablon</span><span data-i18n="br.s.hentbol.f1">Maç istatistiği · 18 olay</span><span data-i18n="br.s.hentbol.f2">Yaşa göre ekipman</span></a></li>
+          <li><a class="sp" href="sporlar/plaj-voleybolu.html" data-i18n-attr="href:br.s.plaj-voleybolu.href"><b data-i18n="br.s.plaj-voleybolu.ad">Plaj voleybolu</b><span data-i18n="br.s.plaj-voleybolu.f0">85 drill · 9 şablon</span><span data-i18n="br.s.plaj-voleybolu.f1">Maç istatistiği · 19 olay</span><span data-i18n="br.s.plaj-voleybolu.f2">Yaşa göre ekipman</span></a></li>
+          <li><a class="sp" href="sporlar/su-topu.html" data-i18n-attr="href:br.s.su-topu.href"><b data-i18n="br.s.su-topu.ad">Su topu</b><span data-i18n="br.s.su-topu.f0">85 drill · 10 şablon</span><span data-i18n="br.s.su-topu.f1">Maç istatistiği · 21 olay</span><span data-i18n="br.s.su-topu.f2">Yaşa göre ekipman</span></a></li>
+        </ul>
+      </div>
+      <div class="spcat">
+        <h3 data-i18n="br.c.raket">Raket sporları</h3>
+        <ul class="spgrid">
+          <li><a class="sp" href="sporlar/tenis.html" data-i18n-attr="href:br.s.tenis.href"><b data-i18n="br.s.tenis.ad">Tenis</b><span data-i18n="br.s.tenis.f0">54 drill · 7 şablon</span><span data-i18n="br.s.tenis.f1">Top seviyesi geçmişi</span><span data-i18n="br.s.tenis.f2">Ders paketi</span></a></li>
+          <li><a class="sp" href="sporlar/masa-tenisi.html" data-i18n-attr="href:br.s.masa-tenisi.href"><b data-i18n="br.s.masa-tenisi.ad">Masa tenisi</b><span data-i18n="br.s.masa-tenisi.f0">56 drill · 7 şablon</span><span data-i18n="br.s.masa-tenisi.f1">Ders paketi</span><span data-i18n="br.s.masa-tenisi.f2">Tekler ve çiftler</span></a></li>
+          <li><a class="sp" href="sporlar/badminton.html" data-i18n-attr="href:br.s.badminton.href"><b data-i18n="br.s.badminton.ad">Badminton</b><span data-i18n="br.s.badminton.f0">55 drill · 7 şablon</span><span data-i18n="br.s.badminton.f1">Ders paketi</span><span data-i18n="br.s.badminton.f2">Tekler ve çiftler</span></a></li>
+        </ul>
+      </div>
+      <div class="spcat">
+        <h3 data-i18n="br.c.dovus">Dövüş sporları</h3>
+        <ul class="spgrid">
+          <li><a class="sp" href="sporlar/tekvando.html" data-i18n-attr="href:br.s.tekvando.href"><b data-i18n="br.s.tekvando.ad">Tekvando</b><span data-i18n="br.s.tekvando.f0">55 drill · 6 şablon</span><span data-i18n="br.s.tekvando.f1">Kuşak geçmişi ve sınavı</span><span data-i18n="br.s.tekvando.f2">Sıklet ve tartı</span></a></li>
+          <li><a class="sp" href="sporlar/kick-boks.html" data-i18n-attr="href:br.s.kick-boks.href"><b data-i18n="br.s.kick-boks.ad">Kick boks</b><span data-i18n="br.s.kick-boks.f0">56 drill · 8 şablon</span><span data-i18n="br.s.kick-boks.f1">Kuşak geçmişi ve sınavı</span><span data-i18n="br.s.kick-boks.f2">Sıklet ve tartı</span></a></li>
+          <li><a class="sp" href="sporlar/karate.html" data-i18n-attr="href:br.s.karate.href"><b data-i18n="br.s.karate.ad">Karate</b><span data-i18n="br.s.karate.f0">56 drill · 6 şablon</span><span data-i18n="br.s.karate.f1">Kuşak geçmişi ve sınavı</span><span data-i18n="br.s.karate.f2">Sıklet ve tartı</span></a></li>
+          <li><a class="sp" href="sporlar/judo.html" data-i18n-attr="href:br.s.judo.href"><b data-i18n="br.s.judo.ad">Judo</b><span data-i18n="br.s.judo.f0">59 drill · 7 şablon</span><span data-i18n="br.s.judo.f1">Kuşak geçmişi ve sınavı</span><span data-i18n="br.s.judo.f2">Sıklet ve tartı</span></a></li>
+          <li><a class="sp" href="sporlar/gures.html" data-i18n-attr="href:br.s.gures.href"><b data-i18n="br.s.gures.ad">Güreş</b><span data-i18n="br.s.gures.f0">57 drill · 7 şablon</span><span data-i18n="br.s.gures.f1">Sıklet ve tartı</span><span data-i18n="br.s.gures.f2">Eşleşme ve turnuva kaydı</span></a></li>
+          <li><a class="sp" href="sporlar/eskrim.html" data-i18n-attr="href:br.s.eskrim.href"><b data-i18n="br.s.eskrim.ad">Eskrim</b><span data-i18n="br.s.eskrim.f0">56 drill · 7 şablon</span><span data-i18n="br.s.eskrim.f1">Eşleşme ve tuş sayacı</span><span data-i18n="br.s.eskrim.f2">Ders paketi</span></a></li>
+          <li><a class="sp" href="sporlar/boks.html" data-i18n-attr="href:br.s.boks.href"><b data-i18n="br.s.boks.ad">Boks</b><span data-i18n="br.s.boks.f0">56 drill · 7 şablon</span><span data-i18n="br.s.boks.f1">Sıklet ve tartı</span><span data-i18n="br.s.boks.f2">KO sonrası yasak takibi</span></a></li>
+          <li><a class="sp" href="sporlar/muay-thai.html" data-i18n-attr="href:br.s.muay-thai.href"><b data-i18n="br.s.muay-thai.ad">Muay thai</b><span data-i18n="br.s.muay-thai.f0">55 drill · 8 şablon</span><span data-i18n="br.s.muay-thai.f1">Khan geçmişi ve sınavı</span><span data-i18n="br.s.muay-thai.f2">Sıklet ve tartı</span></a></li>
+        </ul>
+      </div>
+      <div class="spcat">
+        <h3 data-i18n="br.c.olcumlu">Ölçümlü bireysel sporlar</h3>
+        <ul class="spgrid">
+          <li><a class="sp" href="sporlar/yuzme.html" data-i18n-attr="href:br.s.yuzme.href"><b data-i18n="br.s.yuzme.ad">Yüzme</b><span data-i18n="br.s.yuzme.f0">59 drill · 8 şablon</span><span data-i18n="br.s.yuzme.f1">Derece ve kişisel rekor</span><span data-i18n="br.s.yuzme.f2">484 baraj satırı</span></a></li>
+          <li><a class="sp" href="sporlar/atletizm.html" data-i18n-attr="href:br.s.atletizm.href"><b data-i18n="br.s.atletizm.ad">Atletizm</b><span data-i18n="br.s.atletizm.f0">60 drill · 8 şablon</span><span data-i18n="br.s.atletizm.f1">Derece ve kişisel rekor</span><span data-i18n="br.s.atletizm.f2">Rüzgâr ve salon ayrımı</span></a></li>
+          <li><a class="sp" href="sporlar/okculuk.html" data-i18n-attr="href:br.s.okculuk.href"><b data-i18n="br.s.okculuk.ad">Okçuluk</b><span data-i18n="br.s.okculuk.f0">57 drill · 7 şablon</span><span data-i18n="br.s.okculuk.f1">Derece ve kişisel rekor</span><span data-i18n="br.s.okculuk.f2">4 yaş kategorisi</span></a></li>
+          <li><a class="sp" href="sporlar/bisiklet.html" data-i18n-attr="href:br.s.bisiklet.href"><b data-i18n="br.s.bisiklet.ad">Bisiklet</b><span data-i18n="br.s.bisiklet.f0">57 drill · 7 şablon</span><span data-i18n="br.s.bisiklet.f1">Derece ve kişisel rekor</span><span data-i18n="br.s.bisiklet.f2">3 yaş kategorisi</span></a></li>
+        </ul>
+      </div>
+      <div class="spcat">
+        <h3 data-i18n="br.c.sanatsal">Cimnastik</h3>
+        <ul class="spgrid">
+          <li><a class="sp" href="sporlar/jimnastik-artistik.html" data-i18n-attr="href:br.s.jimnastik-artistik.href"><b data-i18n="br.s.jimnastik-artistik.ad">Artistik cimnastik</b><span data-i18n="br.s.jimnastik-artistik.f0">56 drill · 7 şablon</span><span data-i18n="br.s.jimnastik-artistik.f1">Hakem puanı · 9 alet</span><span data-i18n="br.s.jimnastik-artistik.f2">4 yaş kategorisi</span></a></li>
+          <li><a class="sp" href="sporlar/jimnastik-ritmik.html" data-i18n-attr="href:br.s.jimnastik-ritmik.href"><b data-i18n="br.s.jimnastik-ritmik.ad">Ritmik cimnastik</b><span data-i18n="br.s.jimnastik-ritmik.f0">54 drill · 7 şablon</span><span data-i18n="br.s.jimnastik-ritmik.f1">Hakem puanı · 8 alet</span><span data-i18n="br.s.jimnastik-ritmik.f2">Ders paketi</span></a></li>
+        </ul>
+      </div>
+      <div class="spcat">
+        <h3 data-i18n="br.c.zihin">Zihin sporları</h3>
+        <ul class="spgrid">
+          <li><a class="sp" href="sporlar/satranc.html" data-i18n-attr="href:br.s.satranc.href"><b data-i18n="br.s.satranc.ad">Satranç</b><span data-i18n="br.s.satranc.f0">55 drill · 7 şablon</span><span data-i18n="br.s.satranc.f1">1‑½‑0 puanlı turnuva</span><span data-i18n="br.s.satranc.f2">Eşleşme ve turnuva kaydı</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SPORLAR:SON -->
+
 <!-- 3. ROLLER -->
 <section id="roller" aria-labelledby="roller-h">
   <div class="wrap">
@@ -565,12 +684,12 @@
         <p class="muted" data-i18n="role.coach.p">Antrenmanı planlar, sahada yürütür, gelişimi kaydeder.</p>
         <span class="label" data-i18n="role.does">Ne yapar</span>
         <ul>
-          <li data-i18n-html="role.coach.l1"><b>Plan 15 saniyede hazır:</b> 12 hazır şablon ve 252 drill; 227'si sahada animasyonlu şemalı.</li>
-          <li data-i18n-html="role.coach.l2"><b>Taktik tahtası:</b> 82 set ve savunma sistemi canlı animasyonla, gerçek FIBA ölçülerinde; kendi setinizi de çizersiniz.</li>
+          <li data-i18n-html="role.coach.l1"><b>Plan 15 saniyede hazır:</b> her branşta hazır şablonlar ve 54–88 drill, üstüne 42 ortak ısınma ve kondisyon drill'i. Basketbolda 12 şablon ve 252 drill; 227'si animasyonlu şemalı.</li>
+          <li data-i18n-html="role.coach.l2"><b>Taktik tahtası (basketbol):</b> 82 set ve savunma sistemi canlı animasyonla, gerçek FIBA ölçülerinde; kendi setinizi de çizersiniz.</li>
           <li data-i18n-html="role.coach.l3"><b>Canlı antrenman:</b> uzaktan okunan sayaç, blok bitince titreşim, ekran kapanmaz, süre ±5 dakika ayarlanır.</li>
           <li data-i18n-html="role.coach.l4"><b>Not almak 3 dokunuş:</b> oyuncu → etiket → kaydet; 24 hazır etiket.</li>
-          <li data-i18n-html="role.coach.l5"><b>Yoklama ve gelişim:</b> katılım, antrenman yükü, 40 beceri ölçütü, 14 fiziksel test, gelişim hedefleri.</li>
-          <li data-i18n-html="role.coach.l6"><b>Maçta istatistik, tek elle:</b> skor kendiliğinden hesaplanır, yanlış dokunuş geri alınır; maç föyü ve şut haritası.</li>
+          <li data-i18n-html="role.coach.l5"><b>Yoklama ve gelişim:</b> katılım, antrenman yükü, branşa göre 21–40 beceri ölçütü ve 9–15 test, gelişim hedefleri.</li>
+          <li data-i18n-html="role.coach.l6"><b>Maç kaydı spora göre, tek elle:</b> takım sporlarında olay sayacı ve istatistik, dövüş ve raket sporlarında eşleşme, yüzme ve atletizmde derece, cimnastikte hakem puanı. Basketbolda maç föyü ve şut haritası.</li>
           <li data-i18n-html="role.coach.l7"><b>Raporlar:</b> haftalık takım raporu ve oyuncu gelişim raporu, kulüp antetli PDF.</li>
         </ul>
         <p class="only"><strong data-i18n="role.only">Yalnız ona özgü</strong><span data-i18n="role.coach.only">Not → Aksiyon önerileri: aynı oyuncuya 14 günde 3 kez aynı not düşerse gelişim hedefi önerilir. Kural tabanlıdır, yapay zekâ kullanmaz, siz onaylamadan kayıt açmaz. Teknik ekipte 6 rol vardır (başantrenör, yardımcı, bireysel gelişim, atletik performans, takım menajeri, sportif direktör); her biri yalnız işine yetecek kadar yetki alır.</span></p>
@@ -600,9 +719,9 @@
         <p class="muted" data-i18n="role.athlete.p">Kulüpten bağımsız da kullanılabilen kişisel antrenman modu.</p>
         <span class="label" data-i18n="role.does">Ne yapar</span>
         <ul>
-          <li data-i18n-html="role.athlete.l1"><b>Hedefe göre program:</b> seviye, 8 odak alanı (şut, top sürme, bitiriş, savunma…), ortam (ev, park, salon), haftalık gün ve seans süresi.</li>
+          <li data-i18n-html="role.athlete.l1"><b>Hedefe göre program:</b> seviye, branşa göre odak alanları (basketbolda şut ve top sürme, judoda ukemi ve tutuş…), ortam, haftalık gün ve seans süresi.</li>
           <li data-i18n-html="role.athlete.l2"><b>Kayıt:</b> isabet ve deneme, süre, zorluk; seri sayacı.</li>
-          <li data-i18n-html="role.athlete.l3"><b>İlerleme:</b> beceri testleri, zaman içinde şut yüzdesi ve haftalık dakika grafikleri.</li>
+          <li data-i18n-html="role.athlete.l3"><b>İlerleme:</b> bireysel testler ve haftalık dakika grafikleri; basketbolda zaman içinde şut yüzdesi.</li>
           <li data-i18n-html="role.athlete.l4"><b>Koç kodu:</b> koçunun verdiği kodu girerse kendisine atanan bireysel programları görür.</li>
         </ul>
         <p class="only"><strong data-i18n="role.only">Yalnız ona özgü</strong><span data-i18n="role.athlete.only">Hesap açmadan, internetsiz çalışır. Koç kodu girilmedikçe verisi hiçbir kulüple paylaşılmaz.</span></p>
@@ -621,10 +740,10 @@
       <p class="lede" data-i18n="how.lede">Kurulumu sizinle birlikte yapıyoruz. Sonrası her rolün kendi ekranında.</p>
     </div>
     <ol class="steps">
-      <li><h3 data-i18n="how.s1h">Kulübünüzü kuralım</h3><p data-i18n="how.s1">Kulüp adı, iki kulüp rengi ve arma. Renkler ve arma bütün ekranlara, saha görünümüne ve raporlara işlenir.</p></li>
+      <li><h3 data-i18n="how.s1h">Kulübünüzü kuralım</h3><p data-i18n="how.s1">Kulüp adı, iki kulüp rengi, arma ve takımlarınızın branşı. Renkler ve arma bütün ekranlara, saha görünümüne ve raporlara işlenir.</p></li>
       <li><h3 data-i18n="how.s2h">Takımlar ve oyuncular</h3><p data-i18n="how.s2">Birden çok takım (ör. U‑14, U‑16, U‑18). Oyuncu kaydı velinin açık rızasıyla açılır (KVKK).</p></li>
       <li><h3 data-i18n="how.s3h">Ekip ve veliler davet edilir</h3><p data-i18n="how.s3">Antrenörlere rol ve 4 haneli PIN verilir. Veliye davet e-postası gider; parolasını belirler ve çocuğunun ekranını görür.</p></li>
-      <li><h3 data-i18n="how.s4h">Sahada: antrenman ve maç</h3><p data-i18n="how.s4">Şablondan plan, canlı antrenman, yoklama, 3 dokunuşla not, tek elle maç istatistiği.</p></li>
+      <li><h3 data-i18n="how.s4h">Sahada: antrenman ve maç</h3><p data-i18n="how.s4">Şablondan plan, canlı antrenman, yoklama, 3 dokunuşla not; sporunuza göre maç, müsabaka ya da yarış kaydı.</p></li>
       <li><h3 data-i18n="how.s5h">Kulübün işleri</h3><p data-i18n="how.s5">Aidat planı → dönem borçları → tahsilat kasaya. Giderler kategoriyle. Mağaza ürünleri ve velilerin siparişleri.</p></li>
       <li><h3 data-i18n="how.s6h">Raporlar ve yedek</h3><p data-i18n="how.s6">Haftalık takım ve oyuncu gelişim raporu (kulüp antetli PDF), aylık kasa özeti, isteğe bağlı parolayla şifrelenen yedek dosyası.</p></li>
     </ol>
@@ -639,6 +758,7 @@
         <span class="eyebrow" data-i18n="sim.eyebrow">Kendiniz deneyin · örnek verilerle</span>
         <h2 id="dene-h" data-i18n-html="sim.h2">Bir rolde yapın, <em>öbüründe görün.</em></h2>
         <p class="lede" data-i18n="sim.lede">Örnek kulüp: Kuzey Basket, U‑14 takımı. Yönetici, antrenör ve veli aynı kulübü paylaşır; bir sekmede yaptığınız değişiklik diğerlerine anında yansır.</p>
+        <p class="simsport" data-i18n-html="sim.sport">Örnek kulüp basketbol oynuyor. Kendi branşınızda terimler ve ekranlar o spora göre gelir. <a href="#branslar">Branşlara bakın</a></p>
       </div>
       <ul class="try">
         <li data-i18n-html="sim.try1"><b>Yönetici:</b> Deniz'in aidatını «Ödendi» yapın; kasa geliri artar, velinin aidat ekranı güncellenir.</li>
@@ -714,7 +834,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow" data-i18n="feat.eyebrow">Özellikler</span>
-      <h2 id="oz-h" data-i18n-html="feat.h2">Salon için yapıldı. <em>Ofis için değil.</em></h2>
+      <h2 id="oz-h" data-i18n-html="feat.h2">Antrenman için yapıldı. <em>Ofis için değil.</em></h2>
     </div>
     <ul class="feats">
       <li class="feat"><svg aria-hidden="true"><use href="#f-off"/></svg><h3 data-i18n="feat.f1h">İnternetsiz çalışır</h3><p data-i18n="feat.f1">Veriler önce cihazda tutulur. Salonda bağlantı olmasa da antrenman, yoklama ve not kesintisiz sürer; bağlantı gelince bulutla eşitlenir.</p></li>
@@ -748,7 +868,7 @@
     <div class="sec-head" style="margin:0">
       <span class="eyebrow" data-i18n="vid.eyebrow">Video</span>
       <h2 id="video-h" data-i18n="vid.h2">66 saniyede Kulüp Cep</h2>
-      <p class="lede" data-i18n="vid.lede">Reklamımızın uzun hâli. Oynatmak için dokunun; ses açıktır.</p>
+      <p class="lede" data-i18n="vid.lede">Reklamımızın uzun hâli; örnek branş basketbol. Oynatmak için dokunun; ses açıktır.</p>
       <ul class="vlist" aria-label="Videoda" data-i18n-attr="aria-label:vid.listAria">
         <li data-i18n="vid.c1">Üç kişi, tek uygulama</li>
         <li data-i18n="vid.c2">Not almak 3 dokunuş</li>
@@ -818,6 +938,45 @@
           <div class="ff"><label for="f-city" data-i18n="form.city">Şehir</label><input id="f-city" name="city" maxlength="60" autocomplete="address-level2" /></div>
           <div class="ff"><label for="f-name" data-i18n="form.name">Adınız</label><input id="f-name" name="name" maxlength="80" autocomplete="name" /></div>
         </div>
+        <fieldset class="ff brs" id="f-sports">
+          <legend data-i18n="form.sports">Branşlarınız</legend>
+          <details>
+            <summary><span data-i18n="form.sportsPick">Branş seçin</span><span class="brn" id="f-sports-n">birden çok seçebilirsiniz</span></summary>
+            <div class="brgrid">
+              <p class="brcat" data-i18n="br.c.takim_saha">Takım sporları</p>
+              <label><input type="checkbox" name="sports" value="futbol" /><span data-i18n="br.s.futbol.ad">Futbol</span></label>
+              <label><input type="checkbox" name="sports" value="voleybol" /><span data-i18n="br.s.voleybol.ad">Voleybol</span></label>
+              <label><input type="checkbox" name="sports" value="basketbol" /><span data-i18n="br.s.basketbol.ad">Basketbol</span></label>
+              <label><input type="checkbox" name="sports" value="futsal" /><span data-i18n="br.s.futsal.ad">Futsal</span></label>
+              <label><input type="checkbox" name="sports" value="hentbol" /><span data-i18n="br.s.hentbol.ad">Hentbol</span></label>
+              <label><input type="checkbox" name="sports" value="plaj-voleybolu" /><span data-i18n="br.s.plaj-voleybolu.ad">Plaj voleybolu</span></label>
+              <label><input type="checkbox" name="sports" value="su-topu" /><span data-i18n="br.s.su-topu.ad">Su topu</span></label>
+              <p class="brcat" data-i18n="br.c.raket">Raket sporları</p>
+              <label><input type="checkbox" name="sports" value="tenis" /><span data-i18n="br.s.tenis.ad">Tenis</span></label>
+              <label><input type="checkbox" name="sports" value="masa-tenisi" /><span data-i18n="br.s.masa-tenisi.ad">Masa tenisi</span></label>
+              <label><input type="checkbox" name="sports" value="badminton" /><span data-i18n="br.s.badminton.ad">Badminton</span></label>
+              <p class="brcat" data-i18n="br.c.dovus">Dövüş sporları</p>
+              <label><input type="checkbox" name="sports" value="tekvando" /><span data-i18n="br.s.tekvando.ad">Tekvando</span></label>
+              <label><input type="checkbox" name="sports" value="kick-boks" /><span data-i18n="br.s.kick-boks.ad">Kick boks</span></label>
+              <label><input type="checkbox" name="sports" value="karate" /><span data-i18n="br.s.karate.ad">Karate</span></label>
+              <label><input type="checkbox" name="sports" value="judo" /><span data-i18n="br.s.judo.ad">Judo</span></label>
+              <label><input type="checkbox" name="sports" value="gures" /><span data-i18n="br.s.gures.ad">Güreş</span></label>
+              <label><input type="checkbox" name="sports" value="eskrim" /><span data-i18n="br.s.eskrim.ad">Eskrim</span></label>
+              <label><input type="checkbox" name="sports" value="boks" /><span data-i18n="br.s.boks.ad">Boks</span></label>
+              <label><input type="checkbox" name="sports" value="muay-thai" /><span data-i18n="br.s.muay-thai.ad">Muay thai</span></label>
+              <p class="brcat" data-i18n="br.c.olcumlu">Ölçümlü bireysel sporlar</p>
+              <label><input type="checkbox" name="sports" value="yuzme" /><span data-i18n="br.s.yuzme.ad">Yüzme</span></label>
+              <label><input type="checkbox" name="sports" value="atletizm" /><span data-i18n="br.s.atletizm.ad">Atletizm</span></label>
+              <label><input type="checkbox" name="sports" value="okculuk" /><span data-i18n="br.s.okculuk.ad">Okçuluk</span></label>
+              <label><input type="checkbox" name="sports" value="bisiklet" /><span data-i18n="br.s.bisiklet.ad">Bisiklet</span></label>
+              <p class="brcat" data-i18n="br.c.sanatsal">Cimnastik</p>
+              <label><input type="checkbox" name="sports" value="jimnastik-artistik" /><span data-i18n="br.s.jimnastik-artistik.ad">Artistik cimnastik</span></label>
+              <label><input type="checkbox" name="sports" value="jimnastik-ritmik" /><span data-i18n="br.s.jimnastik-ritmik.ad">Ritmik cimnastik</span></label>
+              <p class="brcat" data-i18n="br.c.zihin">Zihin sporları</p>
+              <label><input type="checkbox" name="sports" value="satranc" /><span data-i18n="br.s.satranc.ad">Satranç</span></label>
+            </div>
+          </details>
+        </fieldset>
         <div class="f2">
           <div class="ff"><label for="f-teams" data-i18n="form.teams">Takım sayısı</label><input id="f-teams" name="teams" type="number" inputmode="numeric" min="1" max="99" /></div>
           <div class="ff"><label for="f-players" data-i18n="form.players">Sporcu sayısı</label><input id="f-players" name="players" type="number" inputmode="numeric" min="1" max="9999" /></div>
@@ -839,9 +998,10 @@
       <h2 id="sss-h" data-i18n="faq.h2">Sık sorulan sorular</h2>
     </div>
     <div class="faq">
+      <details><summary data-i18n="faq.q12">Hangi sporlarda kullanılabilir?</summary><p data-i18n="faq.a12">25 branşta. Takım sporları: Futbol, Voleybol, Basketbol, Futsal, Hentbol, Plaj voleybolu, Su topu; Raket sporları: Tenis, Masa tenisi, Badminton; Dövüş sporları: Tekvando, Kick boks, Karate, Judo, Güreş, Eskrim, Boks, Muay thai; Ölçümlü bireysel sporlar: Yüzme, Atletizm, Okçuluk, Bisiklet; Cimnastik: Artistik cimnastik, Ritmik cimnastik; Zihin sporları: Satranç. Takımı açarken sporunuzu seçersiniz; her branşın sayfasında içerik sayıları ve maç kaydı modeli yazıyor.</p></details>
       <details><summary data-i18n="faq.q1">Kulüp Cep'in fiyatı ne kadar?</summary><p data-i18n="faq.a1">Sabit bir liste fiyatı yayımlamıyoruz. Takım ve sporcu sayınıza göre teklif hazırlıyoruz; e-posta ya da Instagram'dan yazmanız yeterli.</p></details>
       <details><summary data-i18n="faq.q2">Demo nasıl işliyor?</summary><p data-i18n="faq.a2">Bize yazın, uygun bir zamanda görüşelim. Uygulamayı kulübünüzün renkleri ve armasıyla, örnek verilerle gösteriyor, sorularınızı orada cevaplıyoruz.</p></details>
-      <details><summary data-i18n="faq.q3">Kurulum ne kadar sürer?</summary><p data-i18n="faq.a3">Kurulumu sizinle birlikte yapıyoruz; süre takım ve kadro büyüklüğünüze bağlı. 252 drill, 82 set ve 12 antrenman şablonu hazır geldiği için boş bir uygulamayla başlamazsınız.</p></details>
+      <details><summary data-i18n="faq.q3">Kurulum ne kadar sürer?</summary><p data-i18n="faq.a3">Kurulumu sizinle birlikte yapıyoruz; süre takım ve kadro büyüklüğünüze bağlı. Her branşın drill kütüphanesi ve antrenman şablonları hazır gelir (basketbolda 252 drill, 82 set ve 12 şablon); boş bir uygulamayla başlamazsınız.</p></details>
       <details><summary data-i18n="faq.q4">Veliler nasıl katılır?</summary><p data-i18n="faq.a4">Kulüp, veliyi e-posta adresiyle çocuğunun kaydına bağlar. Veliye davet e-postası gelir, parolasını belirler ve uygulamada yalnız kendi çocuğunu görür. Kardeşler aynı hesapta görünür; aynı çocuğa ikinci veli ayrı e-postayla davet edilebilir.</p></details>
       <details><summary data-i18n="faq.q5">İnternet olmadan çalışır mı?</summary><p data-i18n="faq.a5">Evet. Antrenör tarafı internetsiz tam çalışır: veriler önce cihazda tutulur, bağlantı gelince kulübün bulut alanıyla eşitlenir. Veli ekranı kulübün bulut alanından beslendiği için bağlantı ister.</p></details>
       <details><summary data-i18n="faq.q6">Veriler nerede tutuluyor, KVKK'ya uygun mu?</summary><p data-i18n-html="faq.a6">Veriler cihazda ve kulübün bulut alanında tutulur; buluttaki erişim satır düzeyi güvenlikle sınırlanır. Oyuncu kaydı velinin açık rızasıyla açılır, aydınlatma metni uygulamadadır, rıza geri çekilebilir. Ayrıntılar <a href="gizlilik.html">Gizlilik ve KVKK</a> metninde.</p></details>
@@ -867,6 +1027,8 @@
       <a href="https://instagram.com/kulupcep" target="_blank" rel="noopener" translate="no">Instagram @kulupcep</a>
       <a href="gizlilik.html" data-i18n="foot.privacy">Gizlilik ve KVKK</a>
       <a href="kosullar.html" data-i18n="foot.terms">Kullanım Koşulları</a>
+      <a href="https://app.kulupcep.com" data-i18n="foot.app">Uygulamaya giriş</a>
+      <a href="https://admin.kulupcep.com" data-i18n="foot.admin">Yönetim paneli</a>
     </nav>
     <p class="small muted" style="flex-basis:100%">© <span id="yil">2026</span> Kulüp Cep</p>
   </div>
@@ -904,7 +1066,7 @@
     };
   }
   /* Sözlük yüklenemezse (ağ hatası) e-posta formu anahtar adı ("mail.hello") yazmasın: Türkçe yedek */
-  const YEDEK = {"form.errClub": "Lütfen kulübünüzün adını yazın.", "mail.subjectDemo": "Kulüp Cep demo isteği", "mail.subjectPrice": "Kulüp Cep fiyat teklifi", "mail.hello": "Merhaba,", "mail.intro": "Kulübümüz için Kulüp Cep demosu ve fiyat teklifi almak istiyoruz.", "mail.club": "Kulüp", "mail.city": "Şehir", "mail.teams": "Takım sayısı", "mail.players": "Sporcu sayısı", "mail.name": "Ad soyad", "mail.phone": "Telefon", "mail.thanks": "Teşekkürler."};
+  const YEDEK = {"form.errClub": "Lütfen kulübünüzün adını yazın.", "mail.subjectDemo": "Kulüp Cep demo isteği", "mail.subjectPrice": "Kulüp Cep fiyat teklifi", "mail.hello": "Merhaba,", "mail.intro": "Kulübümüz için Kulüp Cep demosu ve fiyat teklifi almak istiyoruz.", "mail.club": "Kulüp", "mail.city": "Şehir", "mail.teams": "Takım sayısı", "mail.players": "Sporcu sayısı", "mail.name": "Ad soyad", "mail.phone": "Telefon", "mail.sports": "Branşlar", "mail.thanks": "Teşekkürler.", "form.sportsMulti": "birden çok seçebilirsiniz", "form.sportsN": "{n} seçili"};
   const T = (key, vars) => t(key, vars) ?? YEDEK[key] ?? key;
 
   function applyStatic() {
@@ -930,7 +1092,19 @@
     const subj2 = t('mail.subjectDemo');
     if (subj2) document.getElementById('mail-direct').href = 'mailto:info@kulupcep.com?subject=' + encodeURIComponent(subj2);
     syncVideoLabels();
+    syncSports();
   }
+
+  /* Demo formu, branşlar: özet satırı seçili sayısını gösterir */
+  const sportsBox = document.getElementById('f-sports');
+  const sportsN = document.getElementById('f-sports-n');
+  const checkedSports = () => [...sportsBox.querySelectorAll('input[name="sports"]:checked')];
+  function syncSports() {
+    const n = checkedSports().length;
+    sportsN.textContent = n ? T('form.sportsN', { n }) : T('form.sportsMulti');
+    sportsN.classList.toggle('on', n > 0);
+  }
+  sportsBox.addEventListener('change', syncSports);
 
   async function loadDict() {
     if (DICT) return true;
@@ -1049,6 +1223,7 @@
       T('mail.city') + ': ' + ((f.city || '').trim() || '-'),
       T('mail.teams') + ': ' + (/^[1-9]\d?$/.test((f.teams || '').trim()) ? f.teams.trim() : '-'),
       T('mail.players') + ': ' + ((f.players || '').trim() || '-'),
+      T('mail.sports') + ': ' + (checkedSports().map((i) => i.nextElementSibling.textContent.trim()).join(', ') || '-'),
       T('mail.name') + ': ' + ((f.name || '').trim() || '-'),
       T('mail.phone') + ': ' + ((f.phone || '').trim() || '-'),
       '', T('mail.thanks'),
