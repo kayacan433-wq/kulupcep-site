@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#0B0E14" />
 <meta name="color-scheme" content="dark" />
 <link rel="canonical" href="https://www.kulupcep.com/" />
+<!-- Fiyatlar için Supabase (yalnız okuma). Anahtar "publishable": tarayıcıya açık olacak biçimde
+     tasarlanmıştır (.env.bulut.example); erişimi RLS sınırlar (paketler: satıştaki satırlar). -->
+<meta name="kc-bulut" content="https://vacclpalhraqrndlgjeh.supabase.co" data-anahtar="sb_publishable_PQCI2Z33s7ehDh4Oo4rLpw_43mrn_oZ" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Kulüp Cep" />
@@ -373,9 +376,24 @@
 
   /* Fiyat + iletişim */
   .panel { background: linear-gradient(160deg, var(--s2), var(--s1)); border: 1px solid var(--line-2); border-radius: 24px; padding: clamp(1.5rem, 4vw, 3rem); }
-  .price { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; }
-  .price ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; color: var(--ink-2); }
-  .price li::before { content: "→ "; color: var(--lime); font-weight: 800; }
+  .donem { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+  .donem .btn[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
+  .plans { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  .plan { position: relative; display: flex; flex-direction: column; gap: .55rem; background: linear-gradient(160deg, var(--s2), var(--s1)); border: 1px solid var(--line-2); border-radius: 20px; padding: 1.4rem 1.25rem 1.25rem; }
+  .plan[data-paket="kulup"] { border-color: var(--lime); }
+  .plan-badge { position: absolute; top: -.7rem; left: 1.1rem; background: var(--lime); color: var(--lime-ink); font: 700 .72rem/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: .35rem .6rem; border-radius: 999px; white-space: nowrap; max-width: calc(100% - 2.2rem); overflow: hidden; text-overflow: ellipsis; }
+  .plan h3 { font-size: 1.35rem; }
+  .plan-d { color: var(--ink-2); font-size: .95rem; min-height: 2.6em; }
+  .plan-price { margin: .25rem 0 0; }
+  .plan-price .amt { font-family: var(--f-display); font-weight: 900; font-size: clamp(1.9rem, 2.8vw, 2.4rem); line-height: 1; }
+  .plan-price .per { color: var(--ink-3); }
+  .plan .lim { font-weight: 600; margin-bottom: .35rem; }
+  .plan .btn { width: 100%; }
+  .plan .lim + .btn { margin-top: auto; } /* düğmeler kartlar arasında hizalı */
+  .plan .btn > span { display: grid; gap: .1rem; }
+  .plan .btn small { font-weight: 500; font-size: .8rem; opacity: .85; }
+  .founder { margin: 1.5rem 0 .5rem; padding: .9rem 1.1rem; border: 1px dashed var(--line-2); border-radius: 14px; color: var(--ink-2); }
+  .founder b { color: var(--lime); }
   .channels { display: grid; gap: .75rem; }
   .channel { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); background: var(--bg); border: 1px solid var(--line-2); border-radius: 14px; padding: .9rem 1.1rem; min-height: 64px; }
   .channel:hover { border-color: var(--lime); }
@@ -383,7 +401,6 @@
   .channel small { display: block; color: var(--ink-3); font-size: .8rem; font-family: var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
   .channel span { font-weight: 700; overflow-wrap: anywhere; }
   @media (max-width: 360px) { .panel .channel { padding-inline: .8rem; gap: .65rem; } } /* 320'de info@kulupcep.co|m bölünüyordu */
-  @media (max-width: 800px) { .price { grid-template-columns: 1fr; } }
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .contact-copy { display: grid; gap: 1.25rem; }
   .contact h2 { font-size: clamp(2.2rem, 5.4vw, 4rem); }
@@ -883,32 +900,60 @@
   </div>
 </section>
 
-<!-- 9. FİYAT -->
+<!-- 9. FİYAT — fiyatlar paketler tablosundan canlı okunur (aşağıdaki Fiyat betiği);
+     okunamazsa buradaki sabitler kalır. Sabitler = docs/analiz/K2-DEVIR.md 1 (KDV dahil, 2026-12-12). -->
 <section id="fiyat" aria-labelledby="fiyat-h">
   <div class="wrap">
-    <div class="panel price">
-      <div class="sec-head" style="margin:0">
-        <span class="eyebrow" data-i18n="price.eyebrow">Fiyat</span>
-        <h2 id="fiyat-h" data-i18n="price.h2">Fiyat için bizimle iletişime geçin.</h2>
-        <p class="lede" data-i18n="price.lede">Kulübünüzün büyüklüğüne göre teklif hazırlıyoruz. Önce size özel bir demo ayarlayalım, kulübünüzün renkleriyle gösterelim.</p>
-        <p class="tag muted" data-i18n="price.send">Teklif için bize yazın:</p>
-        <ul>
-          <li data-i18n="price.i1">Kulübün adı ve şehri</li>
-          <li data-i18n="price.i2">Takım ve sporcu sayısı</li>
-          <li data-i18n="price.i3">En çok neye ihtiyacınız var (aidat, antrenman, veli iletişimi…)</li>
-        </ul>
-      </div>
-      <div class="channels">
-        <a class="channel" id="mail-price" href="mailto:info@kulupcep.com?subject=Kul%C3%BCp%20Cep%20fiyat%20teklifi">
-          <svg aria-hidden="true"><use href="#i-mail"/></svg>
-          <div><small data-i18n="contact.mailLabel">E-posta</small><span translate="no">info@kulupcep.com</span></div>
-        </a>
-        <a class="channel" href="https://instagram.com/kulupcep" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#i-ig"/></svg>
-          <div><small data-i18n="contact.igLabel">Instagram'dan yazın</small><span translate="no">@kulupcep</span></div>
-        </a>
-      </div>
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="price.eyebrow">Fiyat</span>
+      <h2 id="fiyat-h" data-i18n="price.h2">Açık fiyat. 14 gün ücretsiz deneyin.</h2>
+      <p class="lede" data-i18n="price.lede">KDV dahil son fiyat. Antrenör hesabı sınırsız · bütün modüller her pakette · yalnız aktif sporcu sayılır.</p>
     </div>
+    <div class="donem" role="group" aria-label="Ödeme dönemi" data-i18n-attr="aria-label:price.periodAria">
+      <button type="button" class="btn btn--sm btn--line" data-donem="aylik" aria-pressed="true" data-i18n="price.monthly">Aylık</button>
+      <button type="button" class="btn btn--sm btn--line" data-donem="yillik" aria-pressed="false" data-i18n="price.yearly">Yıllık — 4 ay bizden</button>
+    </div>
+    <ul class="plans">
+        <li class="plan" data-paket="baslangic" data-aylik="89000" data-yillik="689000" data-sporcu="60" data-takim="4">
+          <h3 data-i18n="price.p.baslangic">Başlangıç</h3>
+          <p class="plan-d" data-i18n="price.d.baslangic">Tek branşlı, küçük kulüp ve okullar.</p>
+          <p class="plan-price"><span class="amt">₺890</span> <span class="per">/ ay</span></p>
+          <p class="eq small muted">Yıllıkta ₺6.890 — 4 ay bizden</p>
+          <p class="lim">60 aktif sporcu · 4 takım</p>
+          <a class="btn btn--fill go" href="https://admin.kulupcep.com/kayit?paket=baslangic&amp;donem=aylik"><span><span data-i18n="price.start">14 gün ücretsiz başla</span><small data-i18n="price.startSub">kart gerekmez</small></span></a>
+          <a class="btn btn--line talk" href="#iletisim"><span><span data-i18n="price.talk">Bizimle görüşerek başlayın</span><small data-i18n="price.talkSub">kurulumu birlikte yapalım, daha sağlıklı</small></span></a>
+        </li>
+        <li class="plan" data-paket="kulup" data-aylik="159000" data-yillik="1269000" data-sporcu="150" data-takim="12">
+          <span class="plan-badge" data-i18n="price.trialBadge">Deneme bu sınırlarla</span>
+          <h3 data-i18n="price.p.kulup">Kulüp</h3>
+          <p class="plan-d" data-i18n="price.d.kulup">Birkaç branşı ve takımı olan kulüpler.</p>
+          <p class="plan-price"><span class="amt">₺1.590</span> <span class="per">/ ay</span></p>
+          <p class="eq small muted">Yıllıkta ₺12.690 — 4 ay bizden</p>
+          <p class="lim">150 aktif sporcu · 12 takım</p>
+          <a class="btn btn--fill go" href="https://admin.kulupcep.com/kayit?paket=kulup&amp;donem=aylik"><span><span data-i18n="price.start">14 gün ücretsiz başla</span><small data-i18n="price.startSub">kart gerekmez</small></span></a>
+          <a class="btn btn--line talk" href="#iletisim"><span><span data-i18n="price.talk">Bizimle görüşerek başlayın</span><small data-i18n="price.talkSub">kurulumu birlikte yapalım, daha sağlıklı</small></span></a>
+        </li>
+        <li class="plan" data-paket="akademi" data-aylik="189000" data-yillik="1489000" data-sporcu="300" data-takim="999">
+          <h3 data-i18n="price.p.akademi">Akademi</h3>
+          <p class="plan-d" data-i18n="price.d.akademi">Büyüyen akademiler ve çok şubeli kulüpler.</p>
+          <p class="plan-price"><span class="amt">₺1.890</span> <span class="per">/ ay</span></p>
+          <p class="eq small muted">Yıllıkta ₺14.890 — 4 ay bizden</p>
+          <p class="lim">300 aktif sporcu · sınırsız takım</p>
+          <a class="btn btn--fill go" href="https://admin.kulupcep.com/kayit?paket=akademi&amp;donem=aylik"><span><span data-i18n="price.start">14 gün ücretsiz başla</span><small data-i18n="price.startSub">kart gerekmez</small></span></a>
+          <a class="btn btn--line talk" href="#iletisim"><span><span data-i18n="price.talk">Bizimle görüşerek başlayın</span><small data-i18n="price.talkSub">kurulumu birlikte yapalım, daha sağlıklı</small></span></a>
+        </li>
+        <li class="plan" data-paket="teklif">
+          <h3 data-i18n="price.p.teklif">300+ sporcu</h3>
+          <p class="plan-d" data-i18n="price.d.teklif">300'den fazla aktif sporcu: kulübünüze özel fiyat ve kurulum.</p>
+          <p class="plan-price"><span class="amt" data-i18n="price.quote">Teklif</span></p>
+          <p class="eq small muted" data-i18n="price.quoteHint">Sporcu ve şube sayınıza göre</p>
+          <p class="lim" data-i18n="price.quoteLim">Sınırsız takım · özel kurulum</p>
+          <a class="btn btn--fill" href="#iletisim" data-i18n="price.quoteCta">Teklif isteyin</a>
+          <a class="btn btn--line talk" href="#iletisim"><span><span data-i18n="price.talk">Bizimle görüşerek başlayın</span><small data-i18n="price.talkSub">kurulumu birlikte yapalım, daha sağlıklı</small></span></a>
+        </li>
+    </ul>
+    <p class="founder" data-i18n-html="price.founder"><b>Kurucu kulüp:</b> ilk 50 kulübe ya da 31 Mart 2027'ye kadar katılanlara 24 ay fiyat kilidi, yıllık pakette ek 1 ay.</p>
+    <p class="small muted" data-i18n="price.note">Deneme bitince verileriniz silinmez; paket seçene kadar yalnız görüntülenir. Aylık paket istediğiniz an iptal edilir; yıllık paket kendiliğinden yenilenmez.</p>
   </div>
 </section>
 
@@ -1030,7 +1075,7 @@
       <a href="https://app.kulupcep.com" data-i18n="foot.app">Uygulamaya giriş</a>
       <a href="https://admin.kulupcep.com" data-i18n="foot.admin">Yönetim paneli</a>
     </nav>
-    <p class="small muted" style="flex-basis:100%">© <span id="yil">2026</span> Kulüp Cep</p>
+    <p class="small muted" style="flex-basis:100%">© <span id="yil">2026</span> Kulüp Cep · <span data-i18n="foot.seller">Satıcı</span>: <span translate="no">All Software 24 L.L.C-FZ</span></p>
   </div>
 </footer>
 
@@ -1066,7 +1111,7 @@
     };
   }
   /* Sözlük yüklenemezse (ağ hatası) e-posta formu anahtar adı ("mail.hello") yazmasın: Türkçe yedek */
-  const YEDEK = {"form.errClub": "Lütfen kulübünüzün adını yazın.", "mail.subjectDemo": "Kulüp Cep demo isteği", "mail.subjectPrice": "Kulüp Cep fiyat teklifi", "mail.hello": "Merhaba,", "mail.intro": "Kulübümüz için Kulüp Cep demosu ve fiyat teklifi almak istiyoruz.", "mail.club": "Kulüp", "mail.city": "Şehir", "mail.teams": "Takım sayısı", "mail.players": "Sporcu sayısı", "mail.name": "Ad soyad", "mail.phone": "Telefon", "mail.sports": "Branşlar", "mail.thanks": "Teşekkürler.", "form.sportsMulti": "birden çok seçebilirsiniz", "form.sportsN": "{n} seçili"};
+  const YEDEK = {"form.errClub": "Lütfen kulübünüzün adını yazın.", "mail.subjectDemo": "Kulüp Cep demo isteği", "mail.subjectPrice": "Kulüp Cep fiyat teklifi", "mail.hello": "Merhaba,", "mail.intro": "Kulübümüz için Kulüp Cep demosu ve fiyat teklifi almak istiyoruz.", "mail.club": "Kulüp", "mail.city": "Şehir", "mail.teams": "Takım sayısı", "mail.players": "Sporcu sayısı", "mail.name": "Ad soyad", "mail.phone": "Telefon", "mail.sports": "Branşlar", "mail.thanks": "Teşekkürler.", "form.sportsMulti": "birden çok seçebilirsiniz", "form.sportsN": "{n} seçili", "price.perMonth": "/ ay", "price.perYear": "/ yıl", "price.yearHint": "Yıllıkta {x} — 4 ay bizden", "price.yearEq": "Aylık karşılığı ≈ {x}", "price.limit": "{p} aktif sporcu · {t} takım", "price.limitU": "{p} aktif sporcu · sınırsız takım"};
   const T = (key, vars) => t(key, vars) ?? YEDEK[key] ?? key;
 
   function applyStatic() {
@@ -1087,13 +1132,62 @@
     const desc = t('meta.desc');
     if (desc) document.querySelector('meta[name="description"]').setAttribute('content', desc);
     document.querySelector('meta[property="og:locale"]').setAttribute('content', OG_LOC[LANG]);
-    const subj = t('mail.subjectPrice');
-    if (subj) document.getElementById('mail-price').href = 'mailto:info@kulupcep.com?subject=' + encodeURIComponent(subj);
     const subj2 = t('mail.subjectDemo');
     if (subj2) document.getElementById('mail-direct').href = 'mailto:info@kulupcep.com?subject=' + encodeURIComponent(subj2);
     syncVideoLabels();
     syncSports();
+    Fiyat.render();
   }
+
+  /* ================================================================
+     Fiyat (#fiyat): paketler tablosundan canlı (Supabase anon REST,
+     yalnız okuma; RLS satıştaki paketleri açar). Okunamazsa HTML'deki
+     sabitler kalır. Kayıt bağlantısı seçili dönemi taşır.
+     ================================================================ */
+  const Fiyat = (() => {
+    const kutu = document.getElementById('fiyat');
+    const kartlar = [...kutu.querySelectorAll('.plan[data-aylik]')];
+    const dugmeler = [...kutu.querySelectorAll('[data-donem]')];
+    const PANEL = 'https://admin.kulupcep.com/kayit';
+    let donem = 'aylik';
+    const tl = (kurus) => new Intl.NumberFormat(LOC[LANG] || 'tr-TR', { style: 'currency', currency: 'TRY', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(Number(kurus) / 100);
+    function render() {
+      for (const b of dugmeler) b.setAttribute('aria-pressed', String(b.dataset.donem === donem));
+      for (const k of kartlar) {
+        const d = k.dataset;
+        k.querySelector('.amt').textContent = tl(donem === 'aylik' ? d.aylik : d.yillik);
+        k.querySelector('.per').textContent = T(donem === 'aylik' ? 'price.perMonth' : 'price.perYear');
+        k.querySelector('.eq').textContent = donem === 'aylik'
+          ? T('price.yearHint', { x: tl(d.yillik) })
+          : T('price.yearEq', { x: tl(Math.round(Number(d.yillik) / 12)) });
+        k.querySelector('.lim').textContent = T(Number(d.takim) >= 999 ? 'price.limitU' : 'price.limit', { p: d.sporcu, t: d.takim });
+        k.querySelector('.go').href = `${PANEL}?paket=${encodeURIComponent(d.paket)}&donem=${donem}`;
+      }
+    }
+    for (const b of dugmeler) b.addEventListener('click', () => { donem = b.dataset.donem; render(); });
+    async function yukle() {
+      const m = document.querySelector('meta[name="kc-bulut"]');
+      const url = m && m.content, anahtar = m && m.dataset.anahtar;
+      if (!url || !anahtar) return;
+      try {
+        const r = await fetch(`${url}/rest/v1/paketler?select=id,aylik_kurus,yillik_kurus,max_players,max_teams&satista=eq.true`, {
+          headers: { apikey: anahtar }, signal: AbortSignal.timeout(5000),
+        });
+        if (!r.ok) return;
+        const liste = await r.json();
+        let degisti = false;
+        for (const p of Array.isArray(liste) ? liste : []) {
+          const k = kartlar.find((x) => x.dataset.paket === p.id);
+          if (!k || !(p.aylik_kurus > 0) || !(p.yillik_kurus > 0)) continue;
+          Object.assign(k.dataset, { aylik: p.aylik_kurus, yillik: p.yillik_kurus, sporcu: p.max_players, takim: p.max_teams });
+          degisti = true;
+        }
+        if (degisti) render();
+      } catch { /* sabit fiyatlar kalır */ }
+    }
+    yukle();
+    return { render };
+  })();
 
   /* Demo formu, branşlar: özet satırı seçili sayısını gösterir */
   const sportsBox = document.getElementById('f-sports');
