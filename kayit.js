@@ -120,7 +120,7 @@
     dogum_tarihi: (v, el) => !!v && (!el.min || v >= el.min) && (!el.max || v <= el.max),
     veli_ad: (v) => v.trim().length >= 2 && v.trim().length <= 80 && !/[<>]/.test(v),
     veli_tel: (v) => { const h = v.replace(/[\s().-]/g, ''); return /^(0[1-9]\d{9}|[1-9]\d{9}|00[1-9]\d{6,13}|\+[1-9]\d{6,14})$/.test(h); },
-    veli_eposta: (v) => !v.trim() || /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v.trim()),
+    veli_eposta: (v) => !v.trim() || /^[^\s@<>?&=,;:"'()[\]\\/]+@[^\s@<>?&=,;:"'()[\]\\/]+\.[^\s@<>?&=,;:"'()[\]\\/]+$/.test(v.trim()),
     notlar: (v) => v.length <= 500,
     spor: (v, el) => !el.required || !!v,
   };
