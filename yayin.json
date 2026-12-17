@@ -1,9 +1,9 @@
 {
   "hedef": "site",
   "alan": "www.kulupcep.com",
-  "kaynak_commit": "497db1d2b24842ce827134f1fb4a4f5e5dc23e2b",
+  "kaynak_commit": "4b0337e3d743febcabd71f87b280d9790f907cc1",
   "kaynak_dal": "main",
   "kirli": false,
-  "derleme_zamani": "2026-12-17T17:27:48.676Z",
-  "kimlik": "site-497db1d2b2-20261217172748"
+  "derleme_zamani": "2026-12-17T20:10:41.986Z",
+  "kimlik": "site-4b0337e3d7-20261217201041"
 }
