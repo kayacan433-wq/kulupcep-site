@@ -426,6 +426,17 @@
   .plan .pfeat + .btn { margin-top: auto; } /* düğmeler kartlar arasında hizalı */
   .corp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1rem; padding: 1.2rem 1.25rem; border: 1px solid var(--line-2); border-radius: 20px; background: var(--s1); }
   .corp > div { display: grid; gap: .2rem; flex: 1 1 22rem; }
+  .msj { margin-top: 1rem; padding: 1.2rem 1.25rem; border: 1px solid var(--line-2); border-radius: 20px; background: var(--s1); display: grid; gap: .9rem; }
+  .msj-h { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+  .msj-h h3 { font-size: 1.2rem; margin: 0; }
+  .msj-soon { font: 700 .72rem/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--lime-ink); background: var(--lime); padding: .35rem .6rem; border-radius: 999px; }
+  .msj-p { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; padding: 0; margin: 0; list-style: none; }
+  .msj-p li { border: 1px solid var(--line-2); border-radius: 14px; padding: .75rem .85rem; display: grid; gap: .15rem; }
+  .msj-p b { font-size: 1.35rem; color: var(--ink); }
+  .msj-p span { color: var(--ink-2); font-size: .9rem; }
+  .msj-n { color: var(--ink-3); font-size: .85rem; margin: 0; }
+  .msj > .btn { justify-self: start; }
+  @media (max-width: 560px) { .msj-p { grid-template-columns: 1fr; } .msj-p li { grid-template-columns: auto 1fr; align-items: baseline; column-gap: .75rem; } }
   .trust { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 1.5rem 0 0; list-style: none; color: var(--ink-2); font-size: .95rem; }
   .trust li::before { content: "✓"; color: var(--lime); font-weight: 800; margin-right: .4rem; }
   .plan-badge { position: absolute; top: -.7rem; left: 1.1rem; background: var(--lime); color: var(--lime-ink); font: 700 .72rem/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: .35rem .6rem; border-radius: 999px; white-space: nowrap; max-width: calc(100% - 2.2rem); overflow: hidden; text-overflow: ellipsis; }
@@ -437,8 +448,6 @@
   .plan .btn { width: 100%; }
   .plan .btn > span { display: grid; gap: .1rem; }
   .plan .btn small { font-weight: 500; font-size: .8rem; opacity: .85; }
-  .founder { margin: 1.25rem 0 0; padding: .9rem 1.1rem; border: 1px dashed var(--line-2); border-radius: 14px; color: var(--ink-2); }
-  .founder b { color: var(--lime); }
 
   /* SSS */
   .faq { display: grid; gap: .6rem; max-width: 880px; }
@@ -847,11 +856,23 @@
             <li data-i18n-html="price.all.f2"><b>Gelişim Pro:</b> antetli gelişim raporu (PDF)</li>
             <li data-i18n="price.all.f4">Eğilim ve karşılaştırma</li>
             <li data-i18n="price.all.f5">Yük takibi ve branş analizi</li>
+            <li data-i18n="price.all.f7">Her ay 250–1.000 WhatsApp/SMS mesajı</li>
             <li data-i18n="price.all.f6">Öncelikli destek</li>
           </ul>
           <a class="btn btn--fill go" href="https://admin.kulupcep.com/kayit?paket=hepsi&amp;boy=60&amp;donem=aylik"><span><span data-i18n="price.open">Modülü aç</span><small data-i18n="price.openSub">kulüp adına, web panelinden</small></span></a>
         </li>
     </ul>
+    <div class="msj" id="mesaj">
+      <div class="msj-h"><h3 data-i18n="msj.h">Mesaj paketi</h3><span class="msj-soon" data-i18n="msj.soon">Yeni</span></div>
+      <p class="muted" data-i18n="msj.d">Aidat, iptal ve duyuruları veliye WhatsApp ya da SMS ile ulaştırın. Ücretsiz planda da alınır.</p>
+      <ul class="msj-p">
+        <li><span data-i18n="msj.p1">1.000 mesaj</span><b>₺499</b></li>
+        <li><span data-i18n="msj.p2">2.500 mesaj</span><b>₺1.099</b></li>
+        <li><span data-i18n="msj.p3">5.000 mesaj</span><b>₺1.999</b></li>
+      </ul>
+      <p class="msj-n" data-i18n="msj.n">KDV dahil, tek seferlik, 12 ay geçerli. Satın alınca 1 iş günü içinde açılır. Biterse bildirimler uygulama ve e-postayla ücretsiz sürer. 155 karakteri aşan SMS 2 mesaj sayılır.</p>
+      <a class="btn btn--line" href="#iletisim" data-i18n="msj.cta">Mesaj paketi alın</a>
+    </div>
     <div class="corp">
       <div>
         <h3 data-i18n="price.corp.h">Kurumsal</h3>
@@ -864,7 +885,6 @@
       <li data-i18n="price.p2">Veli ödemesinden komisyon yok</li>
       <li data-i18n="price.p3">Satış yalnız web panelinden, yalnız kulübe ve kuruma</li>
     </ul>
-    <p class="founder" data-i18n-html="price.founder"><b>Kurucu kulüp:</b> 31 Mart 2027'ye kadar ücretli modül alan ilk 50 kulübe 24 ay fiyat kilidi; yıllık ödemede ek 1 ay. 50 kulüp dolunca ya da tarih geçince sona erer.</p>
   </div>
 </section>
 
