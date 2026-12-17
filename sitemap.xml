@@ -11,6 +11,66 @@
     <loc>https://www.kulupcep.com/kosullar.html</loc>
   </url>
   <url>
+    <loc>https://www.kulupcep.com/sporlar/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.kulupcep.com/sporlar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kulupcep.com/sporlar/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kulupcep.com/sporlar/es/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kulupcep.com/sporlar/de/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kulupcep.com/sporlar/it/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kulupcep.com/sporlar/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kulupcep.com/sporlar/" />
+  </url>
+  <url>
+    <loc>https://www.kulupcep.com/sporlar/en/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.kulupcep.com/sporlar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kulupcep.com/sporlar/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kulupcep.com/sporlar/es/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kulupcep.com/sporlar/de/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kulupcep.com/sporlar/it/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kulupcep.com/sporlar/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kulupcep.com/sporlar/" />
+  </url>
+  <url>
+    <loc>https://www.kulupcep.com/sporlar/es/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.kulupcep.com/sporlar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kulupcep.com/sporlar/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kulupcep.com/sporlar/es/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kulupcep.com/sporlar/de/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kulupcep.com/sporlar/it/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kulupcep.com/sporlar/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kulupcep.com/sporlar/" />
+  </url>
+  <url>
+    <loc>https://www.kulupcep.com/sporlar/de/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.kulupcep.com/sporlar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kulupcep.com/sporlar/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kulupcep.com/sporlar/es/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kulupcep.com/sporlar/de/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kulupcep.com/sporlar/it/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kulupcep.com/sporlar/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kulupcep.com/sporlar/" />
+  </url>
+  <url>
+    <loc>https://www.kulupcep.com/sporlar/it/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.kulupcep.com/sporlar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kulupcep.com/sporlar/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kulupcep.com/sporlar/es/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kulupcep.com/sporlar/de/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kulupcep.com/sporlar/it/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kulupcep.com/sporlar/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kulupcep.com/sporlar/" />
+  </url>
+  <url>
+    <loc>https://www.kulupcep.com/sporlar/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.kulupcep.com/sporlar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kulupcep.com/sporlar/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.kulupcep.com/sporlar/es/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kulupcep.com/sporlar/de/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.kulupcep.com/sporlar/it/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.kulupcep.com/sporlar/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kulupcep.com/sporlar/" />
+  </url>
+  <url>
     <loc>https://www.kulupcep.com/sporlar/futbol.html</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.kulupcep.com/sporlar/futbol.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kulupcep.com/sporlar/en/futbol.html" />
