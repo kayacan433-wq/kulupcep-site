@@ -143,6 +143,7 @@
   .btn--line:hover { border-color: var(--ink-3); background: rgb(255 255 255 / .04); }
   .btn--sm { min-height: 44px; padding: .55rem 1rem; font-size: .95rem; }
   .btn--lg { min-height: 58px; padding: .9rem 1.7rem; font-size: 1.12rem; border-radius: 14px; }
+  .btn--xl { min-height: 66px; padding: 1.05rem 2.6rem; font-size: 1.3rem; border-radius: 16px; }
   .btn svg { width: 20px; height: 20px; flex: none; }
 
   /* Üst bar */
@@ -195,6 +196,10 @@
   .hero-copy { display: grid; gap: clamp(1.25rem, 2.4vw, 1.75rem); justify-items: start; }
   .hero h1 { font-size: clamp(2.2rem, 12vw, 6.1rem); line-height: .92; letter-spacing: -.035em; }
   .hero h1 em { display: block; }
+  /* "Ücretsiz." yanındaki yıldız: ücretsiz planın ayrıntısına götürür; dokunma alanı ≥ 44 px (görünmez kenar) */
+  .yildiz { position: relative; display: inline-block; font-size: .42em; line-height: 1; vertical-align: .95em; margin-left: .08em; color: var(--lime); text-decoration: none; }
+  .yildiz::after { content: ""; position: absolute; inset: -14px -12px; }
+  .yildiz:hover { color: #D6F76F; }
   .hero-sub { color: var(--ink-2); font-size: clamp(1.12rem, 1.9vw, 1.35rem); line-height: 1.45; max-width: 36ch; text-wrap: pretty; }
   .ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
   /* Mağaza rozetleri: Apple ve Google yönergesi — iki rozet aynı yükseklikte, çevresinde rozet
@@ -203,6 +208,12 @@
   .store { display: block; border-radius: 9px; }
   .store[hidden] { display: none; }
   .store img { height: 48px; width: auto; }
+  /* App Store henüz yok: Apple rozeti kullanılamaz (rozet yalnız yayındaki uygulamaya). Kendi sade kutumuz. */
+  .soon { display: inline-flex; align-items: center; gap: .6rem; height: 48px; padding: 0 14px 0 12px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--s1); color: var(--ink-2); }
+  .soon svg { width: 22px; height: 22px; color: var(--ink-3); }
+  .soon span { display: grid; line-height: 1.1; }
+  .soon small { font: 600 .7rem/1.1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
+  .soon b { font-size: 1.02rem; color: var(--ink); }
   .hero-media { position: relative; margin: 0; display: grid; justify-items: center; }
   .hero-media::before { content: ""; position: absolute; inset: 8% 0 4%; z-index: -1; border-radius: 50%;
     background: radial-gradient(closest-side, rgb(200 242 79 / .22), transparent 72%); filter: blur(8px); }
@@ -224,17 +235,21 @@
 
   /* Rol başına fayda: ikonlu kısa kartlar + büyük sayılar */
   .fy { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-  .fy li { --rc: var(--lime); position: relative; overflow: hidden; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem 1.35rem; display: grid; gap: .65rem; align-content: start; }
-  .fy li::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--rc); }
-  .fy li[data-r="parent"] { --rc: var(--blue); } .fy li[data-r="admin"] { --rc: var(--orange); } .fy li[data-r="athlete"] { --rc: var(--violet); }
+  .fy > li { --rc: var(--lime); position: relative; overflow: hidden; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem 1.35rem; display: grid; gap: .65rem; align-content: start; }
+  .fy > li::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--rc); }
+  .fy > li[data-r="parent"] { --rc: var(--blue); } .fy li[data-r="admin"] { --rc: var(--orange); } .fy li[data-r="athlete"] { --rc: var(--violet); }
   .ic { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; color: var(--rc, var(--lime)); background: color-mix(in srgb, var(--rc, var(--lime)) 14%, transparent); }
   .ic svg { width: 28px; height: 28px; }
   .fy .tag { color: var(--rc); margin-top: .35rem; }
   .fy h3 { font-size: 1.45rem; }
   .fy p { color: var(--ink-2); }
+  .fy-l { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .35rem; }
+  .fy-l li { all: unset; display: block; position: relative; padding-left: 1.4rem; color: var(--ink); font-size: .95rem; line-height: 1.4; }
+  .fy-l li::before { content: "✓"; position: absolute; left: 0; top: 0; height: auto; background: none; color: var(--rc); font-weight: 800; }
+  .roles-lede { margin-top: -.25rem; }
   @media (max-width: 1000px) { .fy { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .fy { grid-template-columns: 1fr; } .fy li { grid-template-columns: auto 1fr; column-gap: 1rem; } .fy .ic { grid-row: span 3; } .fy .tag { margin-top: 0; } }
-  @media (max-width: 380px) { .fy li { grid-template-columns: 1fr; } .fy .ic { grid-row: auto; } }
+  @media (max-width: 560px) { .fy { grid-template-columns: 1fr; } .fy > li { grid-template-columns: auto 1fr; column-gap: 1rem; } .fy .ic { grid-row: span 4; } .fy .tag { margin-top: 0; } .fy-l { grid-column: 1 / -1; } }
+  @media (max-width: 380px) { .fy > li { grid-template-columns: 1fr; } .fy .ic { grid-row: auto; } }
   .nums { list-style: none; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1rem; }
   .nums li { display: grid; gap: .35rem; align-content: start; padding-top: 1.1rem; border-top: 1px solid var(--line-2); }
   .nums b { font-family: var(--f-display); font-weight: 900; font-size: clamp(2.8rem, 6.4vw, 4.6rem); line-height: .9; letter-spacing: -.03em; color: var(--lime); }
@@ -268,6 +283,14 @@
   .ilan-btn svg { width: 18px; height: 18px; }
   .ilan-toast { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .9rem; border-radius: 999px; background: var(--blue); color: var(--lime-ink); font-weight: 700; font-size: .92rem; box-shadow: 0 14px 30px -12px rgb(76 194 255 / .7); }
   .ilan-toast svg { width: 18px; height: 18px; }
+  .ilan-card .form { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .ilan-card .fi { display: grid; gap: .25rem; min-width: 0; }
+  .ilan-card .fi.w { grid-column: 1 / -1; }
+  .ilan-card .fi small { color: var(--ink-3); font-size: .78rem; font-weight: 600; }
+  .ilan-card .fi span { display: flex; align-items: center; justify-content: space-between; gap: .4rem; min-height: 40px; padding: .4rem .65rem; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: .93rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ilan-card .fi span.sel::after { content: ""; flex: none; width: .4em; height: .4em; border: solid var(--ink-3); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.15em; }
+  .ilan-card .fi span.note { color: var(--ink-2); white-space: normal; }
+  @media (max-width: 380px) { .ilan-card .form { grid-template-columns: 1fr; } }
 
   /* Geçiş */
   .fmt { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -423,6 +446,9 @@
   .pfeat li { padding-left: 1.4rem; position: relative; line-height: 1.4; }
   .pfeat li::before { content: "✓"; position: absolute; left: 0; color: var(--lime); font-weight: 800; }
   .pfeat b { color: var(--ink); }
+  .pfeat li > span { display: block; color: var(--ink-3); font-size: .87rem; line-height: 1.4; margin-top: .1rem; }
+  .boy-yer.free { border: 1px solid rgb(200 242 79 / .55); background: rgb(200 242 79 / .08); color: var(--lime); font-family: var(--f-display); font-weight: 900; font-size: 1.2rem; letter-spacing: -.01em; }
+  .price-note { color: var(--ink-3); font-size: .95rem; margin-top: -.25rem; }
   .plan .pfeat + .btn { margin-top: auto; } /* düğmeler kartlar arasında hizalı */
   .corp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1rem; padding: 1.2rem 1.25rem; border: 1px solid var(--line-2); border-radius: 20px; background: var(--s1); }
   .corp > div { display: grid; gap: .2rem; flex: 1 1 22rem; }
@@ -552,7 +578,7 @@
           <p data-i18n="login.store">Telefonda: App Store ve Google Play. Tarayıcıdan da aynı hesapla girebilirsiniz.</p>
         </div>
       </details>
-      <a class="nav-m" href="#iletisim" data-i18n="cta.talk">Bizimle görüşün</a>
+      <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
     </nav>
     <select class="lang" id="lang" aria-label="Dil" data-i18n-attr="aria-label:nav.lang">
       <option value="tr" lang="tr">Türkçe</option>
@@ -571,17 +597,18 @@
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
     <div class="hero-copy">
-      <h1 id="hero-h" data-i18n-html="hero.h1">Kulübünüz cebinizde. <em>Ücretsiz.</em></h1>
-      <p class="hero-sub" data-i18n="hero.sub">Antrenör, veli ve yönetici tek uygulamada. 300 sporcuya kadar ücretsiz.</p>
+      <h1 id="hero-h" data-i18n-html="hero.h1">Kulübünüz cebinizde. <em>Ücretsiz.<a class="yildiz" href="#plan-ucretsiz" aria-label="Ücretsiz planın ayrıntıları">*</a></em></h1>
+      <p class="hero-sub" data-i18n="hero.sub">Takımları, antrenmanları, yoklamayı, maçları ve velilerle iletişimi tek uygulamadan yönetin.</p>
       <div class="ctas">
-        <a class="btn btn--fill btn--lg" href="https://admin.kulupcep.com/kayit?paket=ucretsiz" data-i18n="cta.free">Ücretsiz deneyin</a>
-        <a class="btn btn--line btn--lg" href="#iletisim" data-i18n="cta.talk">Bizimle görüşün</a>
+        <a class="btn btn--fill btn--xl" href="https://admin.kulupcep.com/kayit?paket=ucretsiz" data-i18n="cta.free">Ücretsiz deneyin</a>
       </div>
       <div class="stores">
         <!-- App Store rozeti: Apple rozet lisansı yalnız mağazada indirilebilen uygulama için. 17.12.2026 apps.apple.com/tr/app/id6793361004 → 404.
              Uygulama App Store'da görünür olunca yalnız aşağıdaki `hidden` kaldırılır. -->
         <a class="store" hidden href="https://apps.apple.com/tr/app/id6793361004" rel="noopener"><img src="media/appstore-tr.svg" width="182" height="48" alt="App Store'dan İndirin" data-i18n-attr="src:store.apple.src;alt:store.apple.alt" /></a>
         <a class="store" href="https://play.google.com/store/apps/details?id=com.tacto.app" rel="noopener"><img src="media/googleplay-tr.png" width="162" height="48" alt="Google Play'den İndirin" data-i18n-attr="src:store.play.src;alt:store.play.alt" /></a>
+        <!-- Uygulama App Store'da açılınca bu kutu silinir, yukarıdaki rozetin `hidden`'ı kaldırılır. -->
+        <span class="soon" id="ios-soon"><svg aria-hidden="true"><use href="#f-device"/></svg><span><small data-i18n="store.soon">Yakında</small><b translate="no">App Store</b></span></span>
       </div>
     </div>
     <figure class="hero-media">
@@ -610,20 +637,20 @@
 <section id="roller" aria-labelledby="roller-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow" data-i18n="roles.eyebrow">Roller</span>
       <h2 id="roller-h" data-i18n-html="roles.h2">Herkes <em>kendi ekranında.</em></h2>
+      <p class="lede roles-lede" data-i18n="roles.lede">Tek uygulama, dört kullanıcı. Her biri yalnız kendi işini görür.</p>
     </div>
     <ul class="fy">
-      <li data-r="coach"><span class="ic"><svg aria-hidden="true"><use href="#i-coach"/></svg></span><span class="tag" data-i18n="fy.coach.tag">Antrenör</span><h3 data-i18n="fy.coach.h">Sahada tek el</h3><p data-i18n="fy.coach.p">Hazır şablon, yoklama, 3 dokunuşla not.</p></li>
-      <li data-r="parent"><span class="ic"><svg aria-hidden="true"><use href="#i-parent"/></svg></span><span class="tag" data-i18n="fy.parent.tag">Veli</span><h3 data-i18n="fy.parent.h">Her şey cebinde</h3><p data-i18n="fy.parent.p">Takvim, katılım, koç notu. Yalnız kendi çocuğu.</p></li>
-      <li data-r="admin"><span class="ic"><svg aria-hidden="true"><use href="#i-admin"/></svg></span><span class="tag" data-i18n="fy.admin.tag">Yönetici</span><h3 data-i18n="fy.admin.h">Kulüp tek ekranda</h3><p data-i18n="fy.admin.p">Takımlar, ekip, duyurular. İsterseniz aidat ve kasa.</p></li>
-      <li data-r="athlete"><span class="ic"><svg aria-hidden="true"><use href="#i-athlete"/></svg></span><span class="tag" data-i18n="fy.athlete.tag">Sporcu</span><h3 data-i18n="fy.athlete.h">Kendi programı</h3><p data-i18n="fy.athlete.p">Bireysel antrenman ve ilerleme, internetsiz.</p></li>
+      <li data-r="coach"><span class="ic"><svg aria-hidden="true"><use href="#i-coach"/></svg></span><span class="tag" data-i18n="fy.coach.tag">Antrenör</span><h3 data-i18n="fy.coach.h">Yoklamayı sahada alır</h3><p data-i18n="fy.coach.p">Antrenmanı telefondan yönetir, internet olmasa da kaydeder.</p><ul class="fy-l"><li data-i18n="fy.coach.l1">Hazır antrenman programı</li><li data-i18n="fy.coach.l2">Tek dokunuşla yoklama</li><li data-i18n="fy.coach.l3">Sporcuya kısa gelişim notu</li></ul></li>
+      <li data-r="parent"><span class="ic"><svg aria-hidden="true"><use href="#i-parent"/></svg></span><span class="tag" data-i18n="fy.parent.tag">Veli</span><h3 data-i18n="fy.parent.h">Çocuğunu takip eder</h3><p data-i18n="fy.parent.p">Yalnız kendi çocuğunu görür, grup sohbetinde kaybolmaz.</p><ul class="fy-l"><li data-i18n="fy.parent.l1">Antrenman ve maç saatleri</li><li data-i18n="fy.parent.l2">Katıldığı antrenmanlar</li><li data-i18n="fy.parent.l3">Antrenörün notu ve duyurular</li></ul></li>
+      <li data-r="admin"><span class="ic"><svg aria-hidden="true"><use href="#i-admin"/></svg></span><span class="tag" data-i18n="fy.admin.tag">Yönetici</span><h3 data-i18n="fy.admin.h">Kulübü tek ekrandan yönetir</h3><p data-i18n="fy.admin.p">Takımları, antrenörleri ve velileri bir yerden görür.</p><ul class="fy-l"><li data-i18n="fy.admin.l1">Takım ve sporcu listeleri</li><li data-i18n="fy.admin.l2">Velilere toplu duyuru</li><li data-i18n="fy.admin.l3">İsterse aidat ve gelir-gider</li></ul></li>
+      <li data-r="athlete"><span class="ic"><svg aria-hidden="true"><use href="#i-athlete"/></svg></span><span class="tag" data-i18n="fy.athlete.tag">Sporcu</span><h3 data-i18n="fy.athlete.h">Kendi programını görür</h3><p data-i18n="fy.athlete.p">Kendine verilen antrenmanı telefondan izler.</p><ul class="fy-l"><li data-i18n="fy.athlete.l1">Bireysel antrenman programı</li><li data-i18n="fy.athlete.l2">Kendi ilerlemesi</li><li data-i18n="fy.athlete.l3">İnternetsiz de çalışır</li></ul></li>
     </ul>
     <ul class="nums">
-      <li><b>25</b><span data-i18n="num.sports">branşa özel ekran</span></li>
-      <li><b>6</b><span data-i18n="num.langs">dil</span></li>
-      <li><b>3</b><span data-i18n="num.platforms">platform: iPhone, Android, Web</span></li>
-      <li><b>₺0</b><span data-i18n="num.free">300 sporcuya kadar</span></li>
+      <li><b>25</b><span data-i18n="num.sports">spor dalı: futbol, basketbol, voleybol, yüzme, cimnastik…</span></li>
+      <li><b>6</b><span data-i18n="num.langs">dil: Türkçe, İngilizce, Almanca, İspanyolca, İtalyanca, Rusça</span></li>
+      <li><b>3</b><span data-i18n="num.platforms">yerde çalışır: iPhone, Android ve web tarayıcısı</span></li>
+      <li><b class="para0">₺0</b><span data-i18n="num.free">aylık ücret, 300 sporcuya kadar</span></li>
     </ul>
   </div>
 </section>
@@ -638,21 +665,25 @@
         <p class="lede" data-i18n="hz.lede">İlan verin. Bölgenizdeki kulüpler görsün, istek atsın.</p>
       </div>
       <ol class="steps3">
-        <li><svg aria-hidden="true"><use href="#i-post"/></svg><b data-i18n="hz.s1h">İlan verin</b><span data-i18n="hz.s1">Branş, yaş grubu, tarih, il.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-pin"/></svg><b data-i18n="hz.s2h">Kulüpler görür</b><span data-i18n="hz.s2">İlinizdeki kulüpler ilanı bulur.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-handshake"/></svg><b data-i18n="hz.s3h">İstek gelir</b><span data-i18n="hz.s3">Kabul edince iletişim açılır.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-post"/></svg><b data-i18n="hz.s1h">İlan verin</b><span data-i18n="hz.s1">Spor dalı, yaş grubu, tarih aralığı ve il.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg><b data-i18n="hz.s2h">Kulüpler görür</b><span data-i18n="hz.s2">Aynı ildeki kulüpler ilanınızı listede bulur.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-handshake"/></svg><b data-i18n="hz.s3h">İstek gelir</b><span data-i18n="hz.s3">Uygun kulüp istek atar; kabul edince iletişim açılır.</span></li>
       </ol>
     </div>
-    <figure class="ilan" aria-label="Örnek hazırlık maçı ilanı" data-i18n-attr="aria-label:hz.m.aria">
+    <figure class="ilan" aria-label="Uygulamadaki ilan verme ekranı, örnek bilgilerle" data-i18n-attr="aria-label:hz.m.aria">
       <div class="ilan-card">
-        <div class="ilan-top"><span class="tag" data-i18n="hz.m.label">Hazırlık maçı ilanı</span></div>
-        <h3 data-i18n="hz.m.title">U14 · Basketbol</h3>
-        <ul class="ilan-rows">
-          <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="hz.m.where">Kadıköy, İstanbul</span></li>
-          <li><svg aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="hz.m.when">11–18 Ocak</span></li>
-          <li><svg aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="hz.m.side">Ev ya da deplasman</span></li>
-        </ul>
-        <span class="ilan-btn"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-i18n="hz.m.btn">İstek gönder</span></span>
+        <div class="ilan-top"><span class="tag" data-i18n="hz.m.label">Uygulamadaki ekran</span></div>
+        <h3 data-i18n="hz.m.title">Hazırlık maçı ilanı ver</h3>
+        <div class="form">
+          <div class="fi"><small data-i18n="hz.f.spor">Spor dalı</small><span class="sel" data-i18n="hz.v.spor">Basketbol</span></div>
+          <div class="fi"><small data-i18n="hz.f.yas">Yaş grubu</small><span>U14</span></div>
+          <div class="fi"><small data-i18n="hz.f.bas">En erken tarih</small><span data-i18n="hz.v.bas">11 Ocak</span></div>
+          <div class="fi"><small data-i18n="hz.f.bit">En geç tarih</small><span data-i18n="hz.v.bit">18 Ocak</span></div>
+          <div class="fi"><small data-i18n="hz.f.il">İl</small><span data-i18n="hz.v.il">İstanbul</span></div>
+          <div class="fi"><small data-i18n="hz.f.saha">Saha tercihi</small><span class="sel" data-i18n="hz.v.saha">Fark etmez</span></div>
+          <div class="fi w"><small data-i18n="hz.f.not">Not (isteğe bağlı)</small><span class="note" data-i18n="hz.v.not">Hafta sonu uygunuz, 2 devre oynayabiliriz.</span></div>
+        </div>
+        <span class="ilan-btn"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-i18n="hz.m.btn">İlanı yayınla</span></span>
       </div>
       <span class="ilan-toast"><svg aria-hidden="true"><use href="#i-bell"/></svg><span data-i18n="hz.m.toast">Yeni istek geldi</span></span>
     </figure>
@@ -664,9 +695,8 @@
   <div class="wrap split">
     <div>
       <div class="sec-head">
-        <span class="eyebrow" data-i18n="gc.eyebrow">Geçiş</span>
         <h2 id="gecis-h" data-i18n-html="gc.h2">Başka uygulamadan <em>geçiş kolay.</em></h2>
-        <p class="lede" data-i18n="gc.lede">Sporcu listenizi 1 dakikada taşıyın.</p>
+        <p class="lede" data-i18n="gc.lede">Sporcu listenizi Excel'den 1 dakikada kendiniz aktarın.</p>
       </div>
       <ol class="steps3">
         <li><svg aria-hidden="true"><use href="#i-file"/></svg><b data-i18n="gc.s1h">Dosyayı seçin</b><span data-i18n="gc.s1">Excel (.xlsx) ya da CSV.</span></li>
@@ -687,8 +717,8 @@
         <svg><use href="#i-arrow"/></svg>
         <svg class="logo"><use href="#logo"/></svg>
       </div>
-      <h3 data-i18n="gc.us.h">Taşımayı biz yapalım.</h3>
-      <p data-i18n="gc.us.p">Listenizi e-postayla gönderin, ücretsiz aktaralım.</p>
+      <h3 data-i18n="gc.us.h">Uğraşmak istemezseniz listeyi biz aktaralım.</h3>
+      <p data-i18n="gc.us.p">Sporcu ve veli listenizi (Excel, CSV ya da eski uygulamanızdan aldığınız dosya) e-postayla gönderin; kulübünüze ücretsiz ekleyelim.</p>
       <a class="btn btn--line" href="mailto:info@kulupcep.com?subject=Kul%C3%BCp%20Cep%20%C2%B7%20liste%20ta%C5%9F%C4%B1ma" data-i18n-attr="href:gc.us.href"><svg aria-hidden="true"><use href="#i-mail"/></svg><span translate="no">info@kulupcep.com</span></a>
     </div>
   </div>
@@ -698,7 +728,6 @@
 <section id="fark" aria-labelledby="fark-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow" data-i18n="fk.eyebrow">Fark</span>
       <h2 id="fark-h" data-i18n-html="fk.h2">Dağınık değil, <em>tek yerde.</em></h2>
     </div>
     <div class="cmp-box">
@@ -718,14 +747,6 @@
         </tbody>
       </table>
     </div>
-    <ul class="chips">
-      <li><svg aria-hidden="true"><use href="#i-yes"/></svg><span data-i18n="fk.c1">Çekirdek ücretsiz</span></li>
-      <li><svg aria-hidden="true"><use href="#f-device"/></svg><span data-i18n="hero.t1">iPhone · Android · Web</span></li>
-      <li><svg aria-hidden="true"><use href="#f-off"/></svg><span data-i18n="hero.t3">İnternetsiz çalışır</span></li>
-      <li><svg aria-hidden="true"><use href="#f-lang"/></svg><span data-i18n="hero.t2">6 dil</span></li>
-      <li><svg aria-hidden="true"><use href="#i-sheet"/></svg><span data-i18n="fk.c2">Excel'den taşıma</span></li>
-      <li><svg aria-hidden="true"><use href="#f-lock"/></svg><span data-i18n="hero.t4">KVKK'ya göre tasarlandı</span></li>
-    </ul>
   </div>
 </section>
 
@@ -742,7 +763,6 @@
       </div>
     </div>
     <div class="sec-head" style="margin:0">
-      <span class="eyebrow" data-i18n="vid.eyebrow">Video</span>
       <h2 id="video-h" data-i18n="vid.h2">65 saniyede Kulüp Cep</h2>
       <a class="btn btn--fill btn--lg" href="https://admin.kulupcep.com/kayit?paket=ucretsiz" data-i18n="cta.free">Ücretsiz deneyin</a>
     </div>
@@ -754,11 +774,9 @@
   <div class="wrap sim">
     <div class="sim-side">
       <div class="sec-head" style="margin:0">
-        <span class="eyebrow" data-i18n="sim.eyebrow">Kendiniz deneyin · örnek verilerle</span>
         <h2 id="dene-h" data-i18n-html="sim.h2">Bir rolde yapın, <em>öbüründe görün.</em></h2>
       </div>
       <div>
-        <p class="tag muted" style="margin-bottom:.5rem" data-i18n="sim.logLabel">Son değişiklik</p>
         <p class="simlog" id="simlog" role="status" aria-live="polite" data-i18n="sim.logEmpty">Bir sekme seçin ve bir şey değiştirin.</p>
       </div>
       <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
@@ -788,32 +806,32 @@
 <section id="fiyat" aria-labelledby="fiyat-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow" data-i18n="price.eyebrow">Fiyat</span>
       <h2 id="fiyat-h" data-i18n-html="price.h2">Uygulama ücretsiz. <em>Modüller isteğe bağlı.</em></h2>
       <p class="lede" data-i18n-html="price.lede">KDV dahil. Silinen sporcular sayılmaz. Satın almadan önce: <a href="kosullar.html#abonelik">ön bilgilendirme, cayma ve iptal koşulları</a>.</p>
+      <p class="price-note" id="kur-notu" hidden></p>
     </div>
     <div class="donem" role="group" aria-label="Ödeme dönemi" data-i18n-attr="aria-label:price.periodAria">
       <button type="button" class="btn btn--sm btn--line" data-donem="aylik" aria-pressed="true" data-i18n="price.monthly">Aylık</button>
       <button type="button" class="btn btn--sm btn--line" data-donem="yillik" aria-pressed="false" data-i18n="price.yearly">Yıllık — 3 ay bizden</button>
     </div>
     <ul class="plans">
-        <li class="plan" data-paket="ucretsiz">
+        <li class="plan" data-paket="ucretsiz" id="plan-ucretsiz">
           <h3 data-i18n="price.free.h">Ücretsiz</h3>
-          <p class="plan-d" data-i18n="price.free.d">Sahadan veliye, kulübün her günü.</p>
+          <div class="plan-d" aria-hidden="true"></div>
           <p class="boy-l" data-i18n="price.size">Aktif sporcu</p>
-          <p class="boy-yer" data-i18n="price.free.lim">300'e kadar, her boyda ücretsiz</p>
-          <p class="plan-price"><span class="amt">₺0</span> <span class="per" data-i18n="price.forever">süresiz</span></p>
+          <p class="boy-yer free" data-i18n="price.free.lim">300 sporcuya kadar ücretsiz</p>
+          <p class="plan-price"><span class="amt para0">₺0</span> <span class="per" data-i18n="price.forever">süresiz</span></p>
           <p class="small muted" data-i18n="price.free.eq">Yeni kulübe ilk 7 gün bütün modüller açık</p>
           <p class="pfeat-h" data-i18n="price.free.fh">İçinde:</p>
           <ul class="pfeat">
-            <li data-i18n="price.free.f1">Takım ve sporcu, CSV ile toplu aktarım, davet bağlantısı</li>
-            <li data-i18n="price.free.f2">Takvim ve haftalık program</li>
-            <li data-i18n="price.free.f3">Canlı antrenman, yoklama, drill kütüphanesi</li>
-            <li data-i18n="price.free.f4">Maç kaydı ve taktik tahtası, 25 branş</li>
-            <li data-i18n="price.free.f5">Ölçüm girişi</li>
-            <li data-i18n="price.free.f6">Veli ve sporcu uygulaması</li>
-            <li data-i18n="price.free.f7">Duyuru, sohbet, push bildirimi</li>
-            <li data-i18n="price.free.f8">Logo ve renk, 6 dil, internetsiz çalışma</li>
+            <li><b data-i18n="price.free.f1">Takımlar ve sporcular</b><span data-i18n="price.free.f1d">Listeyi Excel'den yükleyin, velileri bağlantıyla davet edin.</span></li>
+            <li><b data-i18n="price.free.f2">Takvim</b><span data-i18n="price.free.f2d">Antrenman ve maç saatleri herkesin telefonunda.</span></li>
+            <li><b data-i18n="price.free.f3">Antrenman ve yoklama</b><span data-i18n="price.free.f3d">Hazır egzersizlerle program kurun, yoklamayı sahada alın.</span></li>
+            <li><b data-i18n="price.free.f4">Maç kaydı ve taktik tahtası</b><span data-i18n="price.free.f4d">Skor, kadro ve istatistik; 25 spor dalına göre.</span></li>
+            <li><b data-i18n="price.free.f5">Ölçümler</b><span data-i18n="price.free.f5d">Sporcuların test ve ölçüm sonuçlarını kaydedin.</span></li>
+            <li><b data-i18n="price.free.f6">Veli ve sporcu uygulaması</b><span data-i18n="price.free.f6d">Herkes yalnız kendi bilgisini görür.</span></li>
+            <li><b data-i18n="price.free.f7">Duyuru ve sohbet</b><span data-i18n="price.free.f7d">Uygulama bildirimiyle, ücretsiz.</span></li>
+            <li><b data-i18n="price.free.f8">Kulübünüzün logosu ve rengi</b><span data-i18n="price.free.f8d">6 dil, internet olmadan da çalışır.</span></li>
           </ul>
           <a class="btn btn--fill go" href="https://admin.kulupcep.com/kayit?paket=ucretsiz"><span><span data-i18n="cta.free">Ücretsiz deneyin</span><small data-i18n="price.startSub">kart gerekmez</small></span></a>
         </li>
@@ -830,15 +848,17 @@
           <p class="eq small muted">Yıllıkta ₺5.290 — 3 ay bizden</p>
           <p class="pfeat-h" data-i18n="price.plusFree">Ücretsiz plandaki her şey, artı:</p>
           <ul class="pfeat">
-            <li data-i18n="price.fin.f1">Aidat tahakkuku ve gecikme listesi</li>
-            <li data-i18n="price.fin.f2">Hatırlatma ve IBAN talimatı</li>
-            <li data-i18n="price.fin.f3">İndirim ve kasa</li>
-            <li data-i18n="price.fin.f4">Mağaza ve sipariş</li>
-            <li data-i18n="price.fin.f5">Veli online ödemesi</li>
+            <li><b data-i18n="price.fin.f1">Aidat takibi</b><span data-i18n="price.fin.f1d">Aidatlar her ay kendiliğinden yazılır; kim ödedi, kim gecikti listede.</span></li>
+            <li><b data-i18n="price.fin.f2">Gecikme hatırlatması</b><span data-i18n="price.fin.f2d">Ödemesi geciken veliye tek dokunuşla hatırlatma gider.</span></li>
+            <li><b data-i18n="price.fin.f3">IBAN ile ödeme bilgisi</b><span data-i18n="price.fin.f3d">Veli, kulübün IBAN'ını ve açıklamaya ne yazacağını uygulamada görür.</span></li>
+            <li><b data-i18n="price.fin.f4">İndirimler</b><span data-i18n="price.fin.f4d">Kardeş, burs ya da personel çocuğuna yüzde veya tutar indirimi.</span></li>
+            <li><b data-i18n="price.fin.f5">Kasa defteri</b><span data-i18n="price.fin.f5d">Kulübün gelir ve giderleri (salon kirası, forma alımı…) tek defterde.</span></li>
+            <li><b data-i18n="price.fin.f6">Mağaza ve sipariş</b><span data-i18n="price.fin.f6d">Forma, eşofman, top gibi ürünleri ekleyin; veli uygulamadan sipariş verir.</span></li>
+            <li><b data-i18n="price.fin.f7">Veli online ödemesi</b><span data-i18n="price.fin.f7d">Veli aidatı ve siparişi kartla öder. İsteyen kulübe, bizimle görüşerek açılır.</span></li>
           </ul>
           <a class="btn btn--fill go" href="https://admin.kulupcep.com/kayit?paket=finans&amp;boy=60&amp;donem=aylik"><span><span data-i18n="price.open">Modülü aç</span><small data-i18n="price.openSub">kulüp adına, web panelinden</small></span></a>
         </li>
-        <li class="plan plan--one" data-paket="hepsi" data-aylik="89000,159000,189000" data-yillik="799000,1429000,1699000">
+        <li class="plan plan--one" data-paket="hepsi" data-mesaj="250,500,1000" data-aylik="89000,159000,189000" data-yillik="799000,1429000,1699000">
           <span class="plan-badge" data-i18n="price.all.badge">En kapsamlı</span>
           <h3 data-i18n="price.all.h">Hepsi Bir Arada</h3>
           <p class="plan-d" data-i18n="price.all.d">Finans ve Gelişim Pro, öncelikli destekle.</p>
@@ -852,23 +872,23 @@
           <p class="eq small muted">Yıllıkta ₺7.990 — 3 ay bizden</p>
           <p class="pfeat-h" data-i18n="price.plusFree">Ücretsiz plandaki her şey, artı:</p>
           <ul class="pfeat">
-            <li data-i18n-html="price.all.f1"><b>Finans</b> modülünün tamamı</li>
-            <li data-i18n-html="price.all.f2"><b>Gelişim Pro:</b> antetli gelişim raporu (PDF)</li>
-            <li data-i18n="price.all.f4">Eğilim ve karşılaştırma</li>
-            <li data-i18n="price.all.f5">Yük takibi ve branş analizi</li>
-            <li data-i18n="price.all.f7">Her ay 250–1.000 WhatsApp/SMS mesajı</li>
-            <li data-i18n="price.all.f6">Öncelikli destek</li>
+            <li><b data-i18n="price.all.f1">Finans'taki her şey</b><span data-i18n="price.all.f1d">Aidat, hatırlatma, indirim, kasa, mağaza ve online ödeme.</span></li>
+            <li><b data-i18n="price.all.f2">Gelişim raporu (PDF)</b><span data-i18n="price.all.f2d">Her sporcu için kulübünüzün logosuyla gelişim karnesi; veliye verebilirsiniz.</span></li>
+            <li><b data-i18n="price.all.f3">Gelişim grafikleri</b><span data-i18n="price.all.f3d">Sporcunun ölçümleri zamanla nasıl değişti, takım ortalamasına göre nerede.</span></li>
+            <li><b data-i18n="price.all.f4">Antrenman yükü takibi</b><span data-i18n="price.all.f4d">Sporcunun ne kadar yüklendiğini izleyin, aşırı yüklenmeyi erken görün.</span></li>
+            <li><b data-i18n-html="price.all.f5">Her ay <span class="msjn">250</span> SMS/WhatsApp mesajı</b><span data-i18n="price.all.f5d">Aidat hatırlatması, antrenman iptali ve duyurular velinin telefonuna SMS ya da WhatsApp ile gider.</span></li>
+            <li><b data-i18n="price.all.f6">Öncelikli destek</b><span data-i18n="price.all.f6d">Sorularınız sıranın önüne alınır.</span></li>
           </ul>
           <a class="btn btn--fill go" href="https://admin.kulupcep.com/kayit?paket=hepsi&amp;boy=60&amp;donem=aylik"><span><span data-i18n="price.open">Modülü aç</span><small data-i18n="price.openSub">kulüp adına, web panelinden</small></span></a>
         </li>
     </ul>
     <div class="msj" id="mesaj">
       <div class="msj-h"><h3 data-i18n="msj.h">Mesaj paketi</h3><span class="msj-soon" data-i18n="msj.soon">Yeni</span></div>
-      <p class="muted" data-i18n="msj.d">Aidat, iptal ve duyuruları veliye WhatsApp ya da SMS ile ulaştırın. Ücretsiz planda da alınır.</p>
+      <p class="muted" data-i18n="msj.d">Uygulamayı açmayan veliye de ulaşın: aidat hatırlatması, antrenman iptali ve duyurular velinin telefonuna SMS ya da WhatsApp ile gider. Ücretsiz planda da alınır.</p>
       <ul class="msj-p">
-        <li><span data-i18n="msj.p1">1.000 mesaj</span><b>₺499</b></li>
-        <li><span data-i18n="msj.p2">2.500 mesaj</span><b>₺1.099</b></li>
-        <li><span data-i18n="msj.p3">5.000 mesaj</span><b>₺1.999</b></li>
+        <li><span data-i18n="msj.p1">1.000 mesaj</span><b data-kurus="49900">₺499</b></li>
+        <li><span data-i18n="msj.p2">2.500 mesaj</span><b data-kurus="109900">₺1.099</b></li>
+        <li><span data-i18n="msj.p3">5.000 mesaj</span><b data-kurus="199900">₺1.999</b></li>
       </ul>
       <p class="msj-n" data-i18n="msj.n">KDV dahil, tek seferlik, 12 ay geçerli. Satın alınca 1 iş günü içinde açılır. Biterse bildirimler uygulama ve e-postayla ücretsiz sürer. 155 karakteri aşan SMS 2 mesaj sayılır.</p>
       <a class="btn btn--line" href="https://admin.kulupcep.com/abonelik#mesaj" data-i18n="msj.cta">Mesaj paketi alın</a>
@@ -892,7 +912,6 @@
 <section id="sss" aria-labelledby="sss-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow" data-i18n="faq.eyebrow">SSS</span>
       <h2 id="sss-h" data-i18n="faq.h2">Sık sorulan sorular</h2>
     </div>
     <div class="faq">
@@ -911,7 +930,6 @@
   <div class="wrap">
     <div class="panel contact">
       <div class="contact-copy">
-        <span class="eyebrow" data-i18n="contact.eyebrow">İletişim</span>
         <h2 id="ilet-h" data-i18n-html="contact.h2">Kulübünüzü <em>birlikte kuralım.</em></h2>
         <p class="lede" data-i18n="contact.lede">Sorunuz mu var? Yazın, kurulumu birlikte yapalım.</p>
         <a class="btn btn--fill btn--lg" href="https://admin.kulupcep.com/kayit?paket=ucretsiz" data-i18n="cta.free">Ücretsiz deneyin</a>
@@ -986,7 +1004,7 @@
     };
   }
   /* Sözlük yüklenemezse (ağ hatası) fiyat satırı anahtar adı ("price.perMonth") yazmasın: Türkçe yedek */
-  const YEDEK = {"price.perMonth": "/ ay", "price.perYear": "/ yıl", "price.yearHint": "Yıllıkta {x} — 3 ay bizden", "price.yearEq": "Aylık karşılığı ≈ {x}"};
+  const YEDEK = {"price.fxNote": "Ödeme Türk lirasıyla alınır; tutarlar yaklaşıktır.", "price.perMonth": "/ ay", "price.perYear": "/ yıl", "price.yearHint": "Yıllıkta {x} — 3 ay bizden", "price.yearEq": "Aylık karşılığı ≈ {x}"};
   const T = (key, vars) => t(key, vars) ?? YEDEK[key] ?? key;
 
   function applyStatic() {
@@ -1027,19 +1045,37 @@
     const PANEL = 'https://admin.kulupcep.com/kayit';
     const BOYLAR = [60, 150, 300];
     let donem = 'aylik', boy = 0;
-    const tl = (kurus) => new Intl.NumberFormat(LOC[LANG] || 'tr-TR', { style: 'currency', currency: 'TRY', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(Number(kurus) / 100);
+    /* Para birimi sayfanın diline göre (sahip, 18.12.2026). Ödeme şimdilik yalnız ₺ ile alınır: başka
+       birimdeki tutar yaklaşık gösterilir ("≈") ve fiyat bölümünde not çıkar. Kur: open.er-api.com,
+       18.12.2026 (1 ₺ = 0,018158 € = 0,01947 $ = 1,623777 ₽); kur belirgin değişirse burada güncellenir. */
+    const PARA = { tr: 'TRY', en: 'USD', es: 'EUR', de: 'EUR', it: 'EUR', ru: 'RUB' };
+    const KUR = { TRY: 1, EUR: 0.018158, USD: 0.01947, RUB: 1.623777 };
+    const tl = (kurus, isaretsiz) => {
+      const cur = PARA[LANG] || 'TRY';
+      const v = Math.round(Number(kurus) / 100 * KUR[cur]);
+      const s = new Intl.NumberFormat(LOC[LANG] || 'tr-TR', { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v);
+      return cur !== 'TRY' && v !== 0 && !isaretsiz ? '≈ ' + s : s;
+    };
     const sec = (liste) => Number(String(liste).split(',')[boy]);
     function render() {
       for (const b of dugmeler) b.setAttribute('aria-pressed', String(b.dataset.donem === donem));
       for (const b of boyDugmeleri) b.setAttribute('aria-pressed', String(Number(b.dataset.boy) === boy));
-      kutu.querySelector('.plan[data-paket="ucretsiz"] .amt').textContent = tl(0);
+      for (const el of document.querySelectorAll('.para0')) el.textContent = tl(0);
+      for (const el of kutu.querySelectorAll('[data-kurus]')) el.textContent = tl(el.dataset.kurus);
+      const not = document.getElementById('kur-notu');
+      not.hidden = (PARA[LANG] || 'TRY') === 'TRY';
+      if (!not.hidden) not.textContent = T('price.fxNote');
+      for (const k of kutu.querySelectorAll('[data-mesaj]')) {
+        const n = sec(k.dataset.mesaj), yer = k.querySelector('.msjn');
+        if (yer) yer.textContent = new Intl.NumberFormat(LOC[LANG] || 'tr-TR').format(n);
+      }
       for (const k of kartlar) {
         const ay = sec(k.dataset.aylik), yil = sec(k.dataset.yillik);
         k.querySelector('.amt').textContent = tl(donem === 'aylik' ? ay : yil);
         k.querySelector('.per').textContent = T(donem === 'aylik' ? 'price.perMonth' : 'price.perYear');
         k.querySelector('.eq').textContent = donem === 'aylik'
           ? T('price.yearHint', { x: tl(yil) })
-          : T('price.yearEq', { x: tl(Math.round(yil / 12)) });
+          : T('price.yearEq', { x: tl(Math.round(yil / 12), true) });
         k.querySelector('.go').href = `${PANEL}?paket=${encodeURIComponent(k.dataset.paket)}&boy=${BOYLAR[boy]}&donem=${donem}`;
       }
     }
