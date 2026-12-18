@@ -248,7 +248,7 @@
   .fy-l li::before { content: "✓"; position: absolute; left: 0; top: 0; height: auto; background: none; color: var(--rc); font-weight: 800; }
   .roles-lede { margin-top: -.25rem; }
   @media (max-width: 1000px) { .fy { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .fy { grid-template-columns: 1fr; } .fy > li { grid-template-columns: auto 1fr; column-gap: 1rem; } .fy .ic { grid-row: span 4; } .fy .tag { margin-top: 0; } .fy-l { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .fy { grid-template-columns: 1fr; } .fy > li { grid-template-columns: auto 1fr; column-gap: 1rem; } .fy .ic { grid-row: span 2; } .fy .tag { margin-top: 0; } .fy-l { grid-column: 1 / -1; } }
   @media (max-width: 380px) { .fy > li { grid-template-columns: 1fr; } .fy .ic { grid-row: auto; } }
   .nums { list-style: none; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1rem; }
   .nums li { display: grid; gap: .35rem; align-content: start; padding-top: 1.1rem; border-top: 1px solid var(--line-2); }
@@ -452,17 +452,19 @@
   .plan .pfeat + .btn { margin-top: auto; } /* düğmeler kartlar arasında hizalı */
   .corp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1rem; padding: 1.2rem 1.25rem; border: 1px solid var(--line-2); border-radius: 20px; background: var(--s1); }
   .corp > div { display: grid; gap: .2rem; flex: 1 1 22rem; }
-  .msj { margin-top: 1rem; padding: 1.2rem 1.25rem; border: 1px solid var(--line-2); border-radius: 20px; background: var(--s1); display: grid; gap: .9rem; }
+  .msj { margin-top: 1rem; padding: 1.4rem 1.25rem 1.25rem; border: 1px solid var(--line-2); border-radius: 20px; background: var(--s1); display: grid; gap: 1rem; }
   .msj-h { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
-  .msj-h h3 { font-size: 1.2rem; margin: 0; }
+  .msj-h h3 { font-size: 1.35rem; margin: 0; }
   .msj-soon { font: 700 .72rem/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--lime-ink); background: var(--lime); padding: .35rem .6rem; border-radius: 999px; }
-  .msj-p { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; padding: 0; margin: 0; list-style: none; }
-  .msj-p li { border: 1px solid var(--line-2); border-radius: 14px; padding: .75rem .85rem; display: grid; gap: .15rem; }
-  .msj-p b { font-size: 1.35rem; color: var(--ink); }
-  .msj-p span { color: var(--ink-2); font-size: .9rem; }
-  .msj-n { color: var(--ink-3); font-size: .85rem; margin: 0; }
-  .msj > .btn { justify-self: start; }
-  @media (max-width: 560px) { .msj-p { grid-template-columns: 1fr; } .msj-p li { grid-template-columns: auto 1fr; align-items: baseline; column-gap: .75rem; } }
+  .msj-d { color: var(--ink-2); margin-top: -.4rem; }
+  .msj-p { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; padding: 0; margin: 0; list-style: none; }
+  .msj-p li { display: grid; gap: .2rem; align-content: start; padding: 1.15rem 1.1rem 1.1rem; border: 1px solid var(--line-2); border-radius: 16px; background: var(--bg); }
+  .msj-c { font-family: var(--f-display); font-weight: 900; font-size: clamp(2rem, 3.4vw, 2.5rem); line-height: 1; letter-spacing: -.02em; color: var(--lime); }
+  .msj-u { color: var(--ink-3); font-size: .95rem; }
+  .msj-p b { font-family: var(--f-display); font-weight: 900; font-size: 1.5rem; color: var(--ink); margin: .55rem 0 .7rem; }
+  .msj-p .btn { width: 100%; }
+  .msj-n { color: var(--ink-3); font-size: .88rem; margin: 0; }
+  @media (max-width: 560px) { .msj-p { grid-template-columns: 1fr; } .msj-p li { grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; } .msj-p b { grid-column: 2; grid-row: 1 / span 2; margin: 0; } .msj-p .btn { grid-column: 1 / -1; margin-top: .6rem; } }
   .trust { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; margin: 1.5rem 0 0; list-style: none; color: var(--ink-2); font-size: .95rem; }
   .trust li::before { content: "✓"; color: var(--lime); font-weight: 800; margin-right: .4rem; }
   .plan-badge { position: absolute; top: -.7rem; left: 1.1rem; background: var(--lime); color: var(--lime-ink); font: 700 .72rem/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: .35rem .6rem; border-radius: 999px; white-space: nowrap; max-width: calc(100% - 2.2rem); overflow: hidden; text-overflow: ellipsis; }
@@ -641,16 +643,16 @@
       <p class="lede roles-lede" data-i18n="roles.lede">Tek uygulama, dört kullanıcı. Her biri yalnız kendi işini görür.</p>
     </div>
     <ul class="fy">
-      <li data-r="coach"><span class="ic"><svg aria-hidden="true"><use href="#i-coach"/></svg></span><span class="tag" data-i18n="fy.coach.tag">Antrenör</span><h3 data-i18n="fy.coach.h">Yoklamayı sahada alır</h3><p data-i18n="fy.coach.p">Antrenmanı telefondan yönetir, internet olmasa da kaydeder.</p><ul class="fy-l"><li data-i18n="fy.coach.l1">Hazır antrenman programı</li><li data-i18n="fy.coach.l2">Tek dokunuşla yoklama</li><li data-i18n="fy.coach.l3">Sporcuya kısa gelişim notu</li></ul></li>
-      <li data-r="parent"><span class="ic"><svg aria-hidden="true"><use href="#i-parent"/></svg></span><span class="tag" data-i18n="fy.parent.tag">Veli</span><h3 data-i18n="fy.parent.h">Çocuğunu takip eder</h3><p data-i18n="fy.parent.p">Yalnız kendi çocuğunu görür, grup sohbetinde kaybolmaz.</p><ul class="fy-l"><li data-i18n="fy.parent.l1">Antrenman ve maç saatleri</li><li data-i18n="fy.parent.l2">Katıldığı antrenmanlar</li><li data-i18n="fy.parent.l3">Antrenörün notu ve duyurular</li></ul></li>
-      <li data-r="admin"><span class="ic"><svg aria-hidden="true"><use href="#i-admin"/></svg></span><span class="tag" data-i18n="fy.admin.tag">Yönetici</span><h3 data-i18n="fy.admin.h">Kulübü tek ekrandan yönetir</h3><p data-i18n="fy.admin.p">Takımları, antrenörleri ve velileri bir yerden görür.</p><ul class="fy-l"><li data-i18n="fy.admin.l1">Takım ve sporcu listeleri</li><li data-i18n="fy.admin.l2">Velilere toplu duyuru</li><li data-i18n="fy.admin.l3">İsterse aidat ve gelir-gider</li></ul></li>
-      <li data-r="athlete"><span class="ic"><svg aria-hidden="true"><use href="#i-athlete"/></svg></span><span class="tag" data-i18n="fy.athlete.tag">Sporcu</span><h3 data-i18n="fy.athlete.h">Kendi programını görür</h3><p data-i18n="fy.athlete.p">Kendine verilen antrenmanı telefondan izler.</p><ul class="fy-l"><li data-i18n="fy.athlete.l1">Bireysel antrenman programı</li><li data-i18n="fy.athlete.l2">Kendi ilerlemesi</li><li data-i18n="fy.athlete.l3">İnternetsiz de çalışır</li></ul></li>
+      <li data-r="coach"><span class="ic"><svg aria-hidden="true"><use href="#i-coach"/></svg></span><span class="tag" data-i18n="fy.coach.tag">Antrenör</span><h3 data-i18n="fy.coach.h">Yoklamayı sahada alır</h3><ul class="fy-l"><li data-i18n="fy.coach.l1">Hazır antrenman programı</li><li data-i18n="fy.coach.l2">Tek dokunuşla yoklama</li><li data-i18n="fy.coach.l3">Sporcuya kısa gelişim notu</li></ul></li>
+      <li data-r="parent"><span class="ic"><svg aria-hidden="true"><use href="#i-parent"/></svg></span><span class="tag" data-i18n="fy.parent.tag">Veli</span><h3 data-i18n="fy.parent.h">Çocuğunu takip eder</h3><ul class="fy-l"><li data-i18n="fy.parent.l1">Antrenman ve maç saatleri</li><li data-i18n="fy.parent.l2">Katıldığı antrenmanlar</li><li data-i18n="fy.parent.l3">Antrenörün notu ve duyurular</li></ul></li>
+      <li data-r="admin"><span class="ic"><svg aria-hidden="true"><use href="#i-admin"/></svg></span><span class="tag" data-i18n="fy.admin.tag">Yönetici</span><h3 data-i18n="fy.admin.h">Kulübü tek ekrandan yönetir</h3><ul class="fy-l"><li data-i18n="fy.admin.l1">Takım ve sporcu listeleri</li><li data-i18n="fy.admin.l2">Velilere toplu duyuru</li><li data-i18n="fy.admin.l3">İsterse aidat ve gelir-gider</li></ul></li>
+      <li data-r="athlete"><span class="ic"><svg aria-hidden="true"><use href="#i-athlete"/></svg></span><span class="tag" data-i18n="fy.athlete.tag">Sporcu</span><h3 data-i18n="fy.athlete.h">Kendi programını görür</h3><ul class="fy-l"><li data-i18n="fy.athlete.l1">Bireysel antrenman programı</li><li data-i18n="fy.athlete.l2">Kendi ilerlemesi</li><li data-i18n="fy.athlete.l3">İnternetsiz de çalışır</li></ul></li>
     </ul>
     <ul class="nums">
-      <li><b>25</b><span data-i18n="num.sports">spor dalı: futbol, basketbol, voleybol, yüzme, cimnastik…</span></li>
-      <li><b>6</b><span data-i18n="num.langs">dil: Türkçe, İngilizce, Almanca, İspanyolca, İtalyanca, Rusça</span></li>
-      <li><b>3</b><span data-i18n="num.platforms">yerde çalışır: iPhone, Android ve web tarayıcısı</span></li>
-      <li><b class="para0">₺0</b><span data-i18n="num.free">aylık ücret, 300 sporcuya kadar</span></li>
+      <li><b>25</b><span data-i18n="num.sports">spor dalı</span></li>
+      <li><b>6</b><span data-i18n="num.langs">dil</span></li>
+      <li><b>3</b><span data-i18n="num.platforms">iPhone, Android ve web</span></li>
+      <li><b class="para0">₺0</b><span data-i18n="num.free">aylık, 300 sporcuya kadar</span></li>
     </ul>
   </div>
 </section>
@@ -884,14 +886,13 @@
     </ul>
     <div class="msj" id="mesaj">
       <div class="msj-h"><h3 data-i18n="msj.h">Mesaj paketi</h3><span class="msj-soon" data-i18n="msj.soon">Yeni</span></div>
-      <p class="muted" data-i18n="msj.d">Uygulamayı açmayan veliye de ulaşın: aidat hatırlatması, antrenman iptali ve duyurular velinin telefonuna SMS ya da WhatsApp ile gider. Ücretsiz planda da alınır.</p>
+      <p class="msj-d" data-i18n="msj.d">Aidat hatırlatması ve duyurular velinin telefonuna SMS ya da WhatsApp ile gider.</p>
       <ul class="msj-p">
-        <li><span data-i18n="msj.p1">1.000 mesaj</span><b data-kurus="49900">₺499</b></li>
-        <li><span data-i18n="msj.p2">2.500 mesaj</span><b data-kurus="109900">₺1.099</b></li>
-        <li><span data-i18n="msj.p3">5.000 mesaj</span><b data-kurus="199900">₺1.999</b></li>
+        <li data-adet="1000"><span class="msj-c">1.000</span><span class="msj-u" data-i18n="msj.unit">mesaj</span><b data-kurus="49900">₺499</b><a class="btn btn--line btn--sm" href="https://admin.kulupcep.com/abonelik#mesaj" data-i18n="msj.buy">Satın al</a></li>
+        <li data-adet="2500"><span class="msj-c">2.500</span><span class="msj-u" data-i18n="msj.unit">mesaj</span><b data-kurus="109900">₺1.099</b><a class="btn btn--line btn--sm" href="https://admin.kulupcep.com/abonelik#mesaj" data-i18n="msj.buy">Satın al</a></li>
+        <li data-adet="5000"><span class="msj-c">5.000</span><span class="msj-u" data-i18n="msj.unit">mesaj</span><b data-kurus="199900">₺1.999</b><a class="btn btn--line btn--sm" href="https://admin.kulupcep.com/abonelik#mesaj" data-i18n="msj.buy">Satın al</a></li>
       </ul>
-      <p class="msj-n" data-i18n="msj.n">KDV dahil, tek seferlik, 12 ay geçerli. Satın alınca 1 iş günü içinde açılır. Biterse bildirimler uygulama ve e-postayla ücretsiz sürer. 155 karakteri aşan SMS 2 mesaj sayılır.</p>
-      <a class="btn btn--line" href="https://admin.kulupcep.com/abonelik#mesaj" data-i18n="msj.cta">Mesaj paketi alın</a>
+      <p class="msj-n" data-i18n="msj.n">KDV dahil · tek seferlik · 12 ay geçerli · ücretsiz planda da alınır</p>
     </div>
     <div class="corp">
       <div>
@@ -1065,6 +1066,7 @@
       const not = document.getElementById('kur-notu');
       not.hidden = (PARA[LANG] || 'TRY') === 'TRY';
       if (!not.hidden) not.textContent = T('price.fxNote');
+      for (const el of kutu.querySelectorAll('[data-adet] .msj-c')) el.textContent = new Intl.NumberFormat(LOC[LANG] || 'tr-TR').format(Number(el.parentElement.dataset.adet));
       for (const k of kutu.querySelectorAll('[data-mesaj]')) {
         const n = sec(k.dataset.mesaj), yer = k.querySelector('.msjn');
         if (yer) yer.textContent = new Intl.NumberFormat(LOC[LANG] || 'tr-TR').format(n);
